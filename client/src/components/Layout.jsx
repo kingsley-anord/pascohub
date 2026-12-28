@@ -1,0 +1,42 @@
+import { useEffect } from 'react';
+import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
+
+import { Header } from '@/components/Header';
+import { SlowServerNotice } from '@/components/SlowServerNotice';
+import { Toaster } from '@/components/ui/toaster';
+import { onSignedOut } from '@/lib/auth';
+import { useIsServerSlow } from '@/lib/slowRequests';
+
+/** The frame around every page: header, slow-server notice, page, toasts. */
+export function Layout() {
+  const isServerSlow = useIsServerSlow();
+  useLoginRedirect();
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-primary"
+      >
+        Skip to the page
+      </a>
+      <Header />
+      {isServerSlow && <SlowServerNotice />}
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none md:py-8">
+        <Outlet />
+      </main>
+      <Toaster />
+      <ScrollRestoration />
+    </div>
+  );
+}
+
+/** When a request says the token is bad, go to log in and come back afterwards. */
+function useLoginRedirect() {
+  const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  useEffect(
+    () => onSignedOut(() => navigate(`/login?next=${encodeURIComponent(pathname + search)}`)),
+    [navigate, pathname, search],
+  );
+}
