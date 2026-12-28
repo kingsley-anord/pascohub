@@ -102,7 +102,12 @@ describe('writing', () => {
   it('signs up, and refuses a taken nickname or email', async () => {
     const details = { nickname: 'new_reader', email: 'new@example.com', password: PASSWORD };
     expect((await settle(signUp(details))).user).toMatchObject({ nickname: 'new_reader', stars: 0 });
-    await expect(settle(signUp(details))).rejects.toMatchObject({ code: 'NICKNAME_TAKEN' });
+    await expect(settle(signUp({ ...details, nickname: 'New_Reader' }))).rejects.toMatchObject({
+      code: 'NICKNAME_TAKEN',
+    });
+    await expect(settle(signUp({ ...details, nickname: 'Admin' }))).rejects.toMatchObject({
+      code: 'VALIDATION_ERROR',
+    });
     await expect(settle(signUp({ ...details, nickname: 'other' }))).rejects.toMatchObject({ code: 'EMAIL_TAKEN' });
   });
 

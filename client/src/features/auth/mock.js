@@ -3,15 +3,19 @@ import { respond } from '@/mocks/respond';
 import { db, makeToken, nextId, requireViewer, toOwnAccount, validationError } from '@/mocks/store';
 
 const MIN_PASSWORD_LENGTH = 8;
+const BLOCKED_NICKNAMES = ['admin', 'api', 'support', 'moderator'];
 
-export function signUp({ nickname, email, password }) {
+export function signUp({ nickname: typedNickname, email, password }) {
   return respond(() => {
+    const nickname = typedNickname.trim().toLowerCase();
     const cleanEmail = email.trim().toLowerCase();
-    // TODO(Q-007): nickname rules.
     if (!/^[a-z0-9_]{3,20}$/.test(nickname)) {
       throw validationError({
-        nickname: 'Use 3 to 20 lowercase letters, digits or underscores.',
+        nickname: 'Use 3 to 20 letters, digits or underscores.',
       });
+    }
+    if (BLOCKED_NICKNAMES.includes(nickname)) {
+      throw validationError({ nickname: 'That nickname is not allowed. Try another.' });
     }
     if (password.length < MIN_PASSWORD_LENGTH) {
       throw validationError({ password: `Use at least ${MIN_PASSWORD_LENGTH} characters.` });

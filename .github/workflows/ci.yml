@@ -1,4 +1,4 @@
-# One job: lint and build the client and the server, and test the client, on every pull request into develop.
+# One job: lint, build and test the client and the server on every pull request into develop.
 # A step is skipped until its folder has a package-lock.json, so the first PRs (docs only) pass.
 # The dummy database URLs below let Prisma generate its client; nothing connects to a database.
 name: CI
@@ -46,3 +46,4 @@ jobs:
           if [ -f prisma/schema.prisma ]; then npx prisma generate; fi
           npm run lint --if-present
           npm run build --if-present
+          npm test
