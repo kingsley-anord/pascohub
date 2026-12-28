@@ -1,0 +1,47 @@
+# One job: lint and build the client and the server on every pull request into develop.
+# A step is skipped until its folder has a package-lock.json, so the first PRs (docs only) pass.
+# The dummy database URLs below let Prisma generate its client; nothing connects to a database.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Client
+        if: hashFiles('client/package-lock.json') != ''
+        working-directory: client
+        run: |
+          npm ci
+          npm run lint --if-present
+          npm run build
+
+      - name: Server
+        if: hashFiles('server/package-lock.json') != ''
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+        run: |
+          npm ci
+          if [ -f prisma/schema.prisma ]; then npx prisma generate; fi
+          npm run lint --if-present
+          npm run build --if-present

@@ -1,0 +1,18 @@
+# Code owners (docs/PROJECT_STRUCTURE.md, "Who owns what").
+# GitHub asks these people to review, and the ruleset needs a code owner's approval to merge.
+# The lead is also listed on the schema and the Tailwind config, so an owner's own PR
+# can still be approved by someone else. Later lines win over earlier ones.
+
+# Default: the lead reviews everything.
+*                            @kingsley-anord
+
+# Database schema, migrations and seed data
+/server/prisma/              @kingsley-anord @kingsley-anord
+
+# Design tokens
+/client/tailwind.config.js   @kingsley-anord @kingsley-anord
+
+# Repo rules and tooling
+/.github/                    @kingsley-anord
+/AGENTS.md                   @kingsley-anord
+/docs/DECISIONS.md           @kingsley-anord
