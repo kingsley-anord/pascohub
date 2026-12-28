@@ -1,4 +1,4 @@
-# One job: lint and build the client and the server on every pull request into develop.
+# One job: lint and build the client and the server, and test the client, on every pull request into develop.
 # A step is skipped until its folder has a package-lock.json, so the first PRs (docs only) pass.
 # The dummy database URLs below let Prisma generate its client; nothing connects to a database.
 name: CI
@@ -33,6 +33,7 @@ jobs:
           npm ci
           npm run lint --if-present
           npm run build
+          npm test
 
       - name: Server
         if: hashFiles('server/package-lock.json') != ''
