@@ -1,0 +1,64 @@
+# 07 Testing
+
+What to check, how, and the smoke test for the demo. Each test names the requirement it proves
+([02-requirements.md](02-requirements.md)). Status: `[ ]` not run, `[x]` passed (date, who), `[!]` failed
+(issue number).
+
+Most tests are manual: in the browser, or with Thunder Client or Postman against the API. The pure
+functions (school acronyms, the search ranking, course code normalising) are worth small automated tests
+with Node's built-in runner (`node --test`), which needs no new package.
+
+## Test cases
+
+| ID | Checks | Steps | Expected | Status |
+| --- | --- | --- | --- | --- |
+| TC-01 | FR-SCH-06 | Type `knust`, then `K.N.U.S.T`, in the school picker | Kwame Nkrumah University of Science and Technology is first both times | [ ] |
+| TC-02 | FR-SCH-04 | Type `ug`, then `legon` | University of Ghana is first | [ ] |
+| TC-03 | FR-SCH-04 | Type `gctu`, then `gtuc` | Ghana Communication Technology University is first | [ ] |
+| TC-04 | FR-SCH-07 | Type `ucc` | Both University of Cape Coast and Unique Citizens College are shown; neither is picked | [ ] |
+| TC-05 | FR-SCH-08 | Type a school name but don't pick it, then try to continue | Nothing is saved; the field asks you to pick a school | [ ] |
+| TC-06 | FR-SCH-01 | After seeding, count schools in Prisma Studio | 318 | [ ] |
+| TC-07 | FR-CRS-01 | Upload under `csc 201`, then `CSC-201`, then `CSC201` at the same school | One course, `CSC201`, with 3 papers | [ ] |
+| TC-08 | FR-AUTH-02 | Sign up twice with the same nickname | Second time: `NICKNAME_TAKEN` next to the nickname field | [ ] |
+| TC-09 | FR-AUTH-05 | Log in with the nickname instead of the email | Signed in | [ ] |
+| TC-10 | FR-AUTH-06 | Fail to log in 11 times in 15 minutes | The 11th attempt gets `RATE_LIMITED` | [ ] |
+| TC-11 | FR-SYS-02 | Open the JSON of `/papers`, `/papers/:id`, `/users/:nickname`, `/leaderboard` | No `email` or `passwordHash` anywhere | [ ] |
+| TC-12 | FR-UPL-03 | Upload 10 photos, then 11 | 10 works; 11 gets `TOO_MANY_FILES` | [ ] |
+| TC-13 | FR-UPL-03 | Upload 2 photos and a PDF together | `MIXED_FILES` | [ ] |
+| TC-14 | FR-UPL-04 | Rename a `.txt` file to `.jpg` and upload it | `UNSUPPORTED_FILE_TYPE` | [ ] |
+| TC-15 | FR-UPL-05 | Upload an iPhone HEIC photo | `HEIC_NOT_SUPPORTED` with the clear message | [ ] |
+| TC-16 | FR-UPL-06 | Upload a phone photo taken with location on; download the stored image and open it in an EXIF viewer | No GPS or other EXIF data; the image is upright | [ ] |
+| TC-17 | FR-UPL-04 | Upload a PDF over 10 MB | `FILE_TOO_LARGE` | [ ] |
+| TC-18 | FR-UPL-08 | After uploads, check the server folder and Cloudinary | No files on the server; files in `CLOUDINARY_FOLDER` | [ ] |
+| TC-19 | FR-STAR-01 | As user B, open user A's paper twice today | `viewCount` and A's stars go up once | [ ] |
+| TC-20 | FR-STAR-02 | Open the paper as a guest, then as its uploader | Neither changes `viewCount` or stars | [ ] |
+| TC-21 | FR-STAR-04 | As user B, upvote A's paper, then press again | A's stars +5, then back; `voteCount` +1, then back | [ ] |
+| TC-22 | FR-REP-02 | Report a paper from 3 different accounts | After the 3rd it is hidden, gone from search, and its stars are off the uploader | [ ] |
+| TC-23 | FR-PAP-03 | Open a hidden paper as a guest, then as its uploader | Guest: Not found. Uploader: sees it, marked hidden | [ ] |
+| TC-24 | FR-PAP-04 | Delete your own paper; try to delete someone else's | Yours: gone, and its Cloudinary files too. Theirs: `FORBIDDEN` | [ ] |
+| TC-25 | FR-LDR-01 | Open the leaderboard | The top 50 users by stars, highest first; nobody with 0 stars; no school filter | [ ] |
+| TC-26 | FR-SYS-01 | Send a bad request to each route | Every error has the `{ error: { code, message } }` shape | [ ] |
+| TC-27 | FR-SYS-04 | Open every screen at 360 px, 768 px and 1280 px, with `?mock=empty` and `?mock=error` | Loading, empty and error states all show and nothing overflows | [ ] |
+| TC-28 | FR-SYS-05 | Open the live site after the API has slept for 20 minutes | The "waking up" message shows, then the page loads | [ ] |
+| TC-29 | mocks | Set `VITE_USE_MOCKS=false`, restart, repeat TC-01, TC-12 and TC-21 | Same results against the real API | [ ] |
+| TC-30 | deploy | On the live site, open `/papers/<id>` directly and reload | The paper page loads (no host 404) | [ ] |
+| TC-31 | FR-STAR-05, FR-REP-04 | Open your own paper; then send `POST /papers/:id/vote` and `POST /papers/:id/report` for it with your token (Thunder Client) | No upvote or report button on the page; both calls get `OWN_PAPER` and change nothing | [ ] |
+
+## Smoke test for the demo
+
+Run it on the live site the day before the demo and again an hour before. Nothing in it should need a code
+change. Use a phone for steps 3 to 7.
+
+1. Open the API's `/api/health` a minute early (it sleeps when idle) and wait for `{ "ok": true }`.
+2. Open the site. Home loads with the school picker.
+3. Type `knust`: KNUST is first. Pick it, pick a course with papers, filter by year.
+4. Open a paper: pages load and scroll; the uploader's nickname shows.
+5. Sign up as a new demo user (a made-up nickname and an `@example.com` email).
+6. Upload a paper from the phone's camera: 2 photos, a real course code. It opens on its new page.
+7. Find the new paper through search.
+8. On a second device, signed in as another user: open and upvote the paper.
+9. On the first device: the profile's stars went up (+1 view, +5 upvote); the leaderboard shows it.
+10. Report flow (if not cut): show the report form. Don't hide a real paper on stage.
+11. Log out; open a paper as a guest: it opens, with the "log in so your views count" line.
+
+If a step fails on the day: skip it, say what it would do, and note it in [STATUS.md](STATUS.md) afterwards.

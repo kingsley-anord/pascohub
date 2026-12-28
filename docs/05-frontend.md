@@ -1,0 +1,138 @@
+# 05 Frontend
+
+Every screen, what it shows, its states, and the frontend tasks. Data shapes come from
+[04-data-contract.md](04-data-contract.md); colours and fonts from [DESIGN.md](DESIGN.md). Screens are
+built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_use_mocks)).
+
+## Screens
+
+| ID | Screen | Route | Who | Data |
+| --- | --- | --- | --- | --- |
+| S-01 | Home | `/` | everyone | `GET /schools` |
+| S-02 | Search results | `/search?school=&course=&year=&semester=&sort=&page=` | everyone | `GET /papers`, `GET /schools/:slug/courses` |
+| S-03 | Paper | `/papers/:id` | everyone (hidden papers: owner and admin) | `GET /papers/:id`, `POST /papers/:id/view`, `/vote`, `/report`, `DELETE /papers/:id` |
+| S-04 | Upload | `/upload` | signed in | `GET /schools`, `GET /schools/:slug/courses`, `POST /papers` |
+| S-05 | Sign up | `/signup` | guests | `POST /auth/signup` |
+| S-06 | Log in | `/login?next=` | guests | `POST /auth/login` |
+| S-07 | Profile | `/u/:nickname` | everyone | `GET /users/:nickname` |
+| S-08 | Leaderboard | `/leaderboard` | everyone | `GET /leaderboard` |
+| S-09 | Not found | any other path | everyone | none |
+
+Every screen has a loading state (a skeleton shaped like the real content), an empty state (says what is
+missing and what to do next) and an error state (the API's `message` and a "Try again" button).
+
+### S-01 Home
+- The app name, one line on what it does, and the school picker ([School search ranking](#school-search-ranking)).
+- Picking a school opens S-02 for that school.
+- Links: Upload (or Log in to upload), Leaderboard.
+- Empty: not possible (318 schools). Error: the school list failed to load.
+
+### S-02 Search results
+- The chosen school at the top (tap to change), a course autocomplete (code and title), year and
+  semester filters, and a sort switch (Newest, Top).
+- A list of paper cards: thumbnail (or a PDF badge), course code and title, year, semester, exam type,
+  uploader nickname, vote count.
+- 20 per page with Next and Previous. Filters live in the URL, so a search can be shared.
+- Empty: "No papers yet for this course" with a button to upload one.
+
+### S-03 Paper
+- The paper's details, then the pages: images in order, lazy loaded, tap to open full size. For a PDF, an
+  "Open PDF" button (phones) and the PDF shown in the page on wider screens.
+- Upvote button with the count (filled when the viewer has voted). Hidden on the viewer's own paper.
+- Report button: a short form with the reason list ([Q-008](OPEN-QUESTIONS.md)). Hidden on the viewer's
+  own paper.
+- Delete button for the owner and admins, behind a confirmation.
+- When a signed-in viewer opens the page, call `POST /papers/:id/view` once.
+- Guests see a line: "Log in so your views give the uploader stars."
+- Not found: hidden or missing papers show S-09's message.
+
+### S-04 Upload
+- Fields in this order: school (picker), course code (autocomplete; a new code shows "New course" and asks
+  for the title), course title, year, semester, exam type, level (optional), lecturer (optional), files.
+- Files: pick up to 10 photos or one PDF. Show each file's name, size and a small preview; allow removing
+  one. Explain the limits next to the field: 10 MB each, JPEG, PNG, WebP or PDF, no HEIC.
+- Check sizes and counts in the browser before sending, but the server's answer is final.
+- A note above the button: "Upload question papers only. Cover any names or index numbers first."
+- While uploading: the button shows progress and is disabled. Success: open S-03 for the new paper.
+- Errors: show each field's message from `fields` next to it.
+
+### S-05 Sign up and S-06 Log in
+- Sign up: nickname (with the rules shown), email, password. A note: "Your email stays private. Only your
+  nickname is shown."
+- Log in: email or nickname, password.
+- After success, go to `next` (if it is a path inside the app) or Home.
+- Errors: `NICKNAME_TAKEN` and `EMAIL_TAKEN` next to their field; `INVALID_CREDENTIALS` above the form.
+
+### S-07 Profile
+- Nickname, stars (large), join date, and the user's active papers as cards.
+- Empty: "No uploads yet."
+
+### S-08 Leaderboard
+- Rank, nickname (links to the profile), stars. Top 50. One list for everyone, no school filter
+  ([D-018](DECISIONS.md)).
+- Empty: "No stars yet. Upload a paper to start."
+
+### S-09 Not found
+- "We can't find that page or paper" and a button back to Home.
+
+## Shared pieces
+
+Small shared components live in `client/src/components/`: `Button`, `Field` (label, input, error
+message), `Skeleton`, `EmptyState`, `ErrorState`, `PaperCard`, `Pagination`, `Layout` (header and
+navigation). The `SchoolPicker` and `CourseAutocomplete` live in `client/src/features/schools/` and are
+reused by S-01, S-02 and S-04.
+
+When the API is slow (it sleeps when idle), any request still waiting after 5 seconds shows "Waking up the
+server, this can take up to a minute" (FR-SYS-05).
+
+## Responsive rules
+
+- Build for a 360 px wide phone first, then widen. Check 360 px, 768 px and 1280 px.
+- Tap targets at least 44 px high; inputs at least 16 px text (stops phones zooming in).
+- One column on phones; paper cards in a grid from 768 px.
+- Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
+- Navigation: a top bar with the app name, Search, Upload, Leaderboard, and Log in or the nickname.
+
+## School search ranking
+
+The picker loads all schools once (`GET /schools`, about 318 rows) and filters in the browser.
+
+1. **Normalise** the typed text and each school's name the same way: lowercase, remove dots, turn commas
+   and dashes into spaces, collapse repeated spaces, trim. `K.N.U.S.T` becomes `knust`.
+2. **Rank** each school by the first rule it matches:
+   1. the query equals its `shortName` or one of its `aliases`;
+   2. its name starts with the query;
+   3. any word in its name starts with the query;
+   4. its name contains the query.
+3. Within the same rank, sort by name. Show at most 8. Schools that match nothing are not shown.
+4. If several schools share an alias, they are all shown in rank 1. Never pick one automatically.
+5. Show the short name next to the name when there is one.
+6. Keyboard: up and down move, Enter picks, Escape closes. Picking sets the school's `id` and `slug`;
+   typed text alone is never saved.
+
+| Typed | First result |
+| --- | --- |
+| `knust`, `K.N.U.S.T` | Kwame Nkrumah University of Science and Technology |
+| `ug`, `legon` | University of Ghana |
+| `gctu`, `gtuc` | Ghana Communication Technology University |
+| `cape` | Cape Coast Technical University (its name starts with `cape`), then the schools with a word starting with `cape`, by name |
+
+## Frontend tasks
+
+One task, one issue, one branch. Each issue's scope is mainly its feature folder.
+
+| ID | Task | Screens | Owner role | Depends on | Target day |
+| --- | --- | --- | --- | --- | --- |
+| F-01 | Create the client app: Vite (React, JavaScript), Tailwind, React Router, ESLint, `npm run lint` and `npm run build`; empty router; `lib/config.js` | none | lead | nothing | 1 |
+| F-02 | API layer: `lib/http.js` (base URL, token header, error shape, slow-server notice) and the mock store with data in `mocks/data/` | none | frontend | F-01 | 2 |
+| F-03 | Layout and shared components, plus S-09 Not found | S-09 | frontend | F-01, DS-05 | 3 |
+| F-04 | School picker and course autocomplete with the ranking rules | used by S-01, S-02, S-04 | frontend | F-02 | 4 |
+| F-05 | Home | S-01 | frontend | F-03, F-04 | 4 |
+| F-06 | Sign up, log in and the signed-in state (token, `/auth/me`, redirects) | S-05, S-06 | frontend | F-02, F-03 | 5 |
+| F-07 | Search results | S-02 | frontend | F-04 | 6 |
+| F-08 | Paper page: view, upvote, report, delete | S-03 | frontend | F-06, F-07 | 7 |
+| F-09 | Upload form | S-04 | frontend | F-04, F-06 | 7 |
+| F-10 | Profile | S-07 | frontend | F-03 | 6 |
+| F-11 | Leaderboard | S-08 | frontend | F-02, F-03 | 7 |
+| F-12 | Switch to the real API, fix differences, add the hosting rewrite file | all | frontend | B-13 | 8 to 10 |
+| F-13 | Installable PWA: web app manifest, icons, full screen display, and a service worker that caches the app shell; test on Android and iPhone | all | lead | F-01 | 8 to 10 |
