@@ -1,0 +1,8 @@
+{
+  "name": "repo-tools",
+  "private": true,
+  "description": "Repo tools only: installs the push guard. The app lives in client/ and server/, each with its own package.json.",
+  "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs"
+  }
+}

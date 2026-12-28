@@ -1,2 +1,21 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Store every text file with LF line endings, on Windows too.
+# Without this, Git for Windows checks files out as CRLF and tools that rewrite them as LF
+# show changes that are not real.
+* text=auto eol=lf
+
+# Git hooks run in sh, which breaks on CRLF.
+.githooks/* text eol=lf
+
+# Binary files: never convert.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.xlsx binary
+*.zip binary

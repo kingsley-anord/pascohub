@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Settings with real values. Only the .env.example files are committed.
+.env
+.env.*
+!.env.example
+
+# The root package.json only installs the push guard, so its lock file is not kept.
+/package-lock.json
+
+# The school list CSV is only a step on the way to schools.json (docs/SETUP.md).
+server/prisma/data/*.csv
+
+# Logs and temporary files (agents write theirs to tmp/)
+*.log
+npm-debug.log*
+tmp/
+test-results/
+
+# Hosting tools
+.vercel/
+.netlify/
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

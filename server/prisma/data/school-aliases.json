@@ -1,0 +1,13 @@
+{
+  "_about": "Extra aliases merged into schools at seed time (docs/04-data-contract.md, 'Seeding schools'). Use it for nicknames and old names that the acronym rule misses. 'name' must match the school's name in schools.json exactly. Aliases are lowercase. 'shortName' is optional and is shown next to the name. Owner: the schema owner.",
+  "schools": [
+    {
+      "name": "University of Ghana",
+      "aliases": ["ug", "legon"]
+    },
+    {
+      "name": "Ghana Communication Technology University",
+      "aliases": ["gtuc"]
+    }
+  ]
+}
