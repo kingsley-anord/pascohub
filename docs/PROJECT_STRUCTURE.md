@@ -47,6 +47,7 @@ server/
   package.json, package-lock.json   (B-01)
   prisma/
     schema.prisma               (B-02)
+    schoolRows.js               acronyms, aliases and slugs for the seed (B-03)
     migrations/                 (B-02 and later)
     seed.js                     (B-03)
     data/schools.json           (B-03)

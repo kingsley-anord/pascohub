@@ -23,7 +23,7 @@ never go in the repo: they are set in each service's dashboard.
    | --- | --- |
    | Branch | `main` |
    | Root directory | `server` |
-   | Build command | `npm ci && npx prisma generate && npx prisma migrate deploy` |
+   | Build command | `npm ci --include=dev && npm run build && npx prisma migrate deploy` (Prisma's commands are a dev package) |
    | Start command | `npm start` |
    | Health check path | `/api/health` |
    | Instance type | Free |

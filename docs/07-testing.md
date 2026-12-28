@@ -6,7 +6,7 @@ What to check, how, and the smoke test for the demo. Each test names the require
 
 Most tests are manual: in the browser, or with Thunder Client or Postman against the API. The pure
 functions (school acronyms, the search ranking, course code normalising) are worth small automated tests
-with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client/`.
+with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client/` or `server/`.
 
 ## Test cases
 

@@ -99,7 +99,7 @@ npm install
 npm run dev                    # app on http://localhost:5173
 npm run lint                   # in client/ and server/: must pass before a PR
 npm run build                  # in client/ and server/: must pass before a PR
-npm test                       # in client/: must pass before a PR
+npm test                       # in client/ and server/: must pass before a PR
 ```
 
 ## 6. Branches and pull requests
@@ -123,7 +123,7 @@ The full agreement is [CONTRIBUTING.md](CONTRIBUTING.md).
 - Permissions are checked on the server; public responses carry no private fields.
 - Screens: loading, empty and error states, at 360 px and on a laptop, using theme colours only.
 - API: every failure returns the error shape with the right status code.
-- `npm run lint` and `npm run build` pass in every folder you changed, and `npm test` in `client/`.
+- `npm run lint`, `npm run build` and `npm test` pass in every folder you changed.
 - You used what you built: the screens in a browser, the endpoints in Thunder Client or Postman.
 - The PR template is filled in, including How to test and Deploy steps.
 - A status note is in `docs/status/notes/`, and docs are updated where behaviour changed.

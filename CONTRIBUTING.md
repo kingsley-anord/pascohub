@@ -95,7 +95,7 @@ Open it as a **draft** that says "Depends on #N", still targeting `develop`. Whe
 
 **Before you open one:**
 1. Merge today's `develop` in (section 2).
-2. `npm run lint` and `npm run build` pass in every folder you changed, and `npm test` in `client/`.
+2. `npm run lint` and `npm run build` pass in every folder you changed, and so does `npm test`.
 3. You used what you built: the screens in every state (loading, empty, error, full) at phone and laptop
    widths, or the endpoints in Thunder Client or Postman.
 

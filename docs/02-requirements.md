@@ -11,9 +11,9 @@ entry, then update it here.
 | ID | Rule |
 | --- | --- |
 | FR-AUTH-01 | Sign up takes a nickname, an email and a password, and returns a token so the person is signed in at once. |
-| FR-AUTH-02 | Nicknames are unique. Rules in [Q-007](OPEN-QUESTIONS.md); until it closes: 3 to 20 characters, lowercase letters, digits and underscores (provisional). |
+| FR-AUTH-02 | Nicknames are unique: 3 to 20 letters, digits or underscores, saved lowercase. `admin`, `api`, `support` and `moderator` are not allowed ([D-024](DECISIONS.md)). |
 | FR-AUTH-03 | Emails are unique, stored lowercase, and never returned by any public endpoint or shown in the app. |
-| FR-AUTH-04 | Passwords are at least 8 characters (provisional) and stored only as a bcrypt hash. |
+| FR-AUTH-04 | Passwords are at least 8 characters (provisional) and at most 72 bytes ([D-026](DECISIONS.md)), and stored only as a bcrypt hash. |
 | FR-AUTH-05 | Log in takes an email or a nickname, plus the password. A wrong pair gives the same message whichever part is wrong. |
 | FR-AUTH-06 | Sign-up and log-in together allow 10 attempts per 15 minutes per IP address. |
 | FR-AUTH-07 | `GET /auth/me` returns the signed-in user's own account, the only place their email is returned. An expired or bad token gives `UNAUTHENTICATED`. |

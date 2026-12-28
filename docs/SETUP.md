@@ -100,6 +100,7 @@ Once they exist, use two terminals:
 # terminal 1: the API
 cd server
 npm install
+npm run build               # creates the Prisma client; again after every schema change
 npx prisma migrate dev      # creates or updates the tables in your Neon database
 npx prisma db seed          # loads the 318 schools
 npm run dev                 # http://localhost:4000/api/health shows { "ok": true }
@@ -129,7 +130,7 @@ git switch <your-branch>
 git merge develop
 ```
 
-- If `develop` brought a new migration: `cd server; npx prisma migrate dev`.
+- If `develop` brought a new migration: `cd server; npx prisma migrate dev; npm run build`.
 - If `develop` changed a `package.json`: run `npm install` in that folder.
 
 ## Converting the school list
@@ -204,6 +205,7 @@ checks to pass" and add the check **Lint and build** from [CI](../.github/workfl
 | Problem | Fix |
 | --- | --- |
 | `Push refused: develop only changes through a pull request` | Good: the push guard. Push your branch: `git push -u origin HEAD`. |
+| `@prisma/client did not initialize yet` | Run `npm run build` in `server/`. |
 | Prisma can't reach the database | Check both URLs in `server/.env`; copy them again from Neon if unsure (they include `sslmode=require`). Migrations use `DIRECT_URL`. |
 | `prisma migrate dev` wants to reset the database | Your database has drifted. On your own dev database it's safe to accept. Never run it against production. |
 | The browser says CORS error | `CLIENT_ORIGIN` in `server/.env` must be exactly `http://localhost:5173`. Restart the API. |

@@ -10,8 +10,8 @@ it merges before any code that needs it, and both sides update their code and mo
 ## Database (Prisma)
 
 Only the schema owner edits `server/prisma/schema.prisma` and creates migrations. The `datasource` uses
-`DATABASE_URL` (Neon pooled) for the app and `DIRECT_URL` (Neon direct) for migrations; the exact syntax
-depends on the Prisma version ([Q-011](OPEN-QUESTIONS.md)).
+`DATABASE_URL` (Neon pooled) for the app and `DIRECT_URL` (Neon direct) for migrations. With Prisma 7
+([D-025](DECISIONS.md)) these are set in `server/src/lib/prisma.js` and `server/prisma.config.js`.
 
 ```prisma
 enum Role { USER ADMIN }

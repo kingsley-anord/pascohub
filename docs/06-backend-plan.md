@@ -35,7 +35,7 @@ Split the two backend people so they rarely touch the same feature folder, for e
 
 **B-01.** Mount every feature under `/api` in `routes/index.js`; that file and `app.js` are the lead's. Other
 people ask for their one line in their issue. The server must stop at start with a clear message if a setting
-in `.env.example` is missing.
+in `.env.example` is missing. The four Cloudinary settings become required in B-06.
 
 **B-02.** Copy the schema from the contract as it is. Add `@@index` rows only with the lead's OK. After
 this merges, everyone with a database runs `npx prisma migrate dev`.
@@ -46,7 +46,7 @@ schools, and the searches in [05-frontend.md](05-frontend.md#school-search-ranki
 **B-05.** Store emails lowercase. Same error (`INVALID_CREDENTIALS`) whether the account or the password is
 wrong. Never return `passwordHash`; return `email` only in `OwnAccount`.
 
-**B-06.** Use `fileTypeFromBuffer` from `file-type` on each buffer. HEIC files are detected as
+**B-06.** Add the four Cloudinary settings to `src/config/env.js`. Use `fileTypeFromBuffer` from `file-type` on each buffer. HEIC files are detected as
 `image/heic` or `image/heif`: reject them with `HEIC_NOT_SUPPORTED` and a message such as "iPhone photos
 (HEIC) can't be used yet. Set the camera to Most Compatible, or take a screenshot of the photo." Never call
 `.withMetadata()`.
