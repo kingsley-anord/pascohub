@@ -1,0 +1,15 @@
+[
+  {"id":1,"schoolId":6,"code":"CSM157","title":"Introduction to Structured Programming"},
+  {"id":2,"schoolId":6,"code":"CSM281","title":"Data Structures"},
+  {"id":3,"schoolId":6,"code":"MATH151","title":"Algebra"},
+  {"id":4,"schoolId":6,"code":"EE152","title":"Applied Electricity"},
+  {"id":5,"schoolId":11,"code":"DCIT201","title":"Programming Fundamentals"},
+  {"id":6,"schoolId":11,"code":"DCIT203","title":"Digital and Logic Systems"},
+  {"id":7,"schoolId":11,"code":"ECON101","title":"Introduction to Economics"},
+  {"id":8,"schoolId":3,"code":"CSC201","title":"Data Structures"},
+  {"id":9,"schoolId":3,"code":"CSC305","title":"Database Systems"},
+  {"id":10,"schoolId":3,"code":"BUS101","title":"Principles of Management"},
+  {"id":11,"schoolId":9,"code":"CSC201","title":"Computer Organisation"},
+  {"id":12,"schoolId":9,"code":"EPS211","title":"Educational Psychology"},
+  {"id":13,"schoolId":9,"code":"STA101","title":"Introductory Statistics"}
+]

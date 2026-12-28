@@ -1,0 +1,14 @@
+[
+  {"id":1,"name":"Accra Technical University","shortName":null,"aliases":["atu"],"slug":"accra-technical-university"},
+  {"id":2,"name":"Cape Coast Technical University","shortName":null,"aliases":["cctu"],"slug":"cape-coast-technical-university"},
+  {"id":3,"name":"Ghana Communication Technology University","shortName":null,"aliases":["gctu","gtuc"],"slug":"ghana-communication-technology-university"},
+  {"id":4,"name":"Koforidua Technical University","shortName":null,"aliases":["ktu"],"slug":"koforidua-technical-university"},
+  {"id":5,"name":"Kumasi Technical University","shortName":null,"aliases":["ktu"],"slug":"kumasi-technical-university"},
+  {"id":6,"name":"Kwame Nkrumah University of Science and Technology","shortName":null,"aliases":["knust"],"slug":"kwame-nkrumah-university-of-science-and-technology"},
+  {"id":7,"name":"Unique Citizens College","shortName":null,"aliases":["ucc"],"slug":"unique-citizens-college"},
+  {"id":8,"name":"University for Development Studies","shortName":null,"aliases":["uds"],"slug":"university-for-development-studies"},
+  {"id":9,"name":"University of Cape Coast","shortName":null,"aliases":["ucc"],"slug":"university-of-cape-coast"},
+  {"id":10,"name":"University of Education, Winneba","shortName":null,"aliases":["uew"],"slug":"university-of-education-winneba"},
+  {"id":11,"name":"University of Ghana","shortName":null,"aliases":["ug","legon"],"slug":"university-of-ghana"},
+  {"id":12,"name":"University of Professional Studies, Accra","shortName":null,"aliases":["upsa"],"slug":"university-of-professional-studies-accra"}
+]
