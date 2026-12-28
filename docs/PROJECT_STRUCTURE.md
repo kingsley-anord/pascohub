@@ -28,9 +28,13 @@ client/
     index.css                   Tailwind entry
     router/                     every route (F-01, then one line per screen)
     lib/                        config.js, http.js, auth token helpers (F-01, F-02)
-    components/                 small shared UI (F-03)
+    components/                 shared UI, see COMPONENTS.md (F-03)
+      ui/                       shadcn/ui basics: button, input, dialog and so on
     mocks/                      shared mock data and the in-memory store (F-02)
     features/
+      home/                     home page (F-05)
+      notFound/                 not found page (F-03)
+      uiPreview/                the /ui preview of every shared component
       auth/                     sign up, log in, signed-in state (F-06)
       schools/                  school picker, course autocomplete (F-04)
       search/                   search results (F-07)

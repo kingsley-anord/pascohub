@@ -16,61 +16,53 @@ The name, the logo and the design system, and how the design values reach the co
 
 ## Colours
 
-Fill in the values in DS-03. Check every text colour against its background with a contrast checker (for
+Check every text colour against its background with a contrast checker (for
 example webaim.org/resources/contrastchecker): body text needs at least **4.5:1**, large text (24 px, or
 19 px bold) and icons or borders at least **3:1**.
 
 | Token | Tailwind class examples | Value | Contrast on white | Used for |
 | --- | --- | --- | --- | --- |
-| `primary` | `bg-primary`, `text-primary` | | | Main buttons, links, the logo |
-| `primary-dark` | `hover:bg-primary-dark` | | | Hover and pressed states |
-| `accent` | `bg-accent` | | | Stars, highlights |
-| `gray-50` to `gray-900` | `text-gray-700`, `border-gray-200` | | | Text, borders, backgrounds |
-| `success` | `text-success` | | | "Uploaded" messages |
-| `warning` | `text-warning` | | | "Waking up the server" |
-| `error` | `text-error`, `border-error` | | | Form errors, failed requests |
+| `primary` | `bg-primary`, `text-primary` | `#1D4390` | 9.30 | Main buttons, links, the logo |
+| `primary-dark` | `hover:bg-primary-dark` | `#14306B` | 12.61 | Hover and pressed states |
+| `primary-soft` | `bg-primary-soft` | `#EAF0FA` | background | The highlighted row in a list, secondary buttons (`primary` on it: 8.12) |
+| `accent` | `text-accent`, `fill-accent` | `#C77700` | 3.46 | Stars and icons only, never text |
+| `success` | `text-success` | `#18794E` | 5.41 | "Uploaded" messages |
+| `warning` | `text-warning` | `#9A5B00` | 5.43 | "Waking up the server" |
+| `error` | `text-error`, `border-error` | `#C4281C` | 5.73 | Form errors, failed requests |
+| `gray-50` | `bg-gray-50` | `#F6F8FB` | background | The page |
+| `gray-100` | `bg-gray-100` | `#EDF0F5` | background | Hover, disabled boxes |
+| `gray-200` | `border-gray-200` | `#DDE2EA` | 1.30 | Lines that only decorate, skeletons |
+| `gray-300` | `border-gray-300` | `#C4CBD6` | 1.63 | Dashed empty boxes |
+| `gray-400` | `border-input` | `#8590A2` | 3.23 | Borders of inputs |
+| `gray-500` | `text-gray-500` | `#647084` | 5.01 | Placeholders, quiet icons |
+| `gray-600` | `text-gray-600` | `#4C576A` | 7.29 | Secondary text |
+| `gray-700` | `text-gray-700` | `#364052` | 10.44 | Ghost buttons |
+| `gray-800` | `text-gray-800` | `#222B3A` | 14.24 | Labels |
+| `gray-900` | `text-gray-900` | `#131A26` | 17.45 | Body text, titles |
+
+Tailwind's own palette is switched off, so only these colours exist. shadcn/ui names (`background`, `muted`,
+`destructive`, `border`, `input`, `ring` and so on) point at the same values in the config. shadcn/ui normally
+uses `accent` for hover backgrounds; ours use `gray-100`, because `accent` is the amber for stars.
 
 ## Type
 
 | Token | Size | Line height | Weight | Used for |
 | --- | --- | --- | --- | --- |
-| `text-sm` | | | | Labels, small notes |
-| `text-base` | 16 px | | | Body text and inputs (never smaller on phones) |
-| `text-lg` | | | | Card titles |
-| `text-2xl` | | | | Page titles |
-| Font family | | | | `font-sans` everywhere |
+| `text-sm` | 14 px | 20 px | 400, labels 600 | Labels, small notes |
+| `text-base` | 16 px | 24 px | 400, buttons 600 | Body text and inputs (never smaller on phones) |
+| `text-lg` | 18 px | 26 px | 600 | Card and section titles |
+| `text-2xl` | 24 px | 32 px | 700 | Page titles |
+| Font family | | | | Inter, as `font-sans`, everywhere |
 
-Load the font with a `<link>` in `client/index.html` (with `display=swap`). Self-hosting a font with a
-package needs the lead's OK.
+Inter is self-hosted through `@fontsource-variable/inter` (approved by the lead), imported in
+`client/src/main.jsx`. These four sizes are the only ones in the theme.
 
 ## Tokens in the Tailwind config
 
 `client/tailwind.config.js` is the single source of truth for design values. Components use the class names
 (`bg-primary`, `text-error`), never hex values or one-off sizes.
 
-```js
-// client/tailwind.config.js (shape only: the design owner fills in the values in DS-05)
-export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
-  theme: {
-    extend: {
-      colors: {
-        primary: { DEFAULT: '', dark: '' },
-        accent: '',
-        success: '',
-        warning: '',
-        error: '',
-        // gray: { 50: '', 100: '', ... 900: '' }
-      },
-      fontFamily: {
-        sans: ['', 'system-ui', 'sans-serif'],
-      },
-    },
-  },
-};
-```
-
-With Tailwind version 4 ([Q-009](OPEN-QUESTIONS.md)), the config file is not read by itself: load it from
+With Tailwind version 4 ([D-021](DECISIONS.md)), the config file is not read by itself: load it from
 the main CSS file, `client/src/index.css`:
 
 ```css
@@ -87,3 +79,4 @@ with the new contrast numbers in this file.
 - Tap targets at least 44 px high. Visible focus outlines for keyboard users.
 - Spacing from Tailwind's default scale (`p-2`, `p-4`, `gap-6`); no one-off pixel values.
 - Every screen needs a loading, an empty and an error look ([05-frontend.md](05-frontend.md)).
+- The shared components already do all of this: [COMPONENTS.md](COMPONENTS.md).

@@ -48,6 +48,8 @@ then the code you will change and the code next to it.
 13. **Never push to `main` or `develop`**, and never push to someone else's branch.
 14. **Never silence a lint rule or skip a check** to get green. Fix the code.
 15. **Clean up after yourself:** stop any dev server you started; delete your temporary files (use `tmp/`).
+16. **Use the shared components** ([docs/COMPONENTS.md](docs/COMPONENTS.md), and `/ui` in the app). Never create
+    a duplicate button, input, card, dialog, picker or state. Missing something? Ask in the issue.
 
 ## 3. Where the truth lives
 
@@ -59,6 +61,7 @@ then the code you will change and the code next to it.
 | Who can open which page and do what | [docs/03-roles-permissions.md](docs/03-roles-permissions.md) |
 | Database, API shapes, errors, mock data | [docs/04-data-contract.md](docs/04-data-contract.md) |
 | Screens, states, school search ranking | [docs/05-frontend.md](docs/05-frontend.md) |
+| Shared components and how to use them | [docs/COMPONENTS.md](docs/COMPONENTS.md) |
 | Backend tasks | [docs/06-backend-plan.md](docs/06-backend-plan.md) |
 | Tests and the demo smoke test | [docs/07-testing.md](docs/07-testing.md) |
 | The 14-day plan | [docs/08-roadmap.md](docs/08-roadmap.md) |
@@ -96,6 +99,7 @@ npm install
 npm run dev                    # app on http://localhost:5173
 npm run lint                   # in client/ and server/: must pass before a PR
 npm run build                  # in client/ and server/: must pass before a PR
+npm test                       # in client/: must pass before a PR
 ```
 
 ## 6. Branches and pull requests
@@ -119,7 +123,7 @@ The full agreement is [CONTRIBUTING.md](CONTRIBUTING.md).
 - Permissions are checked on the server; public responses carry no private fields.
 - Screens: loading, empty and error states, at 360 px and on a laptop, using theme colours only.
 - API: every failure returns the error shape with the right status code.
-- `npm run lint` and `npm run build` pass in every folder you changed.
+- `npm run lint` and `npm run build` pass in every folder you changed, and `npm test` in `client/`.
 - You used what you built: the screens in a browser, the endpoints in Thunder Client or Postman.
 - The PR template is filled in, including How to test and Deploy steps.
 - A status note is in `docs/status/notes/`, and docs are updated where behaviour changed.

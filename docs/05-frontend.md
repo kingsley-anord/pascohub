@@ -53,6 +53,8 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
   one. Explain the limits next to the field: 10 MB each, JPEG, PNG, WebP or PDF, no HEIC.
 - Check sizes and counts in the browser before sending, but the server's answer is final.
 - A note above the button: "Upload question papers only. Cover any names or index numbers first."
+- Below the note, a tick box, off by default: "I'm allowed to share this paper." Upload does not work until it
+  is ticked; trying shows "Tick the box to confirm you can share this paper." (FR-UPL-12). Use `CheckboxField`.
 - While uploading: the button shows progress and is disabled. Success: open S-03 for the new paper.
 - Errors: show each field's message from `fields` next to it.
 
@@ -77,9 +79,8 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 
 ## Shared pieces
 
-Small shared components live in `client/src/components/`: `Button`, `Field` (label, input, error
-message), `Skeleton`, `EmptyState`, `ErrorState`, `PaperCard`, `Pagination`, `Layout` (header and
-navigation). The `SchoolPicker` and `CourseAutocomplete` live in `client/src/features/schools/` and are
+Shared components live in `client/src/components/` and are listed in [COMPONENTS.md](COMPONENTS.md); see them all
+at `/ui`. Use them, and never create duplicates. The `SchoolPicker` and `CourseAutocomplete` live in `client/src/features/schools/` and are
 reused by S-01, S-02 and S-04.
 
 When the API is slow (it sleeps when idle), any request still waiting after 5 seconds shows "Waking up the
@@ -119,7 +120,8 @@ The picker loads all schools once (`GET /schools`, about 318 rows) and filters i
 
 ## Frontend tasks
 
-One task, one issue, one branch. Each issue's scope is mainly its feature folder.
+One task, one issue, one branch. Each issue's scope is mainly its feature folder. F-05 to F-11 already have a route
+and a placeholder page in their folder: replace the placeholder and leave the router alone.
 
 | ID | Task | Screens | Owner role | Depends on | Target day |
 | --- | --- | --- | --- | --- | --- |
@@ -128,10 +130,10 @@ One task, one issue, one branch. Each issue's scope is mainly its feature folder
 | F-03 | Layout and shared components, plus S-09 Not found | S-09 | frontend | F-01, DS-05 | 3 |
 | F-04 | School picker and course autocomplete with the ranking rules | used by S-01, S-02, S-04 | frontend | F-02 | 4 |
 | F-05 | Home | S-01 | frontend | F-03, F-04 | 4 |
-| F-06 | Sign up, log in and the signed-in state (token, `/auth/me`, redirects) | S-05, S-06 | frontend | F-02, F-03 | 5 |
+| F-06 | Sign up, log in and the signed-in state (token, `/auth/me`, redirects: fill in `AuthRoot`, `RequireAuth`, `GuestOnly`) | S-05, S-06 | frontend | F-02, F-03 | 5 |
 | F-07 | Search results | S-02 | frontend | F-04 | 6 |
 | F-08 | Paper page: view, upvote, report, delete | S-03 | frontend | F-06, F-07 | 7 |
-| F-09 | Upload form | S-04 | frontend | F-04, F-06 | 7 |
+| F-09 | Upload form, with the permission tick box (FR-UPL-12) | S-04 | frontend | F-04, F-06 | 7 |
 | F-10 | Profile | S-07 | frontend | F-03 | 6 |
 | F-11 | Leaderboard | S-08 | frontend | F-02, F-03 | 7 |
 | F-12 | Switch to the real API, fix differences, add the hosting rewrite file | all | frontend | B-13 | 8 to 10 |

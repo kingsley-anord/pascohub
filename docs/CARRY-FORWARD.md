@@ -40,3 +40,4 @@ this file only makes sure nothing is lost.
 | C-019 | 2026-12-28 | A small admin screen for hidden papers and reports | After the 2-week build | Open | Prisma Studio for now ([D-017](DECISIONS.md)). |
 | C-020 | 2026-12-28 | Give a restored paper its stars back | After the 2-week build | Open | Restoring in Prisma Studio leaves the stars off ([D-017](DECISIONS.md)). Needs a restore script or the admin screen (C-019). |
 | C-021 | 2026-12-28 | Leaderboard per school | After the 2-week build | Open | Dropped from the 2-week build ([D-018](DECISIONS.md)): users have no school. Needs a school on each user, or ranking by the stars each school's papers earned. |
+| C-022 | 2026-12-28 | Server check that the uploader confirmed they may share the paper | After the 2-week build | Open | The browser checks the tick box for now (FR-UPL-12, [D-023](DECISIONS.md)). Needs a new field in `POST /papers` in the data contract, and possibly a saved record of the confirmation. |

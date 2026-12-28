@@ -52,6 +52,7 @@ New to the project? Read these first, in this order (about 40 minutes):
 | --- | --- |
 | [SETUP.md](SETUP.md) | Local set-up, the school list conversion, GitHub settings for the lead |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Hosting, settings names, release steps, the next release |
+| [COMPONENTS.md](COMPONENTS.md) | Shared components and how to use them |
 | [DESIGN.md](DESIGN.md) | Name, logo, colours, fonts, the Tailwind theme (`DS-` tasks) |
 | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | The folder tree, the team, who owns what |
 | [REVIEWING.md](REVIEWING.md) | How pull requests are reviewed and merged |

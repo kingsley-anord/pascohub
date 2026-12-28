@@ -56,6 +56,7 @@ entry, then update it here.
 | FR-UPL-09 | A user can upload at most 20 papers per day. |
 | FR-UPL-10 | If saving fails after the files were uploaded, the uploaded files are deleted. |
 | FR-UPL-11 | Uploading earns no stars. |
+| FR-UPL-12 | The uploader must tick a box confirming they are allowed to share the paper. Until it is ticked, nothing uploads. Checked in the browser only for now ([D-023](DECISIONS.md)). |
 
 ## Search
 
