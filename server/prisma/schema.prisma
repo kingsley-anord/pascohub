@@ -1,0 +1,136 @@
+// Copied from docs/04-data-contract.md. Only the schema owner edits this file and creates migrations.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// The connection is set in prisma.config.js (commands) and src/lib/prisma.js (the app).
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PaperStatus {
+  ACTIVE
+  HIDDEN
+}
+
+enum Semester {
+  FIRST
+  SECOND
+  THIRD
+}
+
+enum ExamType {
+  MIDSEM
+  END_OF_SEM
+  RESIT
+  OTHER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  nickname     String   @unique
+  email        String   @unique // private, never returned by public endpoints
+  passwordHash String
+  role         Role     @default(USER)
+  stars        Int      @default(0)
+  createdAt    DateTime @default(now())
+  papers       Paper[]
+  votes        Vote[]
+  reports      Report[]
+}
+
+model School {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  shortName String?
+  aliases   String[] @default([]) // lowercase
+  slug      String   @unique
+  category  String?
+  region    String? // left empty for now: the school list has towns, not regions
+  courses   Course[]
+}
+
+model Course {
+  id       Int     @id @default(autoincrement())
+  code     String // normalised, e.g. CSC201
+  title    String
+  schoolId Int
+  school   School  @relation(fields: [schoolId], references: [id])
+  papers   Paper[]
+
+  @@unique([schoolId, code])
+}
+
+model Paper {
+  id          String      @id @default(cuid())
+  courseId    Int
+  course      Course      @relation(fields: [courseId], references: [id])
+  uploaderId  String
+  uploader    User        @relation(fields: [uploaderId], references: [id])
+  year        Int
+  semester    Semester
+  examType    ExamType    @default(END_OF_SEM)
+  level       Int?
+  lecturer    String?
+  status      PaperStatus @default(ACTIVE)
+  viewCount   Int         @default(0)
+  voteCount   Int         @default(0)
+  reportCount Int         @default(0)
+  createdAt   DateTime    @default(now())
+  files       PaperFile[]
+  votes       Vote[]
+  reports     Report[]
+  views       PaperView[]
+
+  @@index([courseId, year])
+}
+
+model PaperFile {
+  id         String  @id @default(cuid())
+  paperId    String
+  paper      Paper   @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  url        String
+  thumbUrl   String?
+  storageKey String // Cloudinary public_id
+  mimeType   String // image/webp or application/pdf
+  sizeBytes  Int
+  order      Int
+}
+
+model Vote {
+  userId    String
+  paperId   String
+  user      User     @relation(fields: [userId], references: [id])
+  paper     Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, paperId])
+}
+
+model PaperView {
+  id      String   @id @default(cuid())
+  paperId String
+  paper   Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  userId  String
+  day     DateTime @db.Date // UTC day (Ghana time)
+
+  @@unique([paperId, userId, day])
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  paperId   String
+  userId    String
+  reason    String
+  createdAt DateTime @default(now())
+  paper     Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([paperId, userId])
+}
