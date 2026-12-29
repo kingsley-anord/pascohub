@@ -39,7 +39,7 @@ const PAIRS = [
 it.each(['light', 'dark'])('has readable colours in %s mode', (mode) => {
   const colours = palette[mode];
   const tooLow = PAIRS.map(([front, back, least]) => ({ front, back, least, is: contrast(colours[front], colours[back]) }));
-  for (const back of ['bar', 'primary', 'primary-dark']) {
+  for (const back of ['bar', 'bar-end', 'primary', 'primary-dark']) {
     tooLow.push({ front: 'white', back, least: TEXT, is: contrast(WHITE, colours[back]) });
   }
   expect(tooLow.filter(({ is, least }) => is < least)).toEqual([]);

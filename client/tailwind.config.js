@@ -5,6 +5,7 @@
 const COLOURS = {
   //                  light      dark
   bar: ['#1D4390', '#101C38'], // the header, the top of the welcome screen and the phone's status bar
+  'bar-end': ['#0F2452', '#1C3060'], // where the top of Home on phones fades to, starting from `bar`
   primary: ['#1D4390', '#2F5FC4'], // filled buttons, under white text
   'primary-dark': ['#14306B', '#264FA6'], // the same, pressed
   'primary-soft': ['#E1E9F7', '#1D2E55'],
@@ -51,7 +52,7 @@ export default {
       current: 'currentColor',
       white,
       gray,
-      bar: c('bar'),
+      bar: { DEFAULT: c('bar'), end: c('bar-end') },
       primary: { DEFAULT: c('primary'), dark: c('primary-dark'), soft: c('primary-soft'), foreground: white },
       brand: { DEFAULT: c('brand'), strong: c('brand-strong') },
       accent: c('accent'),

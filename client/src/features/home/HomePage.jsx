@@ -10,33 +10,44 @@ import { getSchools } from '@/features/schools/api';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { useRequest } from '@/lib/useRequest';
 
+import { HomeTop } from './HomeTop';
 import { LatestPapers } from './LatestPapers';
 import { SchoolShortcuts } from './SchoolShortcuts';
 
 /** S-01: pick a school to see its papers, or open one of the newest from any school. */
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-8">
+    <>
       <title>PascoHub: past exam questions</title>
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 md:py-6 md:text-center">
-        <div>
-          <Greeting />
-          <h1 className="mt-1 text-4xl font-bold tracking-tight">
-            Find your <span className="block text-brand">past papers</span>
-          </h1>
+      <HomeTop />
+      <div className="page-width flex flex-col gap-8 pb-6 md:py-8">
+        {/* On phones the search box sits half over the edge of the navy top. */}
+        <div className="relative mx-auto -mt-7 flex w-full max-w-2xl flex-col gap-6 md:mt-0 md:py-6 md:text-center">
+          <Headline />
+          <SchoolSearch />
+          <SchoolShortcuts />
         </div>
-        <SchoolSearch />
-        <SchoolShortcuts />
+        <LatestPapers />
       </div>
-      <LatestPapers />
-    </div>
+    </>
   );
 }
 
-function Greeting() {
+/** Wide screens only. Phones have HomeTop. */
+function Headline() {
   const { status, user } = useSession();
-  if (status === 'restoring') return <Skeleton className="h-6 w-32 md:mx-auto" />;
-  return <p className="font-medium wrap-break-word text-gray-600">{user ? `Hi, ${user.nickname}` : 'Welcome'}</p>;
+  return (
+    <div className="max-md:hidden">
+      {status === 'restoring' ? (
+        <Skeleton className="mx-auto h-6 w-32" />
+      ) : (
+        <p className="font-medium wrap-break-word text-gray-600">{user ? `Hi, ${user.nickname}` : 'Welcome'}</p>
+      )}
+      <h1 className="mt-1 text-4xl font-bold tracking-tight">
+        Find your <span className="block text-brand">past papers</span>
+      </h1>
+    </div>
+  );
 }
 
 /** Picking a school opens its papers (S-02). The picker shares this list, so it is loaded once. */

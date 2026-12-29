@@ -31,7 +31,8 @@ beforeEach(() => vi.clearAllMocks());
 it('welcomes a guest, with the picker, the latest papers and no upload link', () => {
   const html = render();
   expect(html).toMatch(/<h1[^>]*>Find your <span[^>]*>past papers<\/span><\/h1>/);
-  for (const text of ['>Welcome<', 'the school picker', 'the latest papers']) {
+  expect(html).toMatch(/<h1[^>]*>Welcome<\/h1><p[^>]*>Which paper are you looking for\?<\/p>/); // phones
+  for (const text of [ 'the school picker', 'the latest papers']) {
     expect(html).toContain(text);
   }
   expect(html).not.toContain('/upload'); // the navigation already has it
@@ -39,7 +40,8 @@ it('welcomes a guest, with the picker, the latest papers and no upload link', ()
 
 it('greets a signed-in person', () => {
   const html = render(READY, { status: 'user', user: { nickname: 'kofi_codes' } });
-  expect(html).toContain('Hi, kofi_codes');
+  expect(html).toMatch(/<h1[^>]*>Hi, kofi_codes<\/h1>/);
+  expect(html).toContain('href="/u/kofi_codes"'); // the profile circle
   expect(html).not.toContain('Welcome');
 });
 
