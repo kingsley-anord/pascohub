@@ -36,6 +36,7 @@ it('welcomes a guest, with the picker, the latest papers and no upload link', ()
     expect(html).toContain(text);
   }
   expect(html).not.toContain('/upload'); // the navigation already has it
+  expect(html.match(/href="\/books"/g)).toHaveLength(1); // the only way there
 });
 
 it('greets a signed-in person', () => {

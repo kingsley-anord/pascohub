@@ -18,6 +18,7 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 | S-08 | Leaderboard | `/leaderboard` | everyone | `GET /leaderboard` |
 | S-09 | Not found | any other path | everyone | none |
 | S-10 | Welcome | `/`, in place of S-01 | guests who haven't chosen to browse | `POST /auth/login` |
+| S-11 | Free textbooks | `/books` | everyone | none (`libraries.js`) |
 
 Every screen has a loading state (a skeleton shaped like the real content), an empty state (says what is
 missing and what to do next) and an error state (the API's `message` and a "Try again" button).
@@ -32,6 +33,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Round shortcuts for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which opens S-02 with
   every school. They work even when the school list doesn't load. The list: `client/src/features/home/popularSchoolList.js`.
 - Picking a school opens S-02 for that school.
+- A small card that opens S-11. It is the only way there: the navigation doesn't have it.
 - The newest paper from any school as one large card, then "Latest papers": the next 6 in two columns (three from
   768 px), with "View all" to S-02. Each has the thumbnail or a PDF badge, course code, title, school, year and semester.
 - Empty: "No papers yet. New uploads will show here." (the school list is never empty: 318 schools).
@@ -95,6 +97,12 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Log in (the same form rules and messages as S-06), "Create account" (opens S-05) and "Browse without signing in".
 - All three lead to Home. Browsing is remembered on the device until someone logs out.
 - Logging out, from any page, comes back here.
+
+### S-11 Free textbooks
+- One card for each subject, with a link to each library that has a page for it. Then "Every subject": all the libraries,
+  with a line about each. Links open the library's own website in a new tab.
+- Everything comes from `client/src/features/books/libraries.js`. To add a library or a subject, change only that file and
+  follow the rules at its top.
 
 ### S-09 Not found
 - "We can't find that page or paper" and a button back to Home.

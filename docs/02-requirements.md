@@ -112,6 +112,13 @@ entry, then update it here.
 | --- | --- |
 | FR-LDR-01 | The leaderboard lists the top 50 users by stars. Users with 0 stars are not listed. There is one leaderboard for everyone; no school filter ([D-018](DECISIONS.md)). |
 
+## Free textbooks
+
+| ID | Rule |
+| --- | --- |
+| FR-BOOK-01 | `/books` is open to everyone and lists free, legal textbook libraries by subject. One card on Home opens it. |
+| FR-BOOK-02 | It only links to the libraries' own pages, in a new tab. PascoHub never hosts or copies a book ([D-036](DECISIONS.md)). |
+
 ## System
 
 | ID | Rule |

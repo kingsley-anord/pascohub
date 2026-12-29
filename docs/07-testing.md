@@ -51,6 +51,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-37 | D-032 | Switch the phone between light and dark mode with the app open, on every screen | The colours and the status bar follow at once, and all text is easy to read | [ ] |
 | TC-38 | FR-UPL-13 | On a phone, upload a new camera photo at its largest size, held sideways and then upright | It uploads, is upright, and the smallest text is easy to read | [ ] |
 | TC-39 | FR-UPL-14 | Press Upload with fields missing; then fill all in and press it in flight mode | The message is next to the button and the first problem is shown; then "You're offline", with everything still filled in | [ ] |
+| TC-40 | FR-BOOK-01, FR-BOOK-02 | As a guest, open "Free textbooks" from Home and tap every link | Each opens the right subject on the library's own website, in a new tab | [ ] |
 
 ## Smoke test for the demo
 

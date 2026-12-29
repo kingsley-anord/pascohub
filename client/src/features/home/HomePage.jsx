@@ -10,6 +10,7 @@ import { getSchools } from '@/features/schools/api';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { useRequest } from '@/lib/useRequest';
 
+import { BooksCard } from './BooksCard';
 import { HomeTop } from './HomeTop';
 import { LatestPapers } from './LatestPapers';
 import { SchoolShortcuts } from './SchoolShortcuts';
@@ -27,6 +28,7 @@ export default function HomePage() {
           <SchoolSearch />
           <SchoolShortcuts />
         </div>
+        <BooksCard />
         <LatestPapers />
       </div>
     </>

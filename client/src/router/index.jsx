@@ -28,6 +28,7 @@ export const router = createBrowserRouter([
           { path: 'papers/:id', lazy: page(() => import('@/features/papers/PaperPage')) },
           { path: 'u/:nickname', lazy: page(() => import('@/features/profile/ProfilePage')) },
           { path: 'leaderboard', lazy: page(() => import('@/features/leaderboard/LeaderboardPage')) },
+          { path: 'books', lazy: page(() => import('@/features/books/BooksPage')) },
           {
             Component: RequireAuth,
             children: [
