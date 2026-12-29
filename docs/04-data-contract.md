@@ -146,6 +146,8 @@ in the same transaction. Restoring a hidden paper does not give them back ([D-01
   either end. If two slugs clash, the second gets `-2`.
 - **Loading:** `server/prisma/seed.js` reads both JSON files, builds the rows and calls
   `prisma.school.createMany({ data, skipDuplicates: true })`. Running it again is safe.
+  It skips schools that already exist, so new aliases also need a migration that adds them
+  (see `20261229200000_add_school_aliases`).
 
 ## API
 

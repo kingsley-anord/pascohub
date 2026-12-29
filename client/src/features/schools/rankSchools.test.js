@@ -24,6 +24,11 @@ describe('rankSchools', () => {
     ['legon', 'University of Ghana'],
     ['gctu', 'Ghana Communication Technology University'],
     ['gtuc', 'Ghana Communication Technology University'],
+    ['umat', 'University of Mines and Technology'],
+    ['UMaT', 'University of Mines and Technology'],
+    ['ckt-utas', 'C.K. Tedam University of Technology and Applied Sciences'],
+    ['cktutas', 'C.K. Tedam University of Technology and Applied Sciences'],
+    ['kstu', 'Kumasi Technical University'],
   ])('puts the right school first for %j (TC-01 to TC-03)', (typed, expected) => {
     expect(namesFor(typed)[0]).toBe(expected);
   });

@@ -91,7 +91,7 @@ describe('reading', () => {
   it('follows ?mock=error once, and ?mock=empty', async () => {
     vi.stubGlobal('location', { search: '?mock=error' });
     await expect(settle(getSchools())).rejects.toMatchObject({ code: 'SERVER_ERROR' });
-    expect((await settle(getSchools())).items).toHaveLength(12);
+    expect((await settle(getSchools())).items).toHaveLength(db.schools.length);
 
     vi.stubGlobal('location', { search: '?mock=empty' });
     expect(await settle(getSchools())).toEqual({ items: [] });

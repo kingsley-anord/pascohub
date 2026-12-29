@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
@@ -40,7 +40,8 @@ describe('the real list', () => {
 
   it('has clean lowercase aliases', () => {
     const aliases = rows.flatMap((row) => row.aliases);
-    expect(aliases.filter((alias) => !/^[a-z0-9]{2,}$/.test(alias))).toEqual([]);
+    expect(aliases.filter((alias) => !/^[a-z0-9]{2,}(-[a-z0-9]+)*$/.test(alias))).toEqual([]);
+    expect(rows.filter((row) => new Set(row.aliases).size !== row.aliases.length)).toEqual([]);
   });
 
   it.each([
@@ -49,6 +50,21 @@ describe('the real list', () => {
     ['legon', 'University of Ghana'],
     ['gctu', 'Ghana Communication Technology University'],
     ['gtuc', 'Ghana Communication Technology University'],
+    ['umat', 'University of Mines and Technology'],
+    ['uew', 'University of Education, Winneba'],
+    ['ucc', 'University of Cape Coast'],
+    ['uds', 'University for Development Studies'],
+    ['upsa', 'University of Professional Studies, Accra'],
+    ['gimpa', 'Ghana Institute of Management and Public Administration'],
+    ['uenr', 'University of Energy and Natural Resources'],
+    ['uhas', 'University of Health and Allied Science'],
+    ['uesd', 'University of Environment and Sustainable Development'],
+    ['unimac', 'University of Media, Arts and Communication'],
+    ['aamusted', 'Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development'],
+    ['ckt-utas', 'C.K. Tedam University of Technology and Applied Sciences'],
+    ['ubids', 'S.D. Dombo University of Business and Integrated Development Studies'],
+    ['kstu', 'Kumasi Technical University'],
+    ['tatu', 'Tamale Technical University'],
   ])('finds %s (TC-01 to TC-03)', (alias, name) => {
     expect(namesWith(alias)).toContain(name);
   });
@@ -57,5 +73,26 @@ describe('the real list', () => {
     expect(namesWith('ucc')).toEqual(
       expect.arrayContaining(['University of Cape Coast', 'Unique Citizens College']),
     );
+  });
+
+  it('gives schools already in the database the same aliases, through the migrations', () => {
+    const folder = new URL('./migrations/', import.meta.url);
+    const sql = readdirSync(folder, { recursive: true })
+      .filter((file) => file.endsWith('.sql'))
+      .map((file) => readFileSync(new URL(file.replaceAll('\\', '/'), folder), 'utf8'))
+      .join('\n');
+    const missing = readJson('school-aliases.json').schools.filter(({ name, aliases }) => {
+      const quoted = aliases.map((alias) => `'${alias}'`).join(', ');
+      return !sql.includes(`('${name.replaceAll("'", "''")}', ARRAY[${quoted}])`);
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it('matches the mock schools in the client', () => {
+    const mocks = JSON.parse(readFileSync(new URL('../../client/src/mocks/data/schools.json', import.meta.url), 'utf8'));
+    const real = new Map(rows.map((row) => [row.name, row]));
+    for (const { name, shortName, aliases, slug } of mocks) {
+      expect(real.get(name)).toMatchObject({ name, shortName, aliases, slug });
+    }
   });
 });

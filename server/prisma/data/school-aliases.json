@@ -1,13 +1,40 @@
 {
-  "_about": "Extra aliases merged into schools at seed time (docs/04-data-contract.md, 'Seeding schools'). Use it for nicknames and old names that the acronym rule misses. 'name' must match the school's name in schools.json exactly. Aliases are lowercase. 'shortName' is optional and is shown next to the name. Owner: the schema owner.",
+  "_about": "Extra aliases merged into schools at seed time (docs/04-data-contract.md, 'Seeding schools'). Use it for nicknames and old names that the acronym rule misses. 'name' must match the school's name in schools.json exactly. Aliases are lowercase. 'shortName' is optional and is shown next to the name. The seed skips schools that already exist, so new aliases also need a migration. Owner: the schema owner.",
   "schools": [
+    { "name": "Accra Technical University", "aliases": ["atu"] },
     {
-      "name": "University of Ghana",
-      "aliases": ["ug", "legon"]
+      "name": "Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development",
+      "aliases": ["aamusted", "usted"]
     },
+    { "name": "Bolgatanga Technical University", "aliases": ["btu"] },
     {
-      "name": "Ghana Communication Technology University",
-      "aliases": ["gtuc"]
-    }
+      "name": "C.K. Tedam University of Technology and Applied Sciences",
+      "aliases": ["ckt-utas", "cktutas", "utas"]
+    },
+    { "name": "Cape Coast Technical University", "aliases": ["cctu"] },
+    { "name": "Dr. Hilla Limann Technical University", "aliases": ["dhltu"] },
+    { "name": "Ghana Communication Technology University", "aliases": ["gctu", "gtuc"] },
+    { "name": "Ghana Institute of Management and Public Administration", "aliases": ["gimpa"] },
+    { "name": "Ho Technical University", "aliases": ["htu"] },
+    { "name": "Koforidua Technical University", "aliases": ["ktu"] },
+    { "name": "Kumasi Technical University", "aliases": ["kstu"] },
+    { "name": "Kwame Nkrumah University of Science and Technology", "aliases": ["knust"] },
+    {
+      "name": "S.D. Dombo University of Business and Integrated Development Studies",
+      "aliases": ["ubids", "sdd-ubids", "sddubids"]
+    },
+    { "name": "Sunyani Technical University", "aliases": ["stu"] },
+    { "name": "Takoradi Technical University", "aliases": ["ttu"] },
+    { "name": "Tamale Technical University", "aliases": ["tatu"] },
+    { "name": "University for Development Studies", "aliases": ["uds"] },
+    { "name": "University of Cape Coast", "aliases": ["ucc"] },
+    { "name": "University of Education, Winneba", "aliases": ["uew"] },
+    { "name": "University of Energy and Natural Resources", "aliases": ["uenr"] },
+    { "name": "University of Environment and Sustainable Development", "aliases": ["uesd"] },
+    { "name": "University of Ghana", "aliases": ["ug", "legon"] },
+    { "name": "University of Health and Allied Science", "aliases": ["uhas"] },
+    { "name": "University of Media, Arts and Communication", "aliases": ["unimac", "gij", "nafti", "gil"] },
+    { "name": "University of Mines and Technology", "aliases": ["umat"] },
+    { "name": "University of Professional Studies, Accra", "aliases": ["upsa"] }
   ]
 }
