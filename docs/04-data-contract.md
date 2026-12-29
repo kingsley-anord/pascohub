@@ -203,7 +203,7 @@ Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD
 | `GET /auth/me` | signed in | | `200 { "user": OwnAccount }` |
 | `GET /schools` | none | | `200 { "items": [School] }` (all 318, sorted by name) |
 | `GET /schools/:slug/courses?q=` | none | `q`: matches the start of the code or any part of the title | `200 { "items": [Course] }` (at most 20) |
-| `GET /papers?school=&course=&year=&semester=&sort=&page=` | none | `school`: slug (required); `course`: code; `sort`: `newest` (default) or `top`; `page`: from 1 | `200 { "items": [PaperSummary], "page", "pageSize": 20, "total" }` |
+| `GET /papers?school=&course=&year=&semester=&sort=&page=` | none | `school`: slug (optional: without one, papers from every school); `course`: code; `sort`: `newest` (default) or `top`; `page`: from 1 | `200 { "items": [PaperSummary], "page", "pageSize": 20, "total" }` (active papers only) |
 | `GET /papers/:id` | optional | | `200 { "paper": PaperDetail }` |
 | `POST /papers/:id/view` | signed in | | `200 { "counted": true, "viewCount" }` (`counted: false` for a repeat or own view) |
 | `POST /papers` | signed in | multipart: `schoolId`, `courseCode`, `courseTitle`, `year`, `semester`, `examType`, `level`?, `lecturer`?, `files[]` | `201 { "paper": PaperDetail }` |

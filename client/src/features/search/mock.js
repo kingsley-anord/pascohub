@@ -1,6 +1,6 @@
 import { normaliseCourseCode } from '@/lib/courseCode';
 import { respond } from '@/mocks/respond';
-import { db, findSchool, toPaperSummary, validationError } from '@/mocks/store';
+import { db, findSchool, toPaperSummary } from '@/mocks/store';
 
 const PAGE_SIZE = 20;
 
@@ -10,11 +10,10 @@ const byTop = (a, b) => b.voteCount - a.voteCount || b.viewCount - a.viewCount;
 export function searchPapers({ school, course, year, semester, sort = 'newest', page = 1 }) {
   return respond(
     () => {
-      if (!school) throw validationError({ school: 'Pick a school first.' });
-      const schoolId = findSchool(school).id;
+      const schoolId = school && findSchool(school).id;
       const code = course && normaliseCourseCode(course);
       const courseIds = db.courses
-        .filter((row) => row.schoolId === schoolId && (!code || row.code === code))
+        .filter((row) => (!schoolId || row.schoolId === schoolId) && (!code || row.code === code))
         .map((row) => row.id);
       const matches = db.papers
         .filter((paper) => paper.status === 'ACTIVE' && courseIds.includes(paper.courseId))

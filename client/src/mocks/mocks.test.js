@@ -76,6 +76,16 @@ describe('reading', () => {
     expect(top.items.every((paper) => paper.semester === 'FIRST')).toBe(true);
   });
 
+  it('gives the newest papers of every school when none is picked, without hidden ones', async () => {
+    const { items, total } = await settle(searchPapers({}));
+    const active = db.papers.filter((paper) => paper.status === 'ACTIVE');
+    expect(active.length).toBeLessThan(db.papers.length);
+    expect(total).toBe(active.length);
+    expect(new Set(items.map((paper) => paper.school.slug)).size).toBeGreaterThan(1);
+    const dates = items.map((paper) => paper.createdAt);
+    expect(dates).toEqual(dates.toSorted().toReversed());
+  });
+
   it('finds courses by the start of the code or part of the title', async () => {
     const codes = async (q) => (await settle(getCourses(KNUST, q))).items.map((course) => course.code);
     expect(await codes('csm-2')).toEqual(['CSM281']);

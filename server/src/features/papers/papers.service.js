@@ -82,12 +82,12 @@ function toPaperSummary({ course, files, _count, ...paper }) {
   };
 }
 
-/** Active papers at one school (FR-SRCH-01 to FR-SRCH-03). */
+/** Active papers at one school, or at every school when none is given (FR-SRCH-01 to FR-SRCH-03). */
 export async function searchPapers({ school, course, year, semester, sort = 'newest', page = 1 }) {
   // Prisma leaves out the filters that are undefined.
   const where = {
     status: 'ACTIVE',
-    course: { schoolId: await findSchoolId(school), code: course },
+    course: { schoolId: school && (await findSchoolId(school)), code: course },
     year,
     semester,
   };

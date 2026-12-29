@@ -11,14 +11,15 @@ const labelOf = ({ name, shortName }) => (shortName ? `${name} (${shortName})` :
 
 /**
  * Picks one school from the list. `value` is a School or null; `onChange` gets a School or null.
- * Typed text alone is never a value (FR-SCH-08): leaving the box without picking shows a message.
+ * Typed text alone is never a value (FR-SCH-08): leaving the box without picking shows a message, unless
+ * `isRequired` is false.
  */
-export function SchoolPicker({ value, onChange, label = 'School', error, onBlur, ...props }) {
+export function SchoolPicker({ value, onChange, label = 'School', error, isRequired = true, onBlur, ...props }) {
   const [text, setText] = useState('');
   const [hasLeft, setHasLeft] = useState(false);
   const { data, error: loadError, isLoading, retry } = useRequest('schools', getSchools);
 
-  const isUnpicked = hasLeft && !value && text.trim() !== '';
+  const isUnpicked = isRequired && hasLeft && !value && text.trim() !== '';
 
   return (
     <Field label={label} error={error ?? (isUnpicked ? 'Pick a school from the list.' : undefined)}>

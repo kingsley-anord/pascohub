@@ -1,23 +1,22 @@
-import { ChevronRight, School, Trophy, Upload } from 'lucide-react';
-import { Link, useNavigate } from 'react-router';
+import { School } from 'lucide-react';
+import { useNavigate } from 'react-router';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useSession } from '@/features/auth/session';
 import { getSchools } from '@/features/schools/api';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { useRequest } from '@/lib/useRequest';
 
+import { LatestPapers } from './LatestPapers';
 import { PaperStack } from './PaperStack';
 
-/** S-01: pick a school to see its papers, or go on to Upload or the Leaderboard. */
+/** S-01: pick a school to see its papers, or open one of the newest from any school. */
 export default function HomePage() {
-  const { status } = useSession();
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
+    <div className="flex flex-col gap-6 md:gap-8">
       <title>PascoHub: past exam questions</title>
       <section className="grid items-center gap-8 rounded-lg border bg-primary-soft p-4 md:p-8 lg:grid-cols-5 lg:p-12">
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
@@ -31,20 +30,7 @@ export default function HomePage() {
         </div>
         <PaperStack className="hidden lg:col-span-2 lg:block" />
       </section>
-      <nav aria-label="More to do" className="grid gap-3 md:grid-cols-2 md:gap-6">
-        <ActionLink
-          to="/upload"
-          icon={Upload}
-          title={status === 'guest' ? 'Log in to upload' : 'Upload a paper'}
-          description="Share a past question paper and earn stars."
-        />
-        <ActionLink
-          to="/leaderboard"
-          icon={Trophy}
-          title="Leaderboard"
-          description="See who has earned the most stars."
-        />
-      </nav>
+      <LatestPapers />
     </div>
   );
 }
@@ -75,6 +61,7 @@ function SchoolSearch() {
       <SchoolPicker
         label="Find your school"
         value={null}
+        isRequired={false} // its message would push the papers down under a tap, which then misses
         onChange={(school) => {
           if (school) navigate(`/search?school=${encodeURIComponent(school.slug)}`);
         }}
@@ -90,23 +77,6 @@ function SchoolSearchSkeleton() {
       <Skeleton className="h-4 w-32" />
       <Skeleton className="h-11" />
       <Skeleton className="h-4 w-full max-w-sm" />
-    </Card>
-  );
-}
-
-function ActionLink({ to, icon: Icon, title, description }) {
-  return (
-    <Card className="relative flex items-center gap-4 p-4 transition-colors hover:border-primary has-focus-visible:border-primary md:p-6">
-      <span className="grid size-12 shrink-0 place-content-center rounded-md bg-primary-soft text-primary">
-        <Icon className="size-6" aria-hidden="true" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <Link to={to} className="text-lg font-semibold text-gray-900 after:absolute after:inset-0 after:rounded-lg">
-          {title}
-        </Link>
-        <p className="text-gray-600">{description}</p>
-      </div>
-      <ChevronRight className="size-5 shrink-0 text-gray-500" aria-hidden="true" />
     </Card>
   );
 }

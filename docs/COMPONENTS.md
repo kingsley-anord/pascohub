@@ -35,7 +35,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `Field` | Label, control, hint and error message, linked for screen readers |
 | `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |
 | `CheckboxField` | A tick box with its text and error message |
-| `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. |
+| `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `showSchool` adds the school, for lists of many schools. |
 | `Pagination` | Previous and Next |
 | `StarCount` | A person's stars |
 | `EmptyState` | Nothing to show: say what is missing and what to do next |

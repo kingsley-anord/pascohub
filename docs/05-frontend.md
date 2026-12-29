@@ -8,7 +8,7 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 
 | ID | Screen | Route | Who | Data |
 | --- | --- | --- | --- | --- |
-| S-01 | Home | `/` | everyone | `GET /schools` |
+| S-01 | Home | `/` | everyone | `GET /schools`, `GET /papers` |
 | S-02 | Search results | `/search?school=&course=&year=&semester=&sort=&page=` | everyone | `GET /papers`, `GET /schools/:slug/courses` |
 | S-03 | Paper | `/papers/:id` | everyone (hidden papers: owner and admin) | `GET /papers/:id`, `POST /papers/:id/view`, `/vote`, `/report`, `DELETE /papers/:id` |
 | S-04 | Upload | `/upload` | signed in | `GET /schools`, `GET /schools/:slug/courses`, `POST /papers` |
@@ -24,8 +24,9 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 ### S-01 Home
 - The app name, one line on what it does, and the school picker ([School search ranking](#school-search-ranking)).
 - Picking a school opens S-02 for that school.
-- Links: Upload (or Log in to upload), Leaderboard.
-- Empty: not possible (318 schools). Error: the school list failed to load.
+- "Latest papers": the 6 newest active papers from every school, as cards that also show the school.
+- Empty: "Be the first to upload" with an upload button (the school list is never empty: 318 schools).
+- Errors: the school list and the latest papers load apart, so if one fails the other still works.
 
 ### S-02 Search results
 - The chosen school at the top (tap to change), a course autocomplete (code and title), year and

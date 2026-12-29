@@ -62,7 +62,7 @@ entry, then update it here.
 
 | ID | Rule |
 | --- | --- |
-| FR-SRCH-01 | Search needs a school. Course, year and semester are optional filters. |
+| FR-SRCH-01 | The search page needs a school. Course, year and semester are optional filters. The API also answers without a school, with papers from every school; Home uses that for "Latest papers" ([D-029](DECISIONS.md)). |
 | FR-SRCH-02 | Only papers with status `ACTIVE` are returned. |
 | FR-SRCH-03 | Results come 20 per page, sorted by newest (default) or top (most upvotes, then most views). |
 | FR-SRCH-04 | Result lists show thumbnails, never full images. |

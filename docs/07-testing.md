@@ -53,7 +53,7 @@ Run it on the live site the day before the demo and again an hour before. Nothin
 change. Use a phone for steps 3 to 7.
 
 1. Open the API's `/api/health` a minute early (it sleeps when idle) and wait for `{ "ok": true }`.
-2. Open the site. Home loads with the school picker.
+2. Open the site. Home loads with the school picker and the latest papers.
 3. Type `knust`: KNUST is first. Pick it, pick a course with papers, filter by year.
 4. Open a paper: pages load and scroll; the uploader's nickname shows.
 5. Sign up as a new demo user (a made-up nickname and an `@example.com` email).

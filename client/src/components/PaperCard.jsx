@@ -5,11 +5,11 @@ import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 
-/** One paper in a list. `paper` is a PaperSummary from the data contract. */
-export function PaperCard({ paper }) {
-  const { course, uploader } = paper;
+/** One paper in a list. `paper` is a PaperSummary from the data contract. `showSchool` is for lists of many schools. */
+export function PaperCard({ paper, showSchool = false }) {
+  const { school, course, uploader } = paper;
   return (
-    <Card className="relative flex gap-3 p-3 transition-colors hover:border-primary has-focus-visible:border-primary">
+    <Card className="relative flex h-full gap-3 p-3 transition-colors hover:border-primary has-focus-visible:border-primary">
       <Thumbnail paper={paper} />
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="text-lg font-bold text-primary">
@@ -18,6 +18,7 @@ export function PaperCard({ paper }) {
           </Link>
         </h3>
         <p className="truncate text-gray-900">{course.title}</p>
+        {showSchool && <p className="mt-1 line-clamp-2 text-sm font-medium text-gray-700">{school.name}</p>}
         <p className="mt-1 text-sm text-gray-600">
           {paper.year}, {SEMESTER_LABELS[paper.semester]}
           <br />
@@ -49,13 +50,14 @@ function Thumbnail({ paper }) {
   return <img src={paper.thumbUrl} alt="" loading="lazy" className={`${frame} bg-white object-cover object-top`} />;
 }
 
-export function PaperCardSkeleton() {
+export function PaperCardSkeleton({ showSchool = false }) {
   return (
     <Card className="flex gap-3 p-3">
       <Skeleton className="h-32 w-24 shrink-0 rounded-sm" />
       <div className="flex flex-1 flex-col gap-2 py-1">
         <Skeleton className="h-5 w-24" />
         <Skeleton className="h-5 w-full" />
+        {showSchool && <Skeleton className="h-9 w-full" />}
         <Skeleton className="h-4 w-32" />
         <Skeleton className="mt-auto h-4 w-full" />
       </div>

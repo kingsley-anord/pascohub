@@ -7,7 +7,7 @@ import * as service from './papers.service.js';
 const MAX_PAGE = 100_000;
 
 const searchQuery = z.object({
-  school: z.string('Pick a school first.').min(1, 'Pick a school first.'),
+  school: optional(z.string('Pick one school.')),
   course: optional(courseCode),
   year: optional(year),
   semester: optional(semester),

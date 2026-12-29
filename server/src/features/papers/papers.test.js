@@ -85,7 +85,27 @@ describe('GET /papers', () => {
     expect(orderBy[0]).toEqual({ createdAt: 'desc' });
   });
 
-  it.each(['', '?school=a&page=0', '?school=a&year=soon', '?school=a&sort=old', '?school=a&school=b'])(
+  it.each(['', '?school='])('gives the newest active papers of every school for "%s"', async (query) => {
+    const { status, body } = await call('GET', query);
+    expect(status).toBe(200);
+    expect(prisma.school.findUnique).not.toHaveBeenCalled();
+    const { where, orderBy, select } = prisma.paper.findMany.mock.calls[0][0];
+    expect(where).toEqual({ status: 'ACTIVE', course: {} });
+    expect(prisma.paper.count).toHaveBeenCalledWith({ where });
+    expect(orderBy[0]).toEqual({ createdAt: 'desc' });
+    // Nothing private is read, and nothing internal is sent.
+    expect(select.uploader).toEqual({ select: { nickname: true } });
+    expect(body.items[0]).toMatchObject({ school: { name: 'A' }, uploader: { nickname: 'sample_student' } });
+    for (const field of ['uploaderId', 'status', 'files', 'reportCount']) expect(body.items[0]).not.toHaveProperty(field);
+  });
+
+  it('says so when the school does not exist, instead of showing every school', async () => {
+    prisma.school.findUnique.mockResolvedValue(null);
+    expect(await call('GET', '?school=nope')).toMatchObject({ status: 404, body: { error: { code: 'NOT_FOUND' } } });
+    expect(prisma.paper.findMany).not.toHaveBeenCalled();
+  });
+
+  it.each(['?page=0', '?school=a&page=0', '?school=a&year=soon', '?school=a&sort=old', '?school=a&school=b'])(
     'refuses "%s"',
     async (query) => {
       expect(await call('GET', query)).toMatchObject({ status: 400, body: { error: { code: 'VALIDATION_ERROR' } } });
