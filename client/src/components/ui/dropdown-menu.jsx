@@ -21,6 +21,10 @@ function DropdownMenuContent({ className, ...props }) {
   );
 }
 
+function DropdownMenuLabel({ className, ...props }) {
+  return <MenuPrimitive.Label className={cn('px-3 py-2 font-semibold wrap-break-word', className)} {...props} />;
+}
+
 /** One row. `asChild` makes a Link of it. `onSelect` runs on a tap, Enter or Space, and the menu closes. */
 function DropdownMenuItem({ className, ...props }) {
   return (
@@ -34,4 +38,15 @@ function DropdownMenuItem({ className, ...props }) {
   );
 }
 
-export { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger };
+function DropdownMenuSeparator({ className, ...props }) {
+  return <MenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-gray-200', className)} {...props} />;
+}
+
+export {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+};

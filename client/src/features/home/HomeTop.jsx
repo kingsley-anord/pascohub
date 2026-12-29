@@ -1,8 +1,8 @@
-import { MoreMenu } from '@/components/MoreMenu';
+import { AccountMenu } from '@/components/AccountMenu';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSession } from '@/features/auth/session';
 
-/** Home's navy top on phones, in place of the header: the logo, the three dots and a greeting. */
+/** Home's navy top on phones, in place of the header: the logo, the account menu and a greeting. */
 export function HomeTop() {
   const { status, user } = useSession();
   return (
@@ -13,7 +13,7 @@ export function HomeTop() {
             <img src="/icon.svg" alt="" className="size-9" />
             PascoBooks
           </p>
-          <MoreMenu />
+          <AccountMenu />
         </div>
         <h1 className="mt-6 text-2xl font-bold wrap-break-word">
           {status === 'restoring' ? <GreetingSkeleton /> : user ? `Hi, ${user.nickname}` : 'Welcome'}

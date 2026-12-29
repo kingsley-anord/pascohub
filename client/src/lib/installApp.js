@@ -40,7 +40,7 @@ export function watchInstall() {
   update({ isInstalled: isOpenAsApp || wasInstalled() });
 
   window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault(); // no banner by itself: the More menu has Install app
+    event.preventDefault(); // no banner by itself: the account menu has Install app
     remember(false); // the browser only offers it when the app is not installed
     update({ offer: event, isInstalled: false });
   });

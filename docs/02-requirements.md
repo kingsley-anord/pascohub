@@ -129,7 +129,7 @@ entry, then update it here.
 | FR-SYS-04 | Every screen handles loading, empty and error states and works on a phone first (360 px wide), in light and dark mode. |
 | FR-SYS-05 | When the API takes more than 5 seconds to answer (it sleeps when idle), the screen says it is waking up and can take up to a minute. |
 | FR-SYS-06 | Unknown pages show the Not found screen with a way back to search. |
-| FR-SYS-07 | The three dots at the top right open a menu with About, Install app and Share app, the same for everyone. Install app is hidden when the app is known to be installed. |
+| FR-SYS-07 | The person icon at the top right opens a menu with your profile or Log in, About, Install app, Share app and Log out. Install app is hidden when the app is known to be installed. |
 
 ## Non-functional rules
 

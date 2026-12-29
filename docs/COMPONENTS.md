@@ -32,7 +32,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | Component | Use it for |
 | --- | --- |
 | `Layout`, `Header`, `BottomNav` | Around every page already. Don't add them to a screen. |
-| `MoreMenu`, `InstallSteps` | The three dots at the top right and their menu. In the header already. |
+| `AccountMenu`, `InstallSteps` | The circle at the top right and its menu. In the header already. The rows are in `accountMenuItems.js`. |
 | `PageHeader` | The title at the top of a page. Also sets the browser tab's title. |
 | `Field` | Label, control, hint and error message, linked for screen readers |
 | `PasswordInput` | An `Input` for a password, with a show/hide button. Goes inside a `Field` |
