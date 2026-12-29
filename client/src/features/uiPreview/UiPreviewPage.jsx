@@ -37,11 +37,13 @@ import { SAMPLE_PAPERS } from './samplePapers';
 const COLOURS = [
   ['primary', 'bg-primary'],
   ['primary-dark', 'bg-primary-dark'],
+  ['primary-deep', 'bg-primary-deep'],
   ['primary-soft', 'bg-primary-soft'],
   ['accent', 'bg-accent'],
   ['success', 'bg-success'],
   ['warning', 'bg-warning'],
   ['error', 'bg-error'],
+  ['card', 'bg-card'],
   ['gray-50', 'bg-gray-50'],
   ['gray-100', 'bg-gray-100'],
   ['gray-200', 'bg-gray-200'],

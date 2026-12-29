@@ -7,7 +7,7 @@ export function ErrorState({ error, onRetry }) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-center gap-3 rounded-lg border bg-white px-4 py-10 text-center"
+      className="flex flex-col items-center gap-3 rounded-lg border bg-card px-4 py-10 text-center"
     >
       <CircleAlert className="size-8 text-error" aria-hidden="true" />
       <p className="max-w-sm text-gray-800">{error?.message ?? 'Something went wrong. Try again.'}</p>

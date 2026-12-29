@@ -10,28 +10,25 @@ import { getSchools } from '@/features/schools/api';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { useRequest } from '@/lib/useRequest';
 
+import { HomeTop } from './HomeTop';
 import { LatestPapers } from './LatestPapers';
-import { PaperStack } from './PaperStack';
+import { PopularSchools } from './PopularSchools';
 
 /** S-01: pick a school to see its papers, or open one of the newest from any school. */
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-6 md:gap-8">
+    <>
       <title>PascoHub: past exam questions</title>
-      <section className="grid items-center gap-8 rounded-lg border bg-primary-soft p-4 md:p-8 lg:grid-cols-5 lg:p-12">
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
-          <div>
-            <h1 className="text-2xl font-bold text-primary">PascoHub</h1>
-            <p className="mt-1 max-w-prose text-lg text-gray-800">
-              Find and share past exam questions from Ghanaian tertiary schools.
-            </p>
-          </div>
+      <HomeTop />
+      <div className="page-width flex flex-col gap-8 pb-6 md:pb-8">
+        {/* The search sits over the edge of the top section. */}
+        <div className="relative mx-auto -mt-16 flex w-full max-w-2xl flex-col gap-4">
           <SchoolSearch />
+          <PopularSchools />
         </div>
-        <PaperStack className="hidden lg:col-span-2 lg:block" />
-      </section>
-      <LatestPapers />
-    </div>
+        <LatestPapers />
+      </div>
+    </>
   );
 }
 
@@ -57,7 +54,7 @@ function SchoolSearch() {
     );
   }
   return (
-    <Card className="p-4 md:p-6">
+    <Card className="rounded-2xl p-4 shadow-md md:p-6">
       <SchoolPicker
         label="Find your school"
         value={null}
@@ -66,17 +63,15 @@ function SchoolSearch() {
           if (school) navigate(`/search?school=${encodeURIComponent(school.slug)}`);
         }}
       />
-      <p className="mt-2 text-sm text-gray-600">Pick it from the list to see its papers. No account needed.</p>
     </Card>
   );
 }
 
 function SchoolSearchSkeleton() {
   return (
-    <Card role="status" aria-label="Loading the schools" className="flex flex-col gap-2 p-4 md:p-6">
+    <Card role="status" aria-label="Loading the schools" className="flex flex-col gap-2 rounded-2xl p-4 shadow-md md:p-6">
       <Skeleton className="h-4 w-32" />
       <Skeleton className="h-11" />
-      <Skeleton className="h-4 w-full max-w-sm" />
     </Card>
   );
 }

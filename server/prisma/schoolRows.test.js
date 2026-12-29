@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import { POPULAR_SCHOOLS } from '../../client/src/features/home/popularSchools.js';
 import { buildSchoolRows, makeAcronym, makeSlug } from './schoolRows.js';
 
 const readJson = (name) => JSON.parse(readFileSync(new URL(`./data/${name}`, import.meta.url), 'utf8'));
@@ -36,6 +37,14 @@ describe('the real list', () => {
     expect(rows).toHaveLength(318);
     expect(new Set(rows.map((row) => row.name)).size).toBe(318);
     expect(new Set(rows.map((row) => row.slug)).size).toBe(318);
+  });
+
+  it("has every school that Home's one-tap buttons open", () => {
+    for (const { label, name, slug } of POPULAR_SCHOOLS) {
+      const school = rows.find((row) => row.slug === slug);
+      expect(school?.name).toBe(name);
+      expect(school.aliases).toContain(label.toLowerCase());
+    }
   });
 
   it('has clean lowercase aliases', () => {

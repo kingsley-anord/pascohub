@@ -24,21 +24,26 @@ example webaim.org/resources/contrastchecker): body text needs at least **4.5:1*
 | --- | --- | --- | --- | --- |
 | `primary` | `bg-primary`, `text-primary` | `#1D4390` | 9.30 | Main buttons, links, the logo |
 | `primary-dark` | `hover:bg-primary-dark` | `#14306B` | 12.61 | Hover and pressed states |
-| `primary-soft` | `bg-primary-soft` | `#EAF0FA` | background | The highlighted row in a list, secondary buttons (`primary` on it: 8.12) |
+| `primary-deep` | `bg-primary-deep` | `#0F2452` | 15.06 | Home's top section, under white or `gray-200` text (11.24) |
+| `primary-soft` | `bg-primary-soft` | `#E1E9F7` | background | The highlighted row in a list, secondary buttons (`primary` on it: 7.62) |
 | `accent` | `text-accent`, `fill-accent` | `#C77700` | 3.46 | Stars and icons only, never text |
 | `success` | `text-success` | `#18794E` | 5.41 | "Uploaded" messages |
 | `warning` | `text-warning` | `#9A5B00` | 5.43 | "Waking up the server" |
 | `error` | `text-error`, `border-error` | `#C4281C` | 5.73 | Form errors, failed requests |
-| `gray-50` | `bg-gray-50` | `#F6F8FB` | background | The page |
-| `gray-100` | `bg-gray-100` | `#EDF0F5` | background | Hover, disabled boxes |
-| `gray-200` | `border-gray-200` | `#DDE2EA` | 1.30 | Lines that only decorate, skeletons |
+| `card` | `bg-card` | `#FAFBFD` | background | Cards, empty and error boxes. White is for the boxes people type in |
+| `gray-50` | `bg-gray-50` | `#EFF2F7` | background | The page |
+| `gray-100` | `bg-gray-100` | `#E6EAF1` | background | Hover, disabled boxes |
+| `gray-200` | `border-gray-200` | `#D9DFE8` | 1.34 | Lines that only decorate, skeletons |
 | `gray-300` | `border-gray-300` | `#C4CBD6` | 1.63 | Dashed empty boxes |
-| `gray-400` | `border-input` | `#8590A2` | 3.23 | Borders of inputs |
-| `gray-500` | `text-gray-500` | `#647084` | 5.01 | Placeholders, quiet icons |
+| `gray-400` | `border-input` | `#7D889B` | 3.58 | Borders of inputs |
+| `gray-500` | `text-gray-500` | `#5F6B7F` | 5.41 | Placeholders, quiet icons |
 | `gray-600` | `text-gray-600` | `#4C576A` | 7.29 | Secondary text |
 | `gray-700` | `text-gray-700` | `#364052` | 10.44 | Ghost buttons |
 | `gray-800` | `text-gray-800` | `#222B3A` | 14.24 | Labels |
 | `gray-900` | `text-gray-900` | `#131A26` | 17.45 | Body text, titles |
+
+The page and the cards are soft on purpose, so check colours on `gray-50`, the darker of the two: there `gray-500` has
+4.8, `success` and `warning` 4.8, `error` 5.1, and `accent` and `gray-400` (never text) 3.1 or more.
 
 Tailwind's own palette is switched off, so only these colours exist. shadcn/ui names (`background`, `muted`,
 `destructive`, `border`, `input`, `ring` and so on) point at the same values in the config. shadcn/ui normally

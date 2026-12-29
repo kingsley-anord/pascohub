@@ -27,7 +27,7 @@ export function SchoolPicker({ value, onChange, label = 'School', error, isRequi
         <Combobox
           {...control}
           {...props}
-          placeholder="Name or short name, like KNUST"
+          placeholder="Type a name, like KNUST"
           text={value ? labelOf(value) : text}
           onTextChange={(next) => {
             setText(next);

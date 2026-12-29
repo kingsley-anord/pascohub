@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 export function Layout() {
   const isServerSlow = useIsServerSlow();
   const isWelcome = useShowWelcome();
+  const isHome = useLocation().pathname === '/' && !isWelcome;
   useLoginRedirect();
 
   return (
@@ -27,15 +28,17 @@ export function Layout() {
           >
             Skip to the page
           </a>
-          <Header />
+          <Header isHome={isHome} />
         </>
       )}
+      {/* Home has no header on phones, so this keeps the notices and the page clear of the notch. */}
+      {isHome && <div className="bg-primary-deep pt-[env(safe-area-inset-top)] md:hidden" />}
       <UpdateNotice />
       {isServerSlow && <SlowServerNotice />}
       <main
         id="main"
         tabIndex={-1}
-        className={cn('flex-1 outline-none', isWelcome ? 'flex flex-col' : 'page-width py-6 md:py-8')}
+        className={cn('flex-1 outline-none', isWelcome && 'flex flex-col', !isWelcome && !isHome && 'page-width py-6 md:py-8')}
       >
         <Outlet />
       </main>

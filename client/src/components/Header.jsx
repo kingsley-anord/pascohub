@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router';
 
 import { AccountLink } from '@/features/auth/AccountLink';
+import { cn } from '@/lib/utils';
 
 const LINKS = [
   { to: '/search', label: 'Search' },
@@ -8,10 +9,18 @@ const LINKS = [
   { to: '/leaderboard', label: 'Leaderboard' },
 ];
 
-/** The top bar. On phones the page links are in BottomNav instead. */
-export function Header() {
+/**
+ * The top bar. On phones the page links are in BottomNav instead. `isHome`: Home's own top section has the logo and
+ * the profile on phones, so the bar only shows on wide screens, in the same navy.
+ */
+export function Header({ isHome = false }) {
   return (
-    <header className="bg-primary pt-[env(safe-area-inset-top)] text-white [&_a]:focus-visible:-outline-offset-2 [&_a]:focus-visible:outline-white">
+    <header
+      className={cn(
+        'pt-[env(safe-area-inset-top)] text-white [&_a]:focus-visible:-outline-offset-2 [&_a]:focus-visible:outline-white',
+        isHome ? 'hidden bg-primary-deep md:block' : 'bg-primary',
+      )}
+    >
       <div className="page-width flex items-center gap-x-6">
         <Link to="/" className="flex h-14 shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
           <img src="/icon.svg" alt="" className="size-9" />

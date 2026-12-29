@@ -2,15 +2,16 @@
 // Every colour, font and text size in the app comes from here, including the shadcn/ui components.
 
 const white = '#FFFFFF';
-const primary = { DEFAULT: '#1D4390', dark: '#14306B', soft: '#EAF0FA', foreground: white };
+const primary = { DEFAULT: '#1D4390', dark: '#14306B', deep: '#0F2452', soft: '#E1E9F7', foreground: white };
+const card = '#FAFBFD'; // softer than white, which is kept for the boxes people type in
 const error = '#C4281C';
 const gray = {
-  50: '#F6F8FB',
-  100: '#EDF0F5',
-  200: '#DDE2EA',
+  50: '#EFF2F7',
+  100: '#E6EAF1',
+  200: '#D9DFE8',
   300: '#C4CBD6',
-  400: '#8590A2',
-  500: '#647084',
+  400: '#7D889B',
+  500: '#5F6B7F',
   600: '#4C576A',
   700: '#364052',
   800: '#222B3A',
@@ -35,7 +36,7 @@ export default {
       // The names shadcn/ui components use, pointing at the same values.
       background: white,
       foreground: gray[900],
-      card: { DEFAULT: white, foreground: gray[900] },
+      card: { DEFAULT: card, foreground: gray[900] },
       popover: { DEFAULT: white, foreground: gray[900] },
       secondary: { DEFAULT: gray[100], foreground: gray[800] },
       muted: { DEFAULT: gray[100], foreground: gray[600] },

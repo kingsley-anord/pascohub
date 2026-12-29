@@ -40,6 +40,12 @@ it('shows the 6 newest papers from every school, each with its school and a link
   expect(searchPapers).toHaveBeenCalledWith({ sort: 'newest' });
 });
 
+it('keeps the cards short: course, school, year and semester', () => {
+  const html = render({ data: { items: PAPERS } });
+  for (const text of ['PDF', 'CSM281', 'Data Structures', '2024, 1st semester']) expect(html).toContain(text);
+  expect(html).not.toMatch(/Resit|kofi_codes|upvote/);
+});
+
 it('only says there are no papers yet', () => {
   const html = render({ data: { items: [] } });
   expect(html).toContain('No papers yet');

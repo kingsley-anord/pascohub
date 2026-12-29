@@ -25,9 +25,14 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-01 Home
 - Guests see S-10 here first, until they sign in or choose to browse.
-- The app name, one line on what it does, and the school picker ([School search ranking](#school-search-ranking)).
+- A navy top section: "Hi, <nickname>" (guests: "Welcome") and "Which paper are you looking for?". On phones it also
+  has the logo, the name and a profile circle (guests: log in), and the header is hidden.
+- Over its bottom edge, the school picker ([School search ranking](#school-search-ranking)).
+- One-tap buttons for GCTU, KNUST, UG, UCC and UMaT, each opening S-02. The list is in
+  `client/src/features/home/popularSchools.js`. They work even when the school list doesn't load.
 - Picking a school opens S-02 for that school.
-- "Latest papers": the 6 newest active papers from every school, as cards that also show the school.
+- "Latest papers": the 6 newest active papers from every school. Each card has the thumbnail or a PDF badge, course code, title,
+  school, year and semester.
 - Empty: "No papers yet. New uploads will show here." (the school list is never empty: 318 schools).
 - Errors: the school list and the latest papers load apart, so if one fails the other still works.
 

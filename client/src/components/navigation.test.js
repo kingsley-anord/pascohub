@@ -13,9 +13,9 @@ vi.mock('@/features/auth/session', () => ({ useSession: vi.fn() }));
 const GUEST = { status: 'guest' };
 const KOFI = { status: 'user', user: { nickname: 'kofi_codes' } };
 
-function render(component, address, session = GUEST) {
+function render(component, address, session = GUEST, props = {}) {
   useSession.mockReturnValue(session);
-  return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [address] }, createElement(component)));
+  return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [address] }, createElement(component, props)));
 }
 
 /** The links in the order they show, as [text, address, whether it is the page you are on]. */
@@ -57,4 +57,9 @@ it('shows the icon and the name in the header, next to the links', () => {
     ['Leaderboard', '/leaderboard', false],
     ['Log in', '/login', false],
   ]);
+});
+
+it('hides the header on phones only at Home, which has its own top', () => {
+  expect(render(Header, '/', GUEST, { isHome: true })).toMatch(/<header class="[^"]*hidden[^"]*md:block/);
+  expect(render(Header, '/search')).not.toMatch(/<header class="[^"]*hidden/);
 });

@@ -16,10 +16,10 @@ export function LatestPapers() {
       <h2 id="latest-papers" className="text-lg font-semibold">
         Latest papers
       </h2>
-      {isLoading && <PaperList isLoading showSchool />}
+      {isLoading && <PaperList isLoading isBrief />}
       {error && <ErrorState error={error} onRetry={retry} />}
       {data?.items.length === 0 && <NoPapers />}
-      {data?.items.length > 0 && <PaperList papers={data.items.slice(0, SHOWN)} showSchool />}
+      {data?.items.length > 0 && <PaperList papers={data.items.slice(0, SHOWN)} isBrief />}
     </section>
   );
 }
