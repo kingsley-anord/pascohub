@@ -93,5 +93,8 @@ with the new contrast numbers in this file.
 - Phone first: design at 360 px wide, then 768 px and 1280 px.
 - Tap targets at least 44 px high. Visible focus outlines for keyboard users.
 - Spacing from Tailwind's default scale (`p-2`, `p-4`, `gap-6`); no one-off pixel values.
+- The phone bar floats on "clear glass" (`glass` in `client/src/index.css`): white at 65% over a blur, or nearly
+  solid white without blur or when people ask for less transparency. Text on glass is `gray-800` or `primary-dark`,
+  which pass WCAG AA even over black.
 - Every screen needs a loading, an empty and an error look ([05-frontend.md](05-frontend.md)).
 - The shared components already do all of this: [COMPONENTS.md](COMPONENTS.md).

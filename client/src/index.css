@@ -18,7 +18,7 @@
   /* Keeps whatever has the keyboard's focus above the bottom bar on phones. */
   @media (width < 48rem) {
     html {
-      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+      scroll-padding-bottom: calc(5.5rem + max(0.75rem, env(safe-area-inset-bottom)));
     }
   }
 
@@ -33,6 +33,33 @@
   @apply mx-auto w-full max-w-6xl;
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* A bar that floats at the bottom of the screen, clear of its edges, the notch and the iPhone's home line. */
+@utility floating-bar {
+  --gap-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  --gap-side: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: sticky;
+  bottom: var(--gap-bottom);
+  width: min(100% - 2 * var(--gap-side), 32rem);
+  margin: 0 auto var(--gap-bottom);
+}
+
+/* Clear glass: what is behind shows through, blurred. Nearly solid white where that can't work or isn't wanted. */
+@utility glass {
+  @apply border border-white bg-white/95 shadow-lg;
+
+  @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+    @apply bg-white/65;
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
+  }
+
+  @media (prefers-reduced-transparency: reduce) or (prefers-contrast: more) {
+    @apply bg-white/95;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
