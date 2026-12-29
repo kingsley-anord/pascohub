@@ -78,13 +78,25 @@ describe('GET /papers', () => {
     expect(query.orderBy.slice(0, 2)).toEqual([{ voteCount: 'desc' }, { viewCount: 'desc' }]);
   });
 
-  it('treats empty filters as not given and sorts by newest', async () => {
+  it('treats empty filters as not given', async () => {
     expect((await call('GET', '?school=a&course=&year=&semester=&page=')).body.page).toBe(1);
     expect((await call('GET', '?semester=THIRD')).status).toBe(200); // older papers have it
-    const { where, orderBy } = prisma.paper.findMany.mock.calls[0][0];
-    expect(where).toEqual({ status: 'ACTIVE', course: { schoolId: 7 } });
-    expect(orderBy[0]).toEqual({ createdAt: 'desc' });
+    expect(prisma.paper.findMany.mock.calls[0][0].where).toEqual({ status: 'ACTIVE', course: { schoolId: 7 } });
   });
+
+  it.each(['', '&sort=newest', '&course=CSC201&year=2024&semester=FIRST&page=2'])(
+    'sorts one school course by course, newest year first, before it cuts the pages (FR-SRCH-05): "%s"',
+    async (query) => {
+      expect((await call('GET', `?school=a${query}`)).status).toBe(200);
+      expect(prisma.paper.findMany.mock.calls[0][0].orderBy).toEqual([
+        { course: { code: 'asc' } },
+        { year: 'desc' },
+        { semester: 'desc' },
+        { createdAt: 'desc' },
+        { id: 'desc' }, // never two papers in the same place, so none is missed between pages
+      ]);
+    },
+  );
 
   it.each(['', '?school='])('gives the newest active papers of every school for "%s"', async (query) => {
     const { status, body } = await call('GET', query);

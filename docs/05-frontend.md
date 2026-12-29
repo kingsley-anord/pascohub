@@ -44,7 +44,10 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 ### S-02 Search results
 - Without a school: the school picker, then the papers of every school, with the sort switch and pages.
 - The chosen school at the top (tap to change), a course autocomplete (code and title), year and
-  semester filters, and a sort switch (Newest, Top).
+  semester filters, and a sort switch (By course, Top). Without a school the switch says Newest and Top.
+- By course: one heading for each course with its code and title, and its papers under it, newest year first. A course that
+  goes on over the page has its heading there again. These cards start with the year and semester, not the course.
+- Top, and the papers of every school: one plain list.
 - A list of paper cards: thumbnail (or a PDF badge), course code and title, year, semester, exam type,
   uploader nickname, vote count.
 - Loading: the loading star (`LoadingStar`), also after a new filter, sort or page.

@@ -4,7 +4,10 @@ import { db, findSchool, toPaperSummary } from '@/mocks/store';
 
 const PAGE_SIZE = 20;
 
+const codeOf = ({ courseId }) => db.courses.find((row) => row.id === courseId).code;
 const byNewest = (a, b) => b.createdAt.localeCompare(a.createdAt);
+const byCourse = (a, b) =>
+  codeOf(a).localeCompare(codeOf(b)) || b.year - a.year || b.semester.localeCompare(a.semester) || byNewest(a, b);
 const byTop = (a, b) => b.voteCount - a.voteCount || b.viewCount - a.viewCount;
 
 export function searchPapers({ school, course, year, semester, sort = 'newest', page = 1 }) {
@@ -19,7 +22,7 @@ export function searchPapers({ school, course, year, semester, sort = 'newest', 
         .filter((paper) => paper.status === 'ACTIVE' && courseIds.includes(paper.courseId))
         .filter((paper) => !year || paper.year === Number(year))
         .filter((paper) => !semester || paper.semester === semester)
-        .toSorted(sort === 'top' ? byTop : byNewest);
+        .toSorted(sort === 'top' ? byTop : schoolId ? byCourse : byNewest);
       const start = (Number(page) - 1) * PAGE_SIZE;
       return {
         items: matches.slice(start, start + PAGE_SIZE).map(toPaperSummary),

@@ -65,6 +65,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-51 | NFR-05 | Search, then open a photo paper and a PDF: in light and dark mode, with "reduce motion" on, and with a screen reader | The star shows until the papers or pages do. With reduced motion nothing moves. The screen reader says what is loading | [ ] |
 | TC-52 | D-043 | Look at the loading star in `/ui`, in light and dark mode, then with "reduce motion" on | The star and the line show red to violet, clear on the page and on cards. The colours flow along the line without a jump. With reduced motion both stand still | [ ] |
 | TC-53 | FR-UPL-16 | Upload a paper in light and in dark mode; tap a link while it snows; refresh, then go back. Try an upload with the internet off, and one with "reduce motion" on | The paper opens at once with the message and 3 seconds of snow you can see. Links work through it. No snow after a refresh or Back, or when the upload fails. With reduced motion only the message shows | [ ] |
+| TC-55 | FR-SRCH-05 | Open a school with more than 20 papers and go through the pages; then try the course, year and semester filters, and Top | One heading per course with code and title, codes in order, newest year first. A course that goes on is first on the next page. The filters keep the headings. Top is one plain list | [ ] |
 
 ## Smoke test for the demo
 

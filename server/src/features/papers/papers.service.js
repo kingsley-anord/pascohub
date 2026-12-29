@@ -36,6 +36,8 @@ const detailFields = {
 };
 
 const SORTS = {
+  // One school's papers, course by course, so that paging never mixes courses (FR-SRCH-05). The latest semester comes first.
+  byCourse: [{ course: { code: 'asc' } }, { year: 'desc' }, { semester: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
   newest: [{ createdAt: 'desc' }, { id: 'desc' }],
   top: [{ voteCount: 'desc' }, { viewCount: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
 };
@@ -81,7 +83,7 @@ function toPaperSummary({ course, files, _count, ...paper }) {
   };
 }
 
-/** Active papers at one school, or at every school when none is given (FR-SRCH-01 to FR-SRCH-03). */
+/** Active papers at one school, or at every school when none is given (FR-SRCH-01 to FR-SRCH-05). */
 export async function searchPapers({ school, course, year, semester, sort = 'newest', page = 1 }) {
   // Prisma leaves out the filters that are undefined.
   const where = {
@@ -94,7 +96,7 @@ export async function searchPapers({ school, course, year, semester, sort = 'new
     prisma.paper.findMany({
       where,
       select: summaryFields,
-      orderBy: SORTS[sort],
+      orderBy: SORTS[school && sort === 'newest' ? 'byCourse' : sort],
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
     }),
