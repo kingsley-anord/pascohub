@@ -50,7 +50,7 @@ entry, then update it here.
 | FR-UPL-02 | Year is from 2000 to the current year; level is a multiple of 100 from 100 to 900 (both provisional). |
 | FR-UPL-03 | Files: up to 10 images, or exactly one PDF. Never a mix. At least one file. |
 | FR-UPL-04 | Each file is at most 10 MB. Allowed types: JPEG, PNG, WebP, PDF, checked from the file's content with `file-type`, not from its name or the browser's mimetype. |
-| FR-UPL-05 | HEIC photos (iPhone default) are rejected with a clear message telling the person how to send JPEG instead. |
+| FR-UPL-05 | HEIC photos (iPhone default) become JPEG in the browser where it can read them. Otherwise they are rejected with a clear message telling the person how to send JPEG instead. The server never accepts HEIC. |
 | FR-UPL-06 | Images are rotated upright, resized to 1600 px wide, saved as WebP at quality 75, with a 400 px thumbnail. Location and other EXIF data are removed. |
 | FR-UPL-07 | PDFs are stored unchanged. |
 | FR-UPL-08 | Files are stored on Cloudinary. The database keeps only URLs and storage keys. Nothing is saved on the server disk. |
@@ -58,6 +58,8 @@ entry, then update it here.
 | FR-UPL-10 | If saving fails after the files were uploaded, the uploaded files are deleted. |
 | FR-UPL-11 | Uploading earns no stars. |
 | FR-UPL-12 | The uploader must tick a box confirming they are allowed to share the paper. Until it is ticked, nothing uploads. Checked in the browser only for now ([D-023](DECISIONS.md)). |
+| FR-UPL-13 | Large photos are made smaller in the browser before sending ([D-033](DECISIONS.md)): upright, at most 2000 px wide, still easy to read. PDFs are sent as they are. |
+| FR-UPL-14 | When an upload fails, a message next to the Upload button says why, the first field with a problem is shown, and everything typed and chosen stays. |
 
 ## Search
 

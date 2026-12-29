@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 
-import { checkFiles } from './checkFiles';
-import { EMPTY_FORM, toFormData, uploadSchema } from './uploadForm';
+import { checkFiles, getAcceptedTypes } from './checkFiles';
+import { readDraft, saveDraft } from './draft';
+import { describeProblems, EMPTY_FORM, toFormData, uploadSchema } from './uploadForm';
 
 const photo = new File(['x'], 'page.jpg', { type: 'image/jpeg' });
 const GOOD = {
@@ -46,4 +47,29 @@ it('knows HEIC and PDF files by name when the phone gives no type', () => {
   expect(checkFiles([new File(['x'], 'IMG_1.HEIC')]).code).toBe('HEIC_NOT_SUPPORTED');
   expect(checkFiles([photo, new File(['x'], 'paper.pdf')]).code).toBe('MIXED_FILES');
   expect(checkFiles([new File(['x'], 'photo')])).toBeNull();
+});
+
+it('says next to the button what to check, in the order of the form', () => {
+  expect(describeProblems({})).toBeNull();
+  expect(describeProblems({ files: { message: 'x' }, school: { message: 'x' } })).toBe(
+    'Not uploaded yet. Please check: School, Photos or PDF.',
+  );
+  expect(describeProblems({ year: { message: 'Pick a year.' } })).toBe('Not uploaded yet. Pick a year.');
+  expect(describeProblems({ root: { message: "You're offline." } })).toBe("You're offline.");
+  for (const name of Object.keys(EMPTY_FORM)) expect(describeProblems({ [name]: { message: 'x' } })).not.toBeNull();
+});
+
+it('offers HEIC everywhere but on iPhones and iPads, which convert it themselves', () => {
+  const android = { userAgent: 'Mozilla/5.0 (Linux; Android 14)', maxTouchPoints: 5 };
+  const iPhone = { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', maxTouchPoints: 5 };
+  const iPad = { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', maxTouchPoints: 5 };
+  expect(getAcceptedTypes(android)).toContain('.heic');
+  expect(getAcceptedTypes(iPhone)).not.toContain('.heic');
+  expect(getAcceptedTypes(iPad)).not.toContain('.heic');
+});
+
+it('keeps a draft for the person who wrote it only', () => {
+  saveDraft('u1', GOOD);
+  expect(readDraft('u1')).toBe(GOOD);
+  expect(readDraft('u2')).toBeNull();
 });

@@ -26,7 +26,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-12 | FR-UPL-03 | Upload 10 photos, then 11 | 10 works; 11 gets `TOO_MANY_FILES` | [ ] |
 | TC-13 | FR-UPL-03 | Upload 2 photos and a PDF together | `MIXED_FILES` | [ ] |
 | TC-14 | FR-UPL-04 | Rename a `.txt` file to `.jpg` and upload it | `UNSUPPORTED_FILE_TYPE` | [ ] |
-| TC-15 | FR-UPL-05 | Upload an iPhone HEIC photo | `HEIC_NOT_SUPPORTED` with the clear message | [ ] |
+| TC-15 | FR-UPL-05 | Pick an iPhone HEIC photo in Safari, then in Chrome on Android or a laptop | Safari: it uploads. Chrome: the clear message about HEIC | [ ] |
 | TC-16 | FR-UPL-06 | Upload a phone photo taken with location on; download the stored image and open it in an EXIF viewer | No GPS or other EXIF data; the image is upright | [ ] |
 | TC-17 | FR-UPL-04 | Upload a PDF over 10 MB | `FILE_TOO_LARGE` | [ ] |
 | TC-18 | FR-UPL-08 | After uploads, check the server folder and Cloudinary | No files on the server; files in `CLOUDINARY_FOLDER` | [ ] |
@@ -49,6 +49,8 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-35 | FR-AUTH-08 | As a guest, open `/`, choose "Browse without signing in" and reload; then log in and log out | The welcome screen shows first, Home after browsing and after the reload, and the welcome screen again after logging out | [ ] |
 | TC-36 | FR-AUTH-08 | As a guest on a new device, open a shared `/papers/<id>` link | The paper opens, with no welcome screen | [ ] |
 | TC-37 | D-032 | Switch the phone between light and dark mode with the app open, on every screen | The colours and the status bar follow at once, and all text is easy to read | [ ] |
+| TC-38 | FR-UPL-13 | On a phone, upload a new camera photo at its largest size, held sideways and then upright | It uploads, is upright, and the smallest text is easy to read | [ ] |
+| TC-39 | FR-UPL-14 | Press Upload with fields missing; then fill all in and press it in flight mode | The message is next to the button and the first problem is shown; then "You're offline", with everything still filled in | [ ] |
 
 ## Smoke test for the demo
 

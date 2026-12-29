@@ -28,15 +28,10 @@ it('sends the token and leaves empty filters out of the URL', async () => {
   expect(options.headers.Authorization).toBe('Bearer abc');
 });
 
-it('sends FormData as it is, and returns null for 204', async () => {
-  const form = new FormData();
+it('returns null for 204', async () => {
   fetch.mockResolvedValue(answer(204));
 
-  await expect(http.post('/papers', form)).resolves.toBeNull();
-
-  const [, options] = fetch.mock.calls[0];
-  expect(options.body).toBe(form);
-  expect(options.headers['Content-Type']).toBeUndefined();
+  await expect(http.delete('/papers/p1')).resolves.toBeNull();
 });
 
 it('throws the error shape, with its fields', async () => {

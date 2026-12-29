@@ -1,29 +1,44 @@
 import { FileText, ImagePlus, X } from 'lucide-react';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { Field } from '@/components/Field';
 import { Button } from '@/components/ui/button';
 
-import { ACCEPT, checkFile, isPdf, MAX_FILES } from './checkFiles';
+import { checkFile, getAcceptedTypes, isPdf, MAX_FILES } from './checkFiles';
+import { shrinkPhoto } from './shrinkPhoto';
 
 const MB = 1024 * 1024;
 const formatSize = (bytes) =>
   bytes < MB ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / MB).toFixed(1)} MB`;
 
-/** Picks the pages: up to 10 photos or one PDF. `value` is a list of Files, in page order. */
-export function FilesField({ value: files, onChange, error, disabled, ref }) {
+/**
+ * Picks the pages: up to 10 photos or one PDF. `value` is a list of Files, in page order, with large photos already
+ * made smaller. `onBusyChange` says when that is going on.
+ */
+export function FilesField({ value: files, onChange, onBusyChange, error, disabled, ref }) {
   const inputRef = useRef(null);
+  const [progress, setProgress] = useState(null);
 
-  function addFiles(event) {
-    onChange([...files, ...event.target.files]);
+  async function addFiles(event) {
+    const chosen = [...event.target.files];
     event.target.value = ''; // so the same file can be picked again after removing it
+    if (chosen.length === 0) return;
+    onBusyChange(true);
+    const ready = [];
+    for (const file of chosen) {
+      setProgress(`Getting file ${ready.length + 1} of ${chosen.length} ready`);
+      ready.push(await shrinkPhoto(file)); // one at a time: a phone has no memory for ten open photos
+    }
+    setProgress(null);
+    onBusyChange(false);
+    onChange([...files, ...ready]);
   }
 
   return (
     <div className="flex flex-col gap-3">
       <Field
         label="Photos or PDF"
-        hint={`Up to ${MAX_FILES} photos in page order, or one PDF. JPEG, PNG, WebP or PDF, at most 10 MB each. iPhone HEIC photos don't work.`}
+        hint={`Up to ${MAX_FILES} photos in page order, or one PDF. Large photos are made smaller for you. A PDF can be at most 10 MB.`}
         error={error}
       >
         {(control) => (
@@ -40,11 +55,14 @@ export function FilesField({ value: files, onChange, error, disabled, ref }) {
           </Button>
         )}
       </Field>
+      <p role="status" className={progress ? 'text-sm text-gray-600' : 'sr-only'}>
+        {progress}
+      </p>
       <input
         ref={inputRef}
         type="file"
         multiple
-        accept={ACCEPT}
+        accept={getAcceptedTypes(navigator)}
         onChange={addFiles}
         className="hidden"
       />

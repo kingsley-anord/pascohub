@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -10,28 +11,54 @@ import { SelectField } from '@/components/SelectField';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { useSession } from '@/features/auth/session';
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { showApiError } from '@/lib/formErrors';
 import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 
 import { uploadPaper } from './api';
+import { readDraft, saveDraft } from './draft';
 import { FilesField } from './FilesField';
-import { API_NAMES, EMPTY_FORM, getYearOptions, LEVEL_OPTIONS, toFormData, uploadSchema } from './uploadForm';
+import {
+  API_NAMES,
+  describeProblems,
+  EMPTY_FORM,
+  getYearOptions,
+  LEVEL_OPTIONS,
+  toFormData,
+  uploadSchema,
+} from './uploadForm';
+import { UploadProgress } from './UploadProgress';
 
 export default function UploadPage() {
   const navigate = useNavigate();
-  const form = useForm({ resolver: zodResolver(uploadSchema), defaultValues: EMPTY_FORM });
+  const userId = useSession().user.id;
+  const form = useForm({
+    resolver: zodResolver(uploadSchema),
+    defaultValues: readDraft(userId) ?? EMPTY_FORM,
+    shouldFocusError: false, // useGoToFirstProblem does it, also for what the server says
+  });
   const { control, register, setValue, handleSubmit } = form;
-  const { errors, isSubmitting } = form.formState;
+  const { errors, isSubmitting, submitCount } = form.formState;
+  const [isPreparing, setIsPreparing] = useState(false);
+  const [shareSent, setShareSent] = useState(null); // null: not sending
+  const formRef = useGoToFirstProblem(form.formState);
+  const problems = submitCount > 0 && !isSubmitting ? describeProblems(errors) : null;
+  useDraft(form, userId);
   const [school, course] = useWatch({ control, name: ['school', 'course'] });
 
   async function submit(values) {
+    setShareSent(0);
     try {
-      const { paper } = await uploadPaper(toFormData(values));
+      const { paper } = await uploadPaper(toFormData(values), { onProgress: setShareSent });
+      // The next upload starts empty, also when the person has already left this page.
+      form.reset(EMPTY_FORM);
+      saveDraft(userId, EMPTY_FORM);
       toast.success('Paper uploaded');
       navigate(`/papers/${paper.id}`, { replace: true });
     } catch (error) {
+      setShareSent(null);
       showApiError(error, form, API_NAMES);
     }
   }
@@ -40,7 +67,7 @@ export default function UploadPage() {
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <PageHeader title="Upload a paper" description="Share a past question paper with other students." />
       <Card className="p-4 md:p-6">
-        <form noValidate onSubmit={handleSubmit(submit)} className="flex flex-col gap-5">
+        <form ref={formRef} noValidate onSubmit={handleSubmit(submit)} className="flex flex-col gap-5">
           <Controller
             name="school"
             control={control}
@@ -124,7 +151,8 @@ export default function UploadPage() {
                   if (files.length > 0) form.trigger('files');
                   else form.clearErrors('files');
                 }}
-                disabled={isSubmitting}
+                onBusyChange={setIsPreparing}
+                disabled={isSubmitting || isPreparing}
                 error={errors.files?.message}
               />
             )}
@@ -146,18 +174,31 @@ export default function UploadPage() {
                 />
               )}
             />
-            {errors.root && <FieldError>{errors.root.message}</FieldError>}
-            <Button type="submit" size="lg" isLoading={isSubmitting}>
-              {isSubmitting ? 'Uploading' : 'Upload paper'}
+            {problems && <FieldError>{problems}</FieldError>}
+            <Button type="submit" size="lg" isLoading={isSubmitting || isPreparing}>
+              {isSubmitting ? 'Uploading' : isPreparing ? 'Getting your files ready' : 'Upload paper'}
             </Button>
-            {isSubmitting && (
-              <p role="status" className="text-sm text-gray-600">
-                Sending your pages. This can take a minute on a slow connection, so keep this page open.
-              </p>
-            )}
+            {shareSent !== null && <UploadProgress share={shareSent} />}
           </div>
         </form>
       </Card>
     </div>
   );
+}
+
+/** After a try that failed, shows and focuses the first field with a problem. Give the ref to the form. */
+function useGoToFirstProblem({ submitCount, isSubmitting }) {
+  const formRef = useRef(null);
+  useEffect(() => {
+    if (submitCount === 0 || isSubmitting) return;
+    const field = formRef.current?.querySelector('[aria-invalid="true"]');
+    field?.focus({ preventScroll: true });
+    field?.scrollIntoView({ block: 'center' }); // focus alone doesn't scroll on every phone
+  }, [submitCount, isSubmitting]);
+  return formRef;
+}
+
+/** Keeps what is filled in when the person leaves the page, or is sent to log in again. */
+function useDraft({ getValues }, userId) {
+  useEffect(() => () => saveDraft(userId, getValues()), [getValues, userId]);
 }

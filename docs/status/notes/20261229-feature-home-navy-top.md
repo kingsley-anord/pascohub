@@ -9,4 +9,3 @@ Branch `feature/home-navy-top` · Issue: none (asked for by the lead) · Agent: 
 **Gotchas**
 - The gradient starts from `bar`, the colour of the phone's status bar, so there is no line between them.
 - `Layout` hides the header on Home on phones, and draws the strip behind the notch above any notices.
-- D-033 is in the open pull request #30.
