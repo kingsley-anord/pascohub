@@ -67,6 +67,28 @@ export function toFormData({ school, course, courseTitle, year, semester, examTy
   return form;
 }
 
+const FIELD_NAMES = {
+  school: 'School',
+  course: 'Course code',
+  courseTitle: 'Course title',
+  year: 'Year',
+  semester: 'Semester',
+  examType: 'Exam type',
+  level: 'Level',
+  lecturer: 'Lecturer',
+  files: 'Photos or PDF',
+  canShare: 'The tick box',
+};
+
+/** What to show next to the Upload button after a try that failed, or null. `errors` is react-hook-form's. */
+export function describeProblems(errors) {
+  if (errors.root) return errors.root.message;
+  const names = Object.keys(FIELD_NAMES).filter((name) => errors[name]);
+  if (names.length === 0) return null;
+  if (names.length === 1) return `Not uploaded yet. ${errors[names[0]].message}`;
+  return `Not uploaded yet. Please check: ${names.map((name) => FIELD_NAMES[name]).join(', ')}.`;
+}
+
 /** Our field for each API field or error code that has another name. */
 export const API_NAMES = {
   schoolId: 'school',

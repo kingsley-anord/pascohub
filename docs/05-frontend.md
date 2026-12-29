@@ -59,13 +59,17 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Fields in this order: school (picker), course code (autocomplete; a new code shows "New course" and asks
   for the title), course title, year, semester, exam type, level (optional), lecturer (optional), files.
 - Files: pick up to 10 photos or one PDF. Show each file's name, size and a small preview; allow removing
-  one. Explain the limits next to the field: 10 MB each, JPEG, PNG, WebP or PDF, no HEIC.
+  one. Large photos are made smaller, and HEIC turned into JPEG, as they are picked
+  (`shrinkPhoto.js`, one at a time). Say so next to the field, with the 10 MB limit for a PDF.
 - Check sizes and counts in the browser before sending, but the server's answer is final.
 - A note above the button: "Upload question papers only. Cover any names or index numbers first."
 - Below the note, a tick box, off by default: "I'm allowed to share this paper." Upload does not work until it
   is ticked; trying shows "Tick the box to confirm you can share this paper." (FR-UPL-12). Use `CheckboxField`.
-- While uploading: the button shows progress and is disabled. Success: open S-03 for the new paper.
-- Errors: show each field's message from `fields` next to it.
+- While uploading: the button is disabled and a bar below it shows how much is sent. Success: open S-03 for the new paper.
+- Errors: show each field's message from `fields` next to it, a summary next to the Upload button, and go to the
+  first field with a problem. Being offline, a lost connection, a very slow one and no answer each have their own
+  message (`lib/sendForm.js`).
+- What is filled in stays while the app is open, also after logging in again (`draft.js`). A reload loses it.
 
 ### S-05 Sign up and S-06 Log in
 - Sign up: nickname (with the rules shown), email, password. A note: "Your email stays private. Only your

@@ -4,8 +4,14 @@ const PDF = 'application/pdf';
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', PDF];
 const HEIC = /^image\/hei[cf]/;
 
-/** What the file picker offers. */
-export const ACCEPT = ALLOWED_TYPES.join(',');
+/**
+ * What the file picker offers. An iPhone or iPad turns HEIC into JPEG by itself, but only when HEIC is not on the
+ * list. Elsewhere it is on the list, or those photos could not be tapped, with no reason given.
+ */
+export function getAcceptedTypes({ userAgent, maxTouchPoints }) {
+  const isIPhoneOrIPad = /iPhone|iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+  return [...ALLOWED_TYPES, ...(isIPhoneOrIPad ? [] : ['.heic', '.heif'])].join(',');
+}
 
 const EXTENSION_TYPES = { heic: 'image/heic', heif: 'image/heif', pdf: PDF };
 

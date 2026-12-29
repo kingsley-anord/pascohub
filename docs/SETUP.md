@@ -211,7 +211,7 @@ checks to pass" and add the check **Lint and build** from [CI](../.github/workfl
 | The browser says CORS error | `CLIENT_ORIGIN` in `server/.env` must be exactly `http://localhost:5173`. Restart the API. |
 | A `VITE_` setting has no effect | Restart `npm run dev`; Vite reads `.env` only at start. Names must start with `VITE_`. |
 | Uploaded PDFs don't open (401) | Turn on PDF delivery in Cloudinary (step 5). |
-| iPhone photos are refused | They are HEIC. On the iPhone: Settings, Camera, Formats, Most Compatible. Or send a screenshot. |
+| iPhone photos are refused | They are HEIC, and only Safari can read those. Upload from the iPhone itself, or on the iPhone: Settings, Camera, Formats, Most Compatible. Or send a screenshot. |
 | Port 4000 or 5173 already in use | Stop the other terminal running it, or change `PORT` in `server/.env`. |
 | Every file shows as changed | Line endings. Run `git add --renormalize .` and check `git status`; ask the lead before committing. |
 
