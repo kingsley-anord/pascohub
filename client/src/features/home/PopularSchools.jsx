@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import { POPULAR_SCHOOLS } from './popularSchools';
+import { POPULAR_SCHOOLS } from './schoolShortcuts';
 
 /** One tap opens a school's papers. These don't wait for the school list, so they work while it loads or fails. */
 export function PopularSchools() {
