@@ -9,7 +9,10 @@ const LINKS = [
   { to: '/leaderboard', label: 'Leaderboard' },
 ];
 
-/** The top bar. On phones the name is in the exact middle and the page links are in BottomNav instead. Home has its own top there. */
+/**
+ * The top bar. On phones the name is in the exact middle and the page links are in BottomNav instead. Home has
+ * its own top there; on wide screens its navy top continues right under this bar, in the same colour.
+ */
 export function Header({ isHome = false }) {
   return (
     <header

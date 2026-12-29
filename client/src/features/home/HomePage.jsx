@@ -5,7 +5,6 @@ import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useSession } from '@/features/auth/session';
 import { getSchools } from '@/features/schools/api';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { useRequest } from '@/lib/useRequest';
@@ -21,10 +20,9 @@ export default function HomePage() {
     <>
       <title>PascoBooks: past questions and free textbooks</title>
       <HomeTop />
-      <div className="page-width flex flex-col gap-8 pb-6 md:py-8">
-        {/* On phones the search box sits half over the edge of the navy top. */}
-        <div className="relative mx-auto -mt-7 flex w-full max-w-2xl flex-col gap-6 md:mt-0 md:py-6 md:text-center">
-          <Headline />
+      <div className="page-width flex flex-col gap-8 pb-6 md:pb-8">
+        {/* The search box sits half over the edge of the navy top. */}
+        <div className="relative mx-auto -mt-7 flex w-full max-w-2xl flex-col gap-6">
           <SchoolSearch />
           <SchoolShortcuts />
         </div>
@@ -32,23 +30,6 @@ export default function HomePage() {
         <LatestPapers />
       </div>
     </>
-  );
-}
-
-/** Wide screens only. Phones have HomeTop. */
-function Headline() {
-  const { status, user } = useSession();
-  return (
-    <div className="max-md:hidden">
-      {status === 'restoring' ? (
-        <Skeleton className="mx-auto h-6 w-32" />
-      ) : (
-        <p className="font-medium wrap-break-word text-gray-600">{user ? `Hi, ${user.nickname}` : 'Welcome'}</p>
-      )}
-      <h1 className="mt-1 text-4xl font-bold tracking-tight">
-        Find your <span className="block text-brand">past papers</span>
-      </h1>
-    </div>
   );
 }
 
@@ -80,16 +61,14 @@ function SchoolSearch() {
     );
   }
   return (
-    <div className="text-left">
-      <SchoolPicker
-        label="Find your school"
-        isSearch
-        value={null}
-        isRequired={false} // its message would push the papers down under a tap, which then misses
-        onChange={(school) => {
-          if (school) navigate(`/search?school=${encodeURIComponent(school.slug)}`);
-        }}
-      />
-    </div>
+    <SchoolPicker
+      label="Find your school"
+      isSearch
+      value={null}
+      isRequired={false} // its message would push the papers down under a tap, which then misses
+      onChange={(school) => {
+        if (school) navigate(`/search?school=${encodeURIComponent(school.slug)}`);
+      }}
+    />
   );
 }

@@ -9,4 +9,3 @@ Branch `feature/school-badges` · Issue: none (asked for by the lead) · Agent: 
 **Gotchas**
 - `SEMESTER_OPTIONS` is what people can pick; `SEMESTER_LABELS` also names the 3rd, for older papers.
 - `vite.config.js` reads the logo files once, so restart the dev server after adding one.
-- D-039 and TC-47 are in the pull request for Home on wide screens (#38).
