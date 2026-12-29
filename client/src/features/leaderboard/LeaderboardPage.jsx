@@ -1,11 +1,10 @@
-import { Trophy, Upload } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { Link } from 'react-router';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { PageHeader } from '@/components/PageHeader';
 import { StarCount } from '@/components/StarCount';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSession } from '@/features/auth/session';
@@ -69,21 +68,7 @@ function Row({ row: { rank, nickname, stars }, isYou }) {
 }
 
 function NoStars() {
-  return (
-    <EmptyState
-      icon={Trophy}
-      title="No stars yet."
-      description="Upload a paper to start."
-      action={
-        <Button asChild>
-          <Link to="/upload">
-            <Upload aria-hidden="true" />
-            Upload a paper
-          </Link>
-        </Button>
-      }
-    />
-  );
+  return <EmptyState icon={Trophy} title="No stars yet" description="The first people to earn some will show here." />;
 }
 
 function LeaderboardSkeleton() {

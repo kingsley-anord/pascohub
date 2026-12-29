@@ -62,7 +62,7 @@ const { data, error, isLoading, retry } = useRequest('leaderboard', getLeaderboa
 
 if (isLoading) return <LeaderboardSkeleton />;
 if (error) return <ErrorState error={error} onRetry={retry} />;
-if (data.items.length === 0) return <EmptyState title="No stars yet. Upload a paper to start." />;
+if (data.items.length === 0) return <EmptyState title="No stars yet" />;
 return <LeaderboardTable rows={data.items} />;
 ```
 

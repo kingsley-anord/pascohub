@@ -21,13 +21,14 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 
 Every screen has a loading state (a skeleton shaped like the real content), an empty state (says what is
 missing and what to do next) and an error state (the API's `message` and a "Try again" button).
+Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-01 Home
 - Guests see S-10 here first, until they sign in or choose to browse.
 - The app name, one line on what it does, and the school picker ([School search ranking](#school-search-ranking)).
 - Picking a school opens S-02 for that school.
 - "Latest papers": the 6 newest active papers from every school, as cards that also show the school.
-- Empty: "Be the first to upload" with an upload button (the school list is never empty: 318 schools).
+- Empty: "No papers yet. New uploads will show here." (the school list is never empty: 318 schools).
 - Errors: the school list and the latest papers load apart, so if one fails the other still works.
 
 ### S-02 Search results
@@ -36,7 +37,7 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 - A list of paper cards: thumbnail (or a PDF badge), course code and title, year, semester, exam type,
   uploader nickname, vote count.
 - 20 per page with Next and Previous. Filters live in the URL, so a search can be shared.
-- Empty: "No papers yet for this course" with a button to upload one.
+- Empty: "No papers yet for this course", or "No papers match these filters" with a button that clears year and semester.
 
 ### S-03 Paper
 - The paper's details, then the pages: images in order, lazy loaded, tap to open full size. For a PDF, an
@@ -71,12 +72,12 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 ### S-07 Profile
 - Nickname, stars (large), join date, and the user's active papers as cards. Your own has
   Share PascoHub (the phone's share menu, or else it copies the link) and Log out.
-- Empty: "No uploads yet."
+- Empty: "No papers yet."
 
 ### S-08 Leaderboard
 - Rank, nickname (links to the profile), stars. Top 50. One list for everyone, no school filter
   ([D-018](DECISIONS.md)).
-- Empty: "No stars yet. Upload a paper to start."
+- Empty: "No stars yet."
 
 ### S-10 Welcome
 - Only at `/`, only for guests, and with no top or bottom navigation. Any other link opens directly.

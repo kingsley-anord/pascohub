@@ -1,5 +1,4 @@
-import { FileSearch, Upload } from 'lucide-react';
-import { Link } from 'react-router';
+import { FileSearch } from 'lucide-react';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
@@ -67,21 +66,13 @@ function NoPapers({ filters, total, onChange, onPageChange }) {
     <EmptyState
       icon={FileSearch}
       title={isNarrowed ? 'No papers match these filters' : `No papers yet for this ${filters.course ? 'course' : 'school'}`}
-      description={isNarrowed ? 'Try any year and any semester, or share one yourself.' : 'Be the first to share one.'}
+      description={isNarrowed ? 'Try any year and any semester.' : 'New uploads will show here.'}
       action={
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button asChild>
-            <Link to="/upload">
-              <Upload aria-hidden="true" />
-              Upload a paper
-            </Link>
+        isNarrowed && (
+          <Button variant="outline" onClick={() => onChange({ year: '', semester: '' })}>
+            Any year and semester
           </Button>
-          {isNarrowed && (
-            <Button variant="outline" onClick={() => onChange({ year: '', semester: '' })}>
-              Any year and semester
-            </Button>
-          )}
-        </div>
+        )
       }
     />
   );

@@ -56,13 +56,12 @@ it('has Share PascoHub above Log out on your own profile only, even when it did 
   }
 });
 
-it('offers an upload only to the person whose empty profile it is', () => {
+it('says when there are no papers, without an upload link', () => {
   const own = render(found([]), { viewer: 'kofi_codes' });
   const other = render(found([]));
-  expect(own).toContain('No uploads yet.');
-  expect(own).toContain('href="/upload"');
-  expect(other).toContain('No uploads yet.');
-  expect(other).not.toContain('href="/upload"');
+  expect(own).toContain('Papers you share will show here.');
+  expect(other).toContain('Papers they share will show here.');
+  expect(own + other).not.toContain('/upload');
 });
 
 it('says when it shows only the newest papers', () => {

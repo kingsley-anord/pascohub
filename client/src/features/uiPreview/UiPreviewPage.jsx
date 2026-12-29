@@ -89,8 +89,8 @@ export default function UiPreviewPage() {
         <EmptyState
           icon={BookOpen}
           title="No papers yet for this course"
-          description="Be the first to share one."
-          action={<Button>Upload a paper</Button>}
+          description="New uploads will show here."
+          action={<Button>Pick another course</Button>}
         />
       </Section>
       <Section title="Error">

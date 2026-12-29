@@ -1,4 +1,4 @@
-import { FileText, LogOut, Share2, Upload, UserRound } from 'lucide-react';
+import { FileText, LogOut, Share2, UserRound } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { EmptyState } from '@/components/EmptyState';
@@ -93,18 +93,8 @@ function NoUploads({ isOwn }) {
   return (
     <EmptyState
       icon={FileText}
-      title="No uploads yet."
-      description={isOwn ? 'Share a past question paper and earn stars.' : 'Papers they share will show here.'}
-      action={
-        isOwn && (
-          <Button asChild>
-            <Link to="/upload">
-              <Upload aria-hidden="true" />
-              Upload a paper
-            </Link>
-          </Button>
-        )
-      }
+      title="No papers yet"
+      description={isOwn ? 'Papers you share will show here.' : 'Papers they share will show here.'}
     />
   );
 }

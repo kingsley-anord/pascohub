@@ -1,10 +1,8 @@
-import { FileText, Upload } from 'lucide-react';
-import { Link } from 'react-router';
+import { FileText } from 'lucide-react';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { PaperList } from '@/components/PaperList';
-import { Button } from '@/components/ui/button';
 import { searchPapers } from '@/features/search/api';
 import { useRequest } from '@/lib/useRequest';
 
@@ -27,19 +25,5 @@ export function LatestPapers() {
 }
 
 function NoPapers() {
-  return (
-    <EmptyState
-      icon={FileText}
-      title="Be the first to upload"
-      description="No papers have been shared yet."
-      action={
-        <Button asChild>
-          <Link to="/upload">
-            <Upload aria-hidden="true" />
-            Upload a paper
-          </Link>
-        </Button>
-      }
-    />
-  );
+  return <EmptyState icon={FileText} title="No papers yet" description="New uploads will show here." />;
 }

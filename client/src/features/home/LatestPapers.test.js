@@ -40,10 +40,11 @@ it('shows the 6 newest papers from every school, each with its school and a link
   expect(searchPapers).toHaveBeenCalledWith({ sort: 'newest' });
 });
 
-it('invites the first upload when there are no papers', () => {
+it('only says there are no papers yet', () => {
   const html = render({ data: { items: [] } });
-  expect(html).toContain('Be the first to upload');
-  expect(html).toContain('href="/upload"');
+  expect(html).toContain('No papers yet');
+  expect(html).toContain('New uploads will show here.');
+  expect(html).not.toMatch(/<a |<button/); // the navigation already has Upload
 });
 
 it('has loading and error states', () => {

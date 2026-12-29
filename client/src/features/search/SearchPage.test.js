@@ -92,7 +92,9 @@ it.each([
   ['/search?school=ug', failed(new ApiError('SERVER_ERROR', 'It broke.')), 'It broke.'],
   ['/search?school=nope', failed(new ApiError('NOT_FOUND', 'x')), 'find that school'],
 ])('at %s says what is going on', (address, papers, text) => {
-  expect(render(address, papers)).toContain(text);
+  const html = render(address, papers);
+  expect(html).toContain(text);
+  expect(html).not.toContain('/upload'); // the navigation already has it
 });
 
 it('still shows the papers when the list of schools fails', () => {

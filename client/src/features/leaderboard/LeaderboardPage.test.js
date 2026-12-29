@@ -40,9 +40,10 @@ it('marks your own row', () => {
   expect(html.match(/<li.*?<\/li>/g).findIndex((row) => row.includes('(you)'))).toBe(6);
 });
 
-it('invites an upload when nobody has stars', () => {
+it('says when nobody has stars, without an upload link', () => {
   const html = render({ data: { items: [] } });
-  for (const text of ['No stars yet.', 'Upload a paper to start.', 'href="/upload"']) expect(html).toContain(text);
+  expect(html).toContain('No stars yet');
+  expect(html).not.toContain('/upload');
 });
 
 it('has loading and error states', () => {
