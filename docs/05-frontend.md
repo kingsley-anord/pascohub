@@ -27,7 +27,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-01 Home
 - Guests see S-10 here first, until they sign in or choose to browse.
-- Phones: a navy top section in place of the header, with the logo, the account menu, "Hi, <nickname>" (guests:
+- Phones: a navy top section in place of the header, with the logo, the three dots, "Hi, <nickname>" (guests:
   "Welcome") and "Which paper are you looking for?". The search box sits half over its bottom edge.
 - From 768 px: the header, then a small greeting over the headline "Find your past papers".
 - The school picker as a round search box ([School search ranking](#school-search-ranking)).
@@ -107,7 +107,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-12 About
 - What the app is, how to use it in 3 steps, the rule to upload only papers you may share, and that it is a student team
-  project. Never add team members' names or contact details. The account menu opens it.
+  project. Never add team members' names or contact details. The menu behind the three dots opens it.
 
 ### S-09 Not found
 - "We can't find that page or paper" and a button back to Home.
@@ -127,16 +127,17 @@ server, this can take up to a minute" (FR-SYS-05).
 - Tap targets at least 44 px high; inputs at least 16 px text (stops phones zooming in).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
-- Navigation: a top bar with the logo, Search, Upload, Leaderboard and the account menu. On phones it has the
-  logo and name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile.
+- Navigation: a top bar with the logo, Search, Upload, Leaderboard, one account link (your nickname, or Log in) and
+  the three dots. On phones it has the logo and name in the exact middle and the three dots on the right, and the links
+  move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile (guests: log in first).
+- Log out is only on your own profile page.
 - Light or dark follows the device, also for the browser's and the phone's status bar ([DESIGN.md](DESIGN.md#colours)).
 
-## Account menu
+## More menu
 
-The circle at the top right shows the nickname's first letter, or a person icon for guests (FR-SYS-07).
+The three dots at the top right open About, Install app and Share app, the same for guests and signed-in people
+(FR-SYS-07). Your account is not in it: that is the account link, or Profile in the bottom bar.
 
-- Signed in: the nickname, then My profile, About, Install app, Share app, Log out.
-- Guests: Log in, About, Install app, Share app.
 - Install app opens the browser's own question where there is one (Chrome, Edge). Otherwise it shows the steps for Android
   Chrome and iPhone Safari. It is hidden when the app is open as an app, and in a Chrome or Edge tab once it is installed.
   Safari can't tell a tab that the app is installed, so there it stays.

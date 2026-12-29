@@ -42,7 +42,6 @@ it('welcomes a guest, with the picker, the latest papers and no upload link', ()
 it('greets a signed-in person', () => {
   const html = render(READY, { status: 'user', user: { nickname: 'kofi_codes' } });
   expect(html).toMatch(/<h1[^>]*>Hi, kofi_codes<\/h1>/);
-  expect(html).toContain('Account menu');
   expect(html).not.toContain('Welcome');
 });
 

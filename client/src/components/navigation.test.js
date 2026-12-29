@@ -4,12 +4,21 @@ import { MemoryRouter } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { useSession } from '@/features/auth/session';
+import { useIsInstalled } from '@/lib/installApp';
 
-import { getMenuItems } from './accountMenuItems';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
+import { MoreMenu } from './MoreMenu';
 
 vi.mock('@/features/auth/session', () => ({ useSession: vi.fn() }));
+vi.mock('@/lib/installApp', () => ({ askToInstall: vi.fn(), useIsInstalled: vi.fn(() => false) }));
+// An open menu, drawn in place.
+vi.mock('@/components/ui/dropdown-menu', () => ({
+  DropdownMenu: 'div',
+  DropdownMenuTrigger: ({ children }) => createElement('button', null, children),
+  DropdownMenuContent: ({ children }) => createElement('ul', null, children),
+  DropdownMenuItem: ({ children }) => createElement('li', null, children),
+}));
 
 const GUEST = { status: 'guest' };
 const KOFI = { status: 'user', user: { nickname: 'kofi_codes' } };
@@ -56,20 +65,28 @@ it('shows the icon and the name in the header, next to the links', () => {
     ['Search', '/search', true],
     ['Upload', '/upload', false],
     ['Leaderboard', '/leaderboard', false],
+    ['Log in', '/login', false],
+    ['About', '/about', false], // in the menu
   ]);
 });
 
-it('has the account menu on the right: a letter for a signed-in person, a person icon for guests', () => {
-  const readMenu = (session) => render(Header, '/search', session).match(/<button[^>]*aria-haspopup="menu".*?<\/button>/)[0];
-  expect(readMenu(KOFI)).toMatch(/>K<\/span>.*Account menu/);
-  expect(readMenu(GUEST)).toMatch(/<svg.*Account menu/);
+it('has the same three rows behind the three dots for everyone', () => {
+  for (const session of [GUEST, KOFI, { status: 'restoring' }]) {
+    const html = render(MoreMenu, '/', session);
+    expect(html).toMatch(/<button[^>]*>.*More options.*<\/button>/);
+    expect(html.match(/<li>.*?<\/li>/g).map((row) => row.replace(/<[^>]+>/g, ''))).toEqual(['About', 'Install app', 'Share app']);
+  }
+  expect(readLinks(render(MoreMenu, '/'))).toEqual([['About', '/about', false]]);
 });
 
-it('has the right rows in the account menu', () => {
-  const labels = (options) => getMenuItems(options).map(({ label }) => label);
-  const { user } = KOFI;
-  expect(labels({ user, isInstalled: false })).toEqual(['My profile', 'About', 'Install app', 'Share app', 'Log out']);
-  expect(labels({ isInstalled: false })).toEqual(['Log in', 'About', 'Install app', 'Share app']);
-  expect(labels({ user, isInstalled: true })).not.toContain('Install app');
-  expect(getMenuItems({ user })[0].to).toBe('/u/kofi_codes');
+it('leaves out Install app once it is installed', () => {
+  useIsInstalled.mockReturnValueOnce(true);
+  expect(render(MoreMenu, '/')).not.toContain('Install app');
+});
+
+it('has one account link on wide screens: your own page, or log in for guests', () => {
+  const lastLink = (session) => readLinks(render(Header, '/search', session)).findLast(([, to]) => to !== '/about');
+  expect(lastLink(KOFI)).toEqual(['kofi_codes', '/u/kofi_codes', false]);
+  expect(lastLink(GUEST)).toEqual(['Log in', '/login', false]);
+  expect(render(Header, '/search', KOFI)).not.toContain('Log out'); // it is on the profile page
 });

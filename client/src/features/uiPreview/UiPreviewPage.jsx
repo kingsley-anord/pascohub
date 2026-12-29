@@ -32,8 +32,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
@@ -235,8 +233,6 @@ function Overlays() {
             <Button variant="outline">Menu</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuLabel>kofi_codes</DropdownMenuLabel>
-            <DropdownMenuSeparator />
             <DropdownMenuItem>First</DropdownMenuItem>
             <DropdownMenuItem>Second</DropdownMenuItem>
           </DropdownMenuContent>
