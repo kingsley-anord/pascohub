@@ -1,0 +1,158 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { app } from '../../app.js';
+import { prisma } from '../../lib/prisma.js';
+import { createToken } from '../../lib/token.js';
+
+// Reading papers and earning stars, with a stand-in for the database.
+vi.mock('../../lib/prisma.js', () => ({
+  prisma: {
+    $transaction: vi.fn(),
+    school: { findUnique: vi.fn() },
+    user: { update: vi.fn() },
+    paper: { findMany: vi.fn(), findUnique: vi.fn(), findUniqueOrThrow: vi.fn(), count: vi.fn(), update: vi.fn() },
+    paperView: { createMany: vi.fn() },
+    vote: { count: vi.fn(), createMany: vi.fn(), deleteMany: vi.fn() },
+    report: { count: vi.fn() },
+  },
+}));
+
+const OWNER = { id: 'owner', role: 'USER' };
+const OTHER = { id: 'other', role: 'USER' };
+const ADMIN = { id: 'admin', role: 'ADMIN' };
+
+let server;
+let paper;
+
+async function call(method, path, user) {
+  const response = await fetch(`http://localhost:${server.address().port}/api/papers${path}`, {
+    method,
+    headers: user ? { Authorization: `Bearer ${typeof user === 'string' ? user : createToken(user)}` } : {},
+  });
+  return { status: response.status, body: await response.json() };
+}
+
+beforeAll(async () => {
+  server = app.listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+});
+
+afterAll(() => server.close());
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  paper = {
+    id: 'p1',
+    uploaderId: OWNER.id,
+    uploader: { nickname: 'sample_student' },
+    status: 'ACTIVE',
+    viewCount: 3,
+    voteCount: 1,
+    course: { code: 'CSC201', title: 'Data Structures', school: { slug: 'a', name: 'A', shortName: null } },
+    files: [{ id: 'f1', url: 'u', thumbUrl: null, mimeType: 'application/pdf', order: 1 }],
+    _count: { files: 1 },
+  };
+  prisma.$transaction.mockImplementation((work) => work(prisma));
+  prisma.school.findUnique.mockResolvedValue({ id: 7 });
+  prisma.paper.findUnique.mockImplementation(async () => paper);
+  prisma.paper.findUniqueOrThrow.mockImplementation(async () => paper);
+  prisma.paper.findMany.mockImplementation(async () => [paper]);
+  prisma.paper.count.mockResolvedValue(21);
+  prisma.paper.update.mockResolvedValue({ uploaderId: OWNER.id, viewCount: 4, voteCount: 2 });
+  prisma.vote.count.mockResolvedValue(1);
+  prisma.report.count.mockResolvedValue(0);
+});
+
+describe('GET /papers', () => {
+  it('searches active papers only, 20 a page, with the filters given (FR-SRCH-01 to FR-SRCH-03)', async () => {
+    const { body } = await call('GET', '?school=a&course=csc-201&year=2024&semester=FIRST&sort=top&page=2');
+    expect(body).toMatchObject({ page: 2, pageSize: 20, total: 21, items: [{ fileKind: 'PDF', fileCount: 1 }] });
+    const query = prisma.paper.findMany.mock.calls[0][0];
+    expect(query).toMatchObject({
+      where: { status: 'ACTIVE', course: { schoolId: 7, code: 'CSC201' }, year: 2024, semester: 'FIRST' },
+      skip: 20,
+      take: 20,
+    });
+    expect(query.orderBy.slice(0, 2)).toEqual([{ voteCount: 'desc' }, { viewCount: 'desc' }]);
+  });
+
+  it('treats empty filters as not given and sorts by newest', async () => {
+    expect((await call('GET', '?school=a&course=&year=&semester=&page=')).body.page).toBe(1);
+    const { where, orderBy } = prisma.paper.findMany.mock.calls[0][0];
+    expect(where).toEqual({ status: 'ACTIVE', course: { schoolId: 7 } });
+    expect(orderBy[0]).toEqual({ createdAt: 'desc' });
+  });
+
+  it.each(['', '?school=a&page=0', '?school=a&year=soon', '?school=a&sort=old', '?school=a&school=b'])(
+    'refuses "%s"',
+    async (query) => {
+      expect(await call('GET', query)).toMatchObject({ status: 400, body: { error: { code: 'VALIDATION_ERROR' } } });
+    },
+  );
+});
+
+describe('GET /papers/:id', () => {
+  it('gives guests no viewer block, also with a bad token, and never the uploader id', async () => {
+    for (const user of [undefined, 'expired-token']) {
+      const { status, body } = await call('GET', '/p1', user);
+      expect([status, body.paper.viewer]).toEqual([200, null]);
+      expect(JSON.stringify(body)).not.toContain('uploaderId');
+    }
+    expect((await call('GET', '/p1', OTHER)).body.paper.viewer).toEqual({
+      hasVoted: true,
+      hasReported: false,
+      isOwner: false,
+    });
+  });
+
+  it('shows a hidden paper only to its uploader and admins (FR-PAP-03)', async () => {
+    paper.status = 'HIDDEN';
+    const statuses = [undefined, OTHER, OWNER, ADMIN].map(async (user) => (await call('GET', '/p1', user)).status);
+    expect(await Promise.all(statuses)).toEqual([404, 404, 200, 200]);
+  });
+});
+
+describe('stars', () => {
+  it('counts a first view: +1 view and +1 star (FR-STAR-01, FR-STAR-03)', async () => {
+    prisma.paperView.createMany.mockResolvedValue({ count: 1 });
+    expect((await call('POST', '/p1/view', OTHER)).body).toEqual({ counted: true, viewCount: 4 });
+    const [{ day }] = prisma.paperView.createMany.mock.calls[0][0].data;
+    expect(day.toISOString()).toMatch(/T00:00:00.000Z$/);
+    expect(prisma.user.update).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: OWNER.id }, data: { stars: { increment: 1 } } }),
+    );
+  });
+
+  it('does not count a repeat view, an own view or a view of a hidden paper (FR-STAR-02)', async () => {
+    prisma.paperView.createMany.mockResolvedValue({ count: 0 });
+    const notCounted = { counted: false, viewCount: 3 };
+    expect((await call('POST', '/p1/view', OTHER)).body).toEqual(notCounted);
+    expect((await call('POST', '/p1/view', OWNER)).body).toEqual(notCounted);
+    paper.status = 'HIDDEN';
+    expect((await call('POST', '/p1/view', ADMIN)).body).toEqual(notCounted);
+    expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  it('upvotes for 5 stars and takes them back (FR-STAR-04)', async () => {
+    prisma.vote.deleteMany.mockResolvedValueOnce({ count: 0 }).mockResolvedValueOnce({ count: 1 });
+    prisma.vote.createMany.mockResolvedValue({ count: 1 });
+    expect((await call('POST', '/p1/vote', OTHER)).body.voted).toBe(true);
+    expect((await call('POST', '/p1/vote', OTHER)).body.voted).toBe(false);
+    expect(prisma.user.update.mock.calls.map(([{ data }]) => data.stars)).toEqual([{ increment: 5 }, { decrement: 5 }]);
+  });
+
+  it('refuses guests, own papers and hidden papers (FR-STAR-05)', async () => {
+    expect((await call('POST', '/p1/view')).status).toBe(401);
+    expect((await call('POST', '/p1/vote')).status).toBe(401);
+    expect(await call('POST', '/p1/vote', OWNER)).toMatchObject({ status: 403, body: { error: { code: 'OWN_PAPER' } } });
+    paper.status = 'HIDDEN';
+    expect((await call('POST', '/p1/vote', ADMIN)).status).toBe(404);
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('answers NOT_FOUND when the paper is hidden or deleted at the same moment', async () => {
+    prisma.paperView.createMany.mockResolvedValue({ count: 1 });
+    prisma.paper.update.mockRejectedValue(Object.assign(new Error('gone'), { code: 'P2025' }));
+    expect((await call('POST', '/p1/view', OTHER)).status).toBe(404);
+  });
+});

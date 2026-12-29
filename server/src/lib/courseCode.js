@@ -2,3 +2,8 @@
 export function normaliseCourseCode(text) {
   return text.toUpperCase().replace(/[\s-]+/g, '');
 }
+
+/** 4 to 12 letters and digits (FR-CRS-05). Expects a normalised code. */
+export function isValidCourseCode(code) {
+  return /^[A-Z0-9]{4,12}$/.test(code);
+}

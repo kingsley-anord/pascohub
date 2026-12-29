@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-// Made-up settings: the tests never use server/.env and never connect to a database.
+// Made-up settings: the tests never use server/.env and never connect to a database or Cloudinary.
 export default defineConfig({
   test: {
     env: {
@@ -11,6 +11,10 @@ export default defineConfig({
       JWT_SECRET: 'only-for-tests-only-for-tests-only-for-tests',
       JWT_EXPIRES_IN: '7d',
       CLIENT_ORIGIN: 'http://localhost:5173',
+      CLOUDINARY_CLOUD_NAME: 'test-cloud',
+      CLOUDINARY_API_KEY: 'test-key',
+      CLOUDINARY_API_SECRET: 'only-for-tests',
+      CLOUDINARY_FOLDER: 'dev-test',
     },
   },
 });

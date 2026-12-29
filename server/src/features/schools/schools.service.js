@@ -11,14 +11,18 @@ export function getSchools() {
   });
 }
 
-/** Courses at one school whose code starts with `q` or whose title contains it (FR-CRS-04). */
-export async function getCourses(slug, q) {
+export async function findSchoolId(slug) {
   const school = await prisma.school.findUnique({ where: { slug }, select: { id: true } });
   if (!school) throw new AppError('NOT_FOUND', 404, "We can't find that school.");
+  return school.id;
+}
 
+/** Courses at one school whose code starts with `q` or whose title contains it (FR-CRS-04). */
+export async function getCourses(slug, q) {
+  const schoolId = await findSchoolId(slug);
   return prisma.course.findMany({
     where: {
-      schoolId: school.id,
+      schoolId,
       OR: [
         { code: { startsWith: normaliseCourseCode(q) } },
         { title: { contains: q, mode: 'insensitive' } },

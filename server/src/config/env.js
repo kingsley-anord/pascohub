@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 const isPostgresUrl = (value) => /^postgres(ql)?:\/\//.test(value);
 
-// Every setting the server needs (.env.example). The Cloudinary settings join this list in B-06.
+// Every setting the server needs (.env.example).
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production'], 'must be development or production'),
   PORT: z.coerce.number('must be a number').int().min(1, 'must be a number, for example 4000'),
@@ -14,6 +14,10 @@ const schema = z.object({
   JWT_SECRET: z.string().min(32, 'must be at least 32 characters (docs/SETUP.md, step 6)'),
   JWT_EXPIRES_IN: z.string().regex(/^\d+[smhd]$/, 'must look like 7d or 12h'),
   CLIENT_ORIGIN: z.string().regex(/^https?:\/\/[^/]+$/, 'must be an address with no slash at the end'),
+  CLOUDINARY_CLOUD_NAME: z.string().min(1),
+  CLOUDINARY_API_KEY: z.string().min(1),
+  CLOUDINARY_API_SECRET: z.string().min(1),
+  CLOUDINARY_FOLDER: z.string().regex(/^[\w-]+(\/[\w-]+)*$/, 'must be a folder name, for example dev-yournickname'),
 });
 
 /** Checks the settings. The error names each bad one but never shows its value. */

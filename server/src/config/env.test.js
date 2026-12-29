@@ -10,6 +10,10 @@ const GOOD = {
   JWT_SECRET: 'x'.repeat(32),
   JWT_EXPIRES_IN: '7d',
   CLIENT_ORIGIN: 'http://localhost:5173',
+  CLOUDINARY_CLOUD_NAME: 'test-cloud',
+  CLOUDINARY_API_KEY: 'test-key',
+  CLOUDINARY_API_SECRET: 'only-for-tests',
+  CLOUDINARY_FOLDER: 'dev-test',
 };
 
 it('accepts good settings and turns PORT into a number', () => {

@@ -65,7 +65,8 @@ screen (features/<name>/SomePage.jsx)
 
 `POST /api/papers` (multipart form: the paper fields plus `files[]`).
 
-1. **Rate limit:** 20 uploads per day per user.
+1. **Rate limit:** 20 papers per UTC day per user, counted in the database, so a restart doesn't reset it. It is
+   checked again in step 7, because several uploads can arrive together.
 2. **multer** with `memoryStorage`: files stay in memory, 10 MB each, at most 10. Too many or too big
    files stop here with `TOO_MANY_FILES` or `FILE_TOO_LARGE`.
 3. **Real type check** with `file-type` on each buffer (the browser's mimetype can lie). Allowed: JPEG,
@@ -76,12 +77,12 @@ screen (features/<name>/SomePage.jsx)
    `.withMetadata()`: location data would undo the anonymous nicknames.
 5. **PDFs** pass through unchanged (10 MB cap from step 2). They get no thumbnail; the list shows a PDF
    badge.
-6. **Cloudinary:** each processed file is uploaded from memory into `CLOUDINARY_FOLDER`. Keep the
-   returned `public_id` as `storageKey` and the resource type with it, because deleting needs the same
-   resource type that was used to upload.
+6. **Cloudinary:** each processed file is uploaded from memory into `CLOUDINARY_FOLDER`. The returned
+   `public_id` is kept as `storageKey`. Deleting needs the resource type used to upload, so everything,
+   PDFs included, is uploaded as `image`. A thumbnail's key is its page's key plus `_thumb`.
 7. **Database:** one `prisma.$transaction` finds or creates the course (normalised code, see
    [FR-CRS-01](docs/02-requirements.md#courses)), then creates the paper and its `PaperFile` rows.
-8. **Clean up on failure:** if step 7 fails, delete the files uploaded in step 6, then return the error.
+8. **Clean up on failure:** if step 6 or 7 fails, delete the files uploaded in step 6, then return the error.
 
 Nothing is ever written to the server disk: Render's free disk is wiped on every deploy.
 
