@@ -25,7 +25,7 @@ borders of fields at least **3:1**. When you use a colour on a new background, a
 | Token | Class examples | Light | Dark | Used for |
 | --- | --- | --- | --- | --- |
 | `bar` | `bg-bar` | `#1D4390` | `#101C38` | The header, the top of the welcome screen, the status bar. White text |
-| `bar-end` | `from-bar to-bar-end` | `#0F2452` | `#1C3060` | The lower end of Home's navy top on phones. White text |
+| `bar-end` | `from-bar to-bar-end` | `#0F2452` | `#1C3060` | The lower end of Home's navy top. White text |
 | `primary` | `bg-primary` | `#1D4390` | `#2F5FC4` | Main buttons, the active tab. White text |
 | `primary-dark` | `hover:bg-primary-dark` | `#14306B` | `#264FA6` | The same, hovered and pressed |
 | `primary-soft` | `bg-primary-soft` | `#E1E9F7` | `#1D2E55` | The highlighted row in a list, secondary buttons, the round shortcuts |
@@ -70,7 +70,7 @@ uses `accent` for hover backgrounds; ours use `gray-100`, because `accent` is th
 | `text-base` | 16 px | 24 px | 400, buttons 600 | Body text and inputs (never smaller on phones) |
 | `text-lg` | 18 px | 26 px | 600 | Card and section titles |
 | `text-2xl` | 24 px | 32 px | 700 | Page titles |
-| `text-4xl` | 40 px | 44 px | 700 | The headline on Home, from 768 px |
+| `text-4xl` | 40 px | 44 px | 700 | The greeting on Home, from 768 px |
 | Font family | | | | Inter, as `font-sans`, everywhere |
 
 Inter is self-hosted through `@fontsource-variable/inter` (approved by the lead), imported in

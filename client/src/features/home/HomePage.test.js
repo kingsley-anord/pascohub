@@ -30,8 +30,8 @@ beforeEach(() => vi.clearAllMocks());
 
 it('welcomes a guest, with the picker, the latest papers and no upload link', () => {
   const html = render();
-  expect(html).toMatch(/<h1[^>]*>Find your <span[^>]*>past papers<\/span><\/h1>/);
-  expect(html).toMatch(/<h1[^>]*>Welcome<\/h1><p[^>]*>Which paper are you looking for\?<\/p>/); // phones
+  expect(html).toMatch(/<h1[^>]*>Welcome<\/h1><p[^>]*>Which paper are you looking for\?<\/p>/);
+  expect(html.match(/<h1/g)).toHaveLength(1); // the same top on phones and computers
   for (const text of [ 'the school picker', 'the latest papers']) {
     expect(html).toContain(text);
   }

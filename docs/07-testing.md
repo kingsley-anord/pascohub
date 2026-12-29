@@ -58,6 +58,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-44 | FR-SCH-06, FR-SCH-08 | On a phone, open Upload and tap School; scroll the list; then type `knu`, and the first 3 letters of a small college | 20 well-known schools show and scroll, with no arrow in the field. KNUST, then the college, show without pressing anything | [ ] |
 | TC-45 | FR-CRS-06 | On Upload, type a code that isn't listed, like `ABC 199`, and go to the next field; add a title and upload | The code stays, the title can be typed, the paper is saved under `ABC199`, and the next person sees the course in the list | [ ] |
 | TC-46 | FR-UPL-02 | Open an older paper with a lecturer, and one with a level over 400 | Both open. No lecturer is shown; the level is | [ ] |
+| TC-47 | D-039 | Open Home on a phone, a tablet and a computer, in light and dark mode | The same navy top with the greeting and the search box over its edge. One logo and one account menu; the bottom bar only on the phone | [ ] |
 
 ## Smoke test for the demo
 

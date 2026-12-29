@@ -27,9 +27,10 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-01 Home
 - Guests see S-10 here first, until they sign in or choose to browse.
-- Phones: a navy top section in place of the header, with the logo, the account menu, "Hi, <nickname>" (guests:
-  "Welcome") and "Which paper are you looking for?". The search box sits half over its bottom edge.
-- From 768 px: the header, then a small greeting over the headline "Find your past papers".
+- A navy top section with "Hi, <nickname>" (guests: "Welcome") and "Which paper are you looking for?". The search box
+  sits half over its bottom edge. The same on phones and computers ([D-039](DECISIONS.md)).
+- Phones: the navy top has the logo and the account menu, and there is no header. From 768 px: the header has them, and
+  the navy top continues under it in the same colour. The greeting is as wide as the search box and starts where it does.
 - The school picker as a round search box ([School search ranking](#school-search-ranking)).
 - Round shortcuts for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which opens S-02 with
   every school. They work even when the school list doesn't load. The list: `client/src/features/home/popularSchoolList.js`.
