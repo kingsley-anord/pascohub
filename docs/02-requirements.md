@@ -15,9 +15,10 @@ entry, then update it here.
 | FR-AUTH-03 | Emails are unique, stored lowercase, and never returned by any public endpoint or shown in the app. |
 | FR-AUTH-04 | Passwords are at least 8 characters (provisional) and at most 72 bytes ([D-026](DECISIONS.md)), and stored only as a bcrypt hash. |
 | FR-AUTH-05 | Log in takes an email or a nickname, plus the password. A wrong pair gives the same message whichever part is wrong. |
-| FR-AUTH-06 | Sign-up and log-in together allow 10 attempts per 15 minutes per IP address. |
+| FR-AUTH-06 | 5 wrong passwords for one name from one network block that pair for 15 minutes; 30 from one network block all its logins for 15 minutes. Only wrong passwords count, and a correct login resets the first count. Names with and without an account behave the same. The message says how long to wait ([D-048](DECISIONS.md)). |
 | FR-AUTH-07 | `GET /auth/me` returns the signed-in user's own account, the only place their email is returned. An expired or bad token gives `UNAUTHENTICATED`. |
 | FR-AUTH-08 | A guest who opens `/` sees a welcome screen: log in, create an account, or browse without signing in. The device remembers browsing until someone logs out. Other links never show it ([D-030](DECISIONS.md)). |
+| FR-AUTH-09 | Sign up allows 10 tries per 15 minutes per network, counted apart from logins. |
 
 ## Schools
 

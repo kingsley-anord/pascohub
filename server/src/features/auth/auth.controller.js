@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { validate } from '../../lib/validate.js';
+import { limitLogIn } from '../../middleware/rateLimits.js';
 import * as service from './auth.service.js';
 
 const BLOCKED_NICKNAMES = ['admin', 'api', 'support', 'moderator'];
@@ -26,7 +27,12 @@ const signUpBody = z.object({
 });
 
 const logInBody = z.object({
-  identifier: z.string('Enter your nickname or email.').trim().toLowerCase().min(1, 'Enter your nickname or email.'),
+  identifier: z
+    .string('Enter your nickname or email.')
+    .trim()
+    .toLowerCase()
+    .min(1, 'Enter your nickname or email.')
+    .max(254, 'That is too long for a nickname or email.'),
   password: z.string('Enter your password.').min(1, 'Enter your password.'),
 });
 
@@ -35,7 +41,8 @@ export async function signUp(req, res) {
 }
 
 export async function logIn(req, res) {
-  res.json(await service.logIn(validate(logInBody, req.body)));
+  const details = validate(logInBody, req.body);
+  res.json(await limitLogIn({ req, res, identifier: details.identifier }, () => service.logIn(details)));
 }
 
 export async function getMe(req, res) {

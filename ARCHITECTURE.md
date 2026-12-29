@@ -100,7 +100,9 @@ Nothing is ever written to the server disk: Render's free disk is wiped on every
 - **On 401** the client clears the token and sends the person to `/login?next=<the page they were on>`.
 - **Admin:** a user whose `role` is `ADMIN`. The lead sets it in Prisma Studio. Admins can delete any
   paper and restore hidden ones ([docs/03-roles-permissions.md](docs/03-roles-permissions.md)).
-- **Limits:** 10 sign-up or log-in attempts per 15 minutes per IP address.
+- **Limits**, per 15 minutes: 5 wrong passwords for one name from one network, 30 wrong passwords from one network, and
+  10 sign-ups from one network. They are counted in the server's memory (`server/src/middleware/rateLimits.js`), so a
+  restart clears them, and more than one server would need a shared store.
 
 ## Mocks and `VITE_USE_MOCKS`
 

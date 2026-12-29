@@ -35,7 +35,7 @@ What the API allows. A refused action returns the error shape with the code show
 
 | Action | Route | Guest | User | Owner | Admin | Refused with |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sign up, log in | `POST /auth/signup`, `POST /auth/login` | Yes | n/a | n/a | n/a | `RATE_LIMITED` after 10 tries |
+| Sign up, log in | `POST /auth/signup`, `POST /auth/login` | Yes | n/a | n/a | n/a | `RATE_LIMITED` after 5 wrong passwords (30 per network) or 10 sign-ups |
 | Read own account | `GET /auth/me` | No | Yes | Yes | Yes | `UNAUTHENTICATED` |
 | List schools and courses | `GET /schools`, `GET /schools/:slug/courses` | Yes | Yes | Yes | Yes | n/a |
 | Search papers | `GET /papers` | Yes | Yes | Yes | Yes | n/a |

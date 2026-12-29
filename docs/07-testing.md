@@ -21,7 +21,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-07 | FR-CRS-01 | Upload under `csc 201`, then `CSC-201`, then `CSC201` at the same school | One course, `CSC201`, with 3 papers | [ ] |
 | TC-08 | FR-AUTH-02 | Sign up twice with the same nickname | Second time: `NICKNAME_TAKEN` next to the nickname field | [ ] |
 | TC-09 | FR-AUTH-05 | Log in with the nickname instead of the email | Signed in | [ ] |
-| TC-10 | FR-AUTH-06 | Fail to log in 11 times in 15 minutes | The 11th attempt gets `RATE_LIMITED` | [ ] |
+| TC-10 | FR-AUTH-06 | Log in with a wrong password 6 times, then with the right one. Do the same with a name that has no account | Tries 1 to 5 say the login is wrong. From the 6th, also with the right password: `RATE_LIMITED`, with the minutes to wait. Both names behave the same | [ ] |
 | TC-11 | FR-SYS-02 | Open the JSON of `/papers`, `/papers/:id`, `/users/:nickname`, `/leaderboard` | No `email` or `passwordHash` anywhere | [ ] |
 | TC-12 | FR-UPL-03 | Upload 10 photos, then 11 | 10 works; 11 gets `TOO_MANY_FILES` | [ ] |
 | TC-13 | FR-UPL-03 | Upload 2 photos and a PDF together | `MIXED_FILES` | [ ] |
@@ -45,7 +45,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-31 | FR-STAR-05, FR-REP-04 | Open your own paper; then send `POST /papers/:id/vote` and `POST /papers/:id/report` for it with your token (Thunder Client) | No upvote or report button on the page; both calls get `OWN_PAPER` and change nothing | [ ] |
 | TC-32 | F-13 | On the live site, install the app on an Android phone (Chrome) and an iPhone (Safari), then open it from its icon | It opens full screen with the PascoBooks icon and name; log in and upload work | [ ] |
 | TC-33 | F-13 | In the installed app, turn on flight mode and open it | The app opens and says it can't reach PascoBooks; "Try again" works once back online | [ ] |
-| TC-34 | FR-AUTH-06, deploy | On the live site, fail to log in 11 times on one phone's mobile data, then log in on another network | The first phone gets `RATE_LIMITED`; the other logs in | [ ] |
+| TC-34 | FR-AUTH-06, deploy | On the live site, log in with a wrong password 6 times on one phone's mobile data, then log in on another network | The first phone gets `RATE_LIMITED`; the other logs in | [ ] |
 | TC-35 | FR-AUTH-08 | As a guest, open `/`, choose "Browse without signing in" and reload; then log in and log out | The welcome screen shows first, Home after browsing and after the reload, and the welcome screen again after logging out | [ ] |
 | TC-36 | FR-AUTH-08 | As a guest on a new device, open a shared `/papers/<id>` link | The paper opens, with no welcome screen | [ ] |
 | TC-37 | D-032 | Switch the phone between light and dark mode with the app open, on every screen | The colours and the status bar follow at once, and all text is easy to read | [ ] |
@@ -67,6 +67,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-53 | FR-UPL-16 | Upload a paper in light and in dark mode; tap a link while it snows; refresh, then go back. Try an upload with the internet off, and one with "reduce motion" on | The paper opens at once with the message and 3 seconds of snow you can see. Links work through it. No snow after a refresh or Back, or when the upload fails. With reduced motion only the message shows | [ ] |
 | TC-54 | FR-SYS-08 | As a guest and signed in, choose the theme that is not your phone's, open every page, close the app and open it again. Then choose Same as device and switch the phone. Do it once with the keyboard and once with a screen reader | Every page and the status bar have the chosen colours, with no flash of the others. The menu has a tick at the choice, and a screen reader says it. Same as device follows the phone at once | [ ] |
 | TC-55 | FR-SRCH-05 | Open a school with more than 20 papers and go through the pages; then try the course, year and semester filters, and Top | One heading per course with code and title, codes in order, newest year first. A course that goes on is first on the next page. The filters keep the headings. Top is one plain list | [ ] |
+| TC-57 | FR-AUTH-06 | Log in with a wrong password 4 times, then with the right one; log out and do it again | It never says to wait | [ ] |
 
 ## Smoke test for the demo
 

@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { app } from './app.js';
 import { env } from './config/env.js';
@@ -195,7 +195,7 @@ describe('accounts', () => {
     ['a made-up address in front', (visitor) => `1.2.3.${(lastVisitor += 1) % 250}, ${visitor}, 172.70.1.1`],
   ])('counts each visitor apart behind %s', async (name, chain) => {
     const block = 100 + name.length; // its own addresses for each case
-    for (let count = 0; count < 10; count += 1) await logIn('nobody', 'wrong password', chain(`203.0.${block}.7`));
+    for (let count = 0; count < 5; count += 1) await logIn('nobody', 'wrong password', chain(`203.0.${block}.7`));
     expect((await logIn('nobody', 'wrong password', chain(`203.0.${block}.7`))).status).toBe(429);
     expect((await logIn('nobody', 'wrong password', chain(`203.0.${block}.8`))).status).toBe(401);
   });
@@ -203,15 +203,115 @@ describe('accounts', () => {
   it('tells browsers to keep no copy of an answer', async () => {
     expect((await call('GET', '/auth/me')).headers.get('cache-control')).toBe('no-store');
   });
+});
 
-  it('allows 10 tries per address, sign up and log in together (TC-10)', async () => {
-    const ip = '10.1.1.1';
-    await call('POST', '/auth/signup', { body: {}, ip });
-    for (let count = 0; count < 9; count += 1) await logIn('nobody', 'wrong password', ip);
-    expect(await logIn('nobody', 'wrong password', ip)).toMatchObject({
-      status: 429,
-      body: { error: { code: 'RATE_LIMITED' } },
-    });
-    expect((await logIn('nobody', 'wrong password', '10.1.1.2')).status).toBe(401);
+describe('the log in and sign up limits (FR-AUTH-06, FR-AUTH-09)', () => {
+  const WRONG = 'wrong password';
+  const newNetwork = () => `198.51.100.${(lastVisitor += 1) % 250}`;
+  const statusOf = async (...details) => (await logIn(...details)).status;
+  async function fail(name, times, ip) {
+    for (let count = 0; count < times; count += 1) expect(await statusOf(name, WRONG, ip)).toBe(401);
+  }
+
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    await signUp();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('blocks one account from one network for 15 minutes after 5 wrong passwords (TC-10)', async () => {
+    const ip = newNetwork();
+    await fail('sample_student', 5, ip);
+    vi.advanceTimersByTime(3.5 * 60 * 1000);
+    const blocked = await logIn(' Sample_Student ', DETAILS.password, ip); // even the right password
+    expect([blocked.status, blocked.body.error]).toEqual([
+      429,
+      { code: 'RATE_LIMITED', message: 'Too many wrong logins. Wait 12 minutes, then try again.' },
+    ]);
+    expect(blocked.headers.get('retry-after')).toBe('690');
+
+    expect(await statusOf('sample_student', DETAILS.password, newNetwork())).toBe(200); // another network
+    expect(await statusOf('someone_else', WRONG, ip)).toBe(401); // another account
+    vi.advanceTimersByTime(11.5 * 60 * 1000);
+    expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
+  });
+
+  it('starts the count again after a correct login, by nickname or email', async () => {
+    const ip = newNetwork();
+    await fail('sample_student', 4, ip);
+    expect(await statusOf('student@example.com', DETAILS.password, ip)).toBe(200);
+    await fail('sample_student', 4, ip);
+    expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
+  });
+
+  it('counts only wrong passwords, not correct logins, empty forms or our own failures', async () => {
+    const ip = newNetwork();
+    for (let count = 0; count < 6; count += 1) {
+      expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
+      expect(await statusOf('sample_student', '', ip)).toBe(400);
+    }
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (let count = 0; count < 6; count += 1) {
+      prisma.user.findFirst.mockRejectedValueOnce(new Error('database asleep'));
+      expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(500);
+    }
+    expect(JSON.stringify(log.mock.calls)).not.toContain(DETAILS.password);
+    log.mockRestore();
+    expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
+  });
+
+  it('answers the same for an account that exists and one that does not', async () => {
+    const answers = async (name) => {
+      const ip = newNetwork();
+      const list = [];
+      for (let count = 0; count < 7; count += 1) {
+        const { status, body, headers } = await logIn(name, WRONG, ip);
+        list.push([status, body, [...headers].filter(([header]) => header !== 'date')]);
+      }
+      return list;
+    };
+    const known = await answers('sample_student');
+    expect(known.map(([status]) => status)).toEqual([401, 401, 401, 401, 401, 429, 429]);
+    expect(await answers('student@example.com')).toEqual(known);
+    expect(await answers('nobody_here')).toEqual(known);
+  });
+
+  it('blocks a network after 30 failed logins, also when its own account logs in between', async () => {
+    const ip = newNetwork();
+    for (let count = 0; count < 30; count += 1) {
+      if (count % 10 === 9) expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
+      await fail(`guess_${count}`, 1, ip);
+    }
+    const { status, body } = await logIn('sample_student', DETAILS.password, ip);
+    expect([status, body.error.message]).toEqual([
+      429,
+      'Too many wrong logins from your network. Wait 15 minutes, then try again.',
+    ]);
+    expect(await statusOf('sample_student', DETAILS.password, newNetwork())).toBe(200);
+  });
+
+  it('checks at most 5 of many guesses sent at the same moment', async () => {
+    const ip = newNetwork();
+    const statuses = await Promise.all(Array.from({ length: 20 }, () => statusOf('sample_student', WRONG, ip)));
+    expect(statuses.filter((status) => status === 401)).toHaveLength(5);
+  });
+
+  it('counts the IPv6 addresses of one network together', async () => {
+    for (let count = 1; count <= 5; count += 1) await fail('sample_student', 1, `2001:db8:1:1::${count}`);
+    expect(await statusOf('sample_student', WRONG, '2001:db8:1:1::99')).toBe(429);
+    expect(await statusOf('sample_student', WRONG, '2001:db8:2:1::1')).toBe(401);
+  });
+
+  it('allows 10 sign-ups per network, apart from logins', async () => {
+    const ip = newNetwork();
+    const trySignUp = () => call('POST', '/auth/signup', { body: {}, ip });
+    await fail('nobody', 5, ip);
+    for (let count = 0; count < 10; count += 1) expect((await trySignUp()).status).toBe(400);
+    const { status, body } = await trySignUp();
+    expect([status, body.error]).toEqual([
+      429,
+      { code: 'RATE_LIMITED', message: 'Too many sign-ups from your network. Wait 15 minutes, then try again.' },
+    ]);
+    expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
   });
 });

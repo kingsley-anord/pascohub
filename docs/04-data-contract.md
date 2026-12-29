@@ -248,7 +248,7 @@ Every failure, from every route:
 | `FILE_TOO_LARGE` | 413 | A file over 10 MB |
 | `UNSUPPORTED_FILE_TYPE` | 415 | Not JPEG, PNG, WebP or PDF (judged by content) |
 | `HEIC_NOT_SUPPORTED` | 415 | An iPhone HEIC photo |
-| `RATE_LIMITED` | 429 | Too many log-in attempts or uploads |
+| `RATE_LIMITED` | 429 | Too many wrong logins, sign-ups or uploads. The message says how long to wait; for logins and sign-ups the `Retry-After` header has the seconds |
 | `SERVER_ERROR` | 500 | Anything unexpected (details go to the server log only) |
 
 ## Mock data rules
