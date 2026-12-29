@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { searchPapers } from '@/features/search/api';
+import { showCourseTitle } from '@/lib/courseTitle';
 import { SEMESTER_LABELS } from '@/lib/labels';
 import { useRequest } from '@/lib/useRequest';
 
@@ -65,7 +66,7 @@ function FeaturedPaper({ paper }) {
                 {paper.course.code}
               </Link>
             </h2>
-            <p className="line-clamp-2 text-lg text-gray-900">{paper.course.title}</p>
+            <p className="line-clamp-2 text-lg text-gray-900">{showCourseTitle(paper.course.title)}</p>
             <p className="mt-1 text-sm font-medium text-gray-700">{paper.school.name}</p>
             <p className="text-sm text-gray-600">{whenOf(paper)}</p>
           </div>
@@ -89,7 +90,7 @@ function PaperTile({ paper }) {
             {paper.course.code}
           </Link>
         </h3>
-        <p className="line-clamp-2 text-gray-900">{paper.course.title}</p>
+        <p className="line-clamp-2 text-gray-900">{showCourseTitle(paper.course.title)}</p>
         <p className="mt-1 line-clamp-2 text-sm font-medium text-gray-700">{paper.school.name}</p>
         <p className="mt-1 text-sm text-gray-600">{whenOf(paper)}</p>
       </div>

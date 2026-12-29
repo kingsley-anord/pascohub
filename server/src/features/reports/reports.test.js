@@ -171,4 +171,10 @@ describe('GET /leaderboard', () => {
       expect.objectContaining({ where: { stars: { gt: 0 } }, take: 50 }),
     );
   });
+
+  it('gives people with the same stars the same rank', async () => {
+    const stars = [9, 9, 4, 4, 1];
+    prisma.user.findMany.mockResolvedValue(stars.map((count, index) => ({ nickname: `student_${index}`, stars: count })));
+    expect((await call('GET', '/leaderboard')).body.items.map(({ rank }) => rank)).toEqual([1, 1, 3, 3, 5]);
+  });
 });

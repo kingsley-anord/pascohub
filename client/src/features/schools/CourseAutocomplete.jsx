@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { Combobox } from '@/components/Combobox';
 import { Field } from '@/components/Field';
+import { showCourseTitle } from '@/lib/courseTitle';
 import { useRequest } from '@/lib/useRequest';
 
 import { getCourses } from './api';
@@ -83,7 +84,7 @@ export function CourseAutocomplete({
 }
 
 function describeCourse({ code, title }) {
-  return `${code} ${title}`;
+  return `${code} ${showCourseTitle(title)}`;
 }
 
 function CourseOption({ course }) {
@@ -98,7 +99,7 @@ function CourseOption({ course }) {
   return (
     <span>
       <span className="font-semibold">{course.code}</span>{' '}
-      <span className="text-gray-600">{course.title}</span>
+      <span className="text-gray-600">{showCourseTitle(course.title)}</span>
     </span>
   );
 }

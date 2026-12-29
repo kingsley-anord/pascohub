@@ -41,8 +41,8 @@ it('sends what the API expects, and leaves empty optional fields out', () => {
     ['schoolId', 'courseCode', 'courseTitle', 'year', 'semester', 'examType', 'files[]'],
   );
   expect([form.get('schoolId'), form.get('courseTitle')]).toEqual(['6', 'Project Work']);
-  const known = { ...GOOD, course: { id: 1, code: 'CSM281', title: 'Networks' }, courseTitle: 'typed before' };
-  expect(toFormData(known).get('courseTitle')).toBe('Networks');
+  const known = { ...GOOD, course: { id: 1, code: 'CSM281', title: 'NETWORKS' }, courseTitle: 'Networks' };
+  expect(toFormData(known).get('courseTitle')).toBe('NETWORKS'); // as it is stored, not as it is shown
 });
 
 it('offers only the 1st and 2nd semester, but can still name a 3rd (D-040)', () => {

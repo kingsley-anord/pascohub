@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { PaperPicture } from '@/components/PaperPicture';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { showCourseTitle } from '@/lib/courseTitle';
 import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 
 /**
@@ -31,7 +32,7 @@ export function PaperCard({ paper, isBrief = false, isInCourse = false }) {
             )}
           </Link>
         </Heading>
-        {!isInCourse && <p className="truncate text-gray-900">{course.title}</p>}
+        {!isInCourse && <p className="truncate text-gray-900">{showCourseTitle(course.title)}</p>}
         {isBrief && <p className="mt-1 line-clamp-2 text-sm font-medium text-gray-700">{school.name}</p>}
         <p className="mt-1 text-sm text-gray-600">
           {!isInCourse && when}

@@ -83,6 +83,18 @@ it('puts one school\'s papers under a heading for each course, in the order they
   }
 });
 
+it('hides its own title on phones only when the top bar says the same', () => {
+  expect(render('/search')).toMatch(/<h1 class="[^"]*max-md:sr-only[^"]*">Search</);
+  expect(render('/search?school=ug')).not.toMatch(/<h1 class="[^"]*sr-only/);
+});
+
+it('shows a course title in capitals in title case', () => {
+  const shouting = { ...PAPER, course: { code: 'CSM281', title: 'DATA STRUCTURES AND ALGORITHMS' } };
+  for (const address of ['/search?school=ug', '/search']) {
+    expect(render(address, found([shouting]))).toContain('Data Structures and Algorithms');
+  }
+});
+
 it('names the first way to sort after what it does', () => {
   expect(render('/search?school=ug')).toMatch(/aria-pressed="true"[^>]*>By course</);
   expect(render('/search')).toMatch(/aria-pressed="true"[^>]*>Newest</);

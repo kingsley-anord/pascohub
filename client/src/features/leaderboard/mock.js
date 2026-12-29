@@ -10,7 +10,7 @@ export function getLeaderboard() {
       .filter((row) => row.stars > 0)
       .toSorted((a, b) => b.stars - a.stars)
       .slice(0, TOP)
-      .map((row, index) => ({ rank: index + 1, ...row }));
+      .map((row, index, rows) => ({ rank: rows.findIndex(({ stars }) => stars === row.stars) + 1, ...row }));
     return { items };
   }, { items: [] });
 }

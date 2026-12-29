@@ -147,6 +147,25 @@ describe('GET /papers/:id', () => {
   });
 });
 
+describe('the thumbnail', () => {
+  const thumbOf = async (file) => {
+    paper.files = [{ ...paper.files[0], ...file }];
+    return (await call('GET', '/p1')).body.paper.thumbUrl;
+  };
+
+  it("is a PDF's first page as a picture, also for PDFs from before", async () => {
+    const url = 'https://res.cloudinary.com/sample/image/upload/v17/dev/a.pdf';
+    expect(await thumbOf({ url })).toBe('https://res.cloudinary.com/sample/image/upload/pg_1,c_limit,w_400/v17/dev/a.jpg');
+    expect(await thumbOf({ url: 'https://files.test/a.pdf' })).toBeNull();
+  });
+
+  it("is a photo's own thumbnail", async () => {
+    expect(await thumbOf({ mimeType: 'image/webp', url: 'https://files.test/a', thumbUrl: 'https://files.test/a_thumb' })).toBe(
+      'https://files.test/a_thumb',
+    );
+  });
+});
+
 describe('stars', () => {
   it('counts a first view: +1 view and +1 star (FR-STAR-01, FR-STAR-03)', async () => {
     prisma.paperView.createMany.mockResolvedValue({ count: 1 });

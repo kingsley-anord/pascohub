@@ -30,6 +30,15 @@ export const toThumbName = (name) => `${name}_thumb`;
 export const toFileKeys = ({ storageKey, thumbUrl }) =>
   thumbUrl ? [storageKey, toThumbName(storageKey)] : [storageKey];
 
+/**
+ * The first page of a stored PDF as a picture, 400 px wide like a photo's thumbnail. Cloudinary makes it when it is first
+ * asked for and keeps it, so it works for PDFs from before too and nothing is stored in the database.
+ */
+export function toPdfThumbUrl(url) {
+  const thumbUrl = url.replace(/\/image\/upload\/(.+)\.pdf$/, '/image/upload/pg_1,c_limit,w_400/$1.jpg');
+  return thumbUrl === url ? null : thumbUrl;
+}
+
 /** Uploads from memory (FR-UPL-08). Returns its public address and its key. */
 export function uploadFile(buffer, name) {
   const options = { folder: env.CLOUDINARY_FOLDER, public_id: name, resource_type: RESOURCE_TYPE };

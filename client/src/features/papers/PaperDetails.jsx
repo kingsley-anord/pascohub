@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { toLogin } from '@/features/auth/nextPath';
 import { useCurrentUser } from '@/lib/auth';
+import { showCourseTitle } from '@/lib/courseTitle';
 import { formatDate } from '@/lib/formatDate';
 import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 
@@ -28,7 +29,7 @@ export function PaperDetails({ paper, onHidden }) {
   return (
     <article className="grid items-start gap-6 lg:grid-cols-3">
       <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:order-last">
-        <PageHeader title={course.code} description={course.title} />
+        <PageHeader title={course.code} description={showCourseTitle(course.title)} />
         {isHidden && (
           <p className="flex items-start gap-2 rounded-md border border-warning bg-card p-3 text-warning">
             <EyeOff className="size-5 shrink-0" aria-hidden="true" />

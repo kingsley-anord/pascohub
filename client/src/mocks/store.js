@@ -127,7 +127,8 @@ export function toPaperSummary(paper) {
     uploader: { nickname: uploader.nickname },
     fileKind: paper.fileKind,
     fileCount: paper.files.length,
-    thumbUrl: paper.files[0].thumbUrl,
+    // The API has Cloudinary make a picture of a PDF's first page. A PDF uploaded here has none, so it shows the box.
+    thumbUrl: paper.files[0].url === SAMPLE_PDF ? SAMPLE_PAGE : paper.files[0].thumbUrl,
     voteCount: paper.voteCount,
     viewCount: paper.viewCount,
     createdAt: paper.createdAt,

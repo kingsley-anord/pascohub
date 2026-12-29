@@ -55,7 +55,7 @@ entry, then update it here.
 | FR-UPL-04 | Each file is at most 10 MB. Allowed types: JPEG, PNG, WebP, PDF, checked from the file's content with `file-type`, not from its name or the browser's mimetype. |
 | FR-UPL-05 | HEIC photos (iPhone default) become JPEG in the browser where it can read them. Otherwise they are rejected with a clear message telling the person how to send JPEG instead. The server never accepts HEIC. |
 | FR-UPL-06 | Images are rotated upright, resized to 1600 px wide, saved as WebP at quality 75, with a 400 px thumbnail. Location and other EXIF data are removed. |
-| FR-UPL-07 | PDFs are stored unchanged. |
+| FR-UPL-07 | PDFs are stored unchanged. Lists and Home show the first page as a picture, 400 px wide, that Cloudinary makes when it is first asked for; if it can't load, a PDF box shows ([D-049](DECISIONS.md)). |
 | FR-UPL-08 | Files are stored on Cloudinary. The database keeps only URLs and storage keys. Nothing is saved on the server disk. |
 | FR-UPL-09 | A user can upload at most 20 papers per day. |
 | FR-UPL-10 | If saving fails after the files were uploaded, the uploaded files are deleted. |
@@ -116,7 +116,7 @@ entry, then update it here.
 
 | ID | Rule |
 | --- | --- |
-| FR-LDR-01 | The leaderboard lists the top 50 users by stars. Users with 0 stars are not listed. There is one leaderboard for everyone; no school filter ([D-018](DECISIONS.md)). |
+| FR-LDR-01 | The leaderboard lists the top 50 users by stars. Users with 0 stars are not listed. There is one leaderboard for everyone; no school filter ([D-018](DECISIONS.md)). People with the same stars share a rank (1, 1, 3), the older account first. |
 
 ## Free textbooks
 

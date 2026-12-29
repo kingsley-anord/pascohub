@@ -35,7 +35,31 @@ it('lists the top 50 in order, with a link to each profile', () => {
   expect(html).not.toContain('(you)');
 });
 
-it('marks your own row', () => {
+it('puts the first three on the podium and the others in the list, each person once', () => {
+  const [podium, list] = render({ data: { items: ROWS } }).match(/<ol.*?<\/ol>/g);
+  expect(podium.match(/<li/g)).toHaveLength(3);
+  expect(podium).toContain('Rank 1');
+  expect(list.match(/<li/g)).toHaveLength(47);
+});
+
+it.each([1, 2, 3])('shows only the podium for %i people', (count) => {
+  const html = render({ data: { items: ROWS.slice(0, count) } });
+  expect(html.match(/<ol/g)).toHaveLength(1);
+  expect(html.match(/<li/g)).toHaveLength(count);
+});
+
+it('gives people who share a rank the same number and the same step', () => {
+  const ranks = [1, 1, 3, 3];
+  const html = render({ data: { items: ranks.map((rank, index) => ({ ...ROWS[index], rank })) } });
+  const steps = [...html.matchAll(/<li.*?<\/li>/g)].slice(0, 3).map(([place]) => place.match(/mt-1[^>]*>\d/)[0]);
+  expect(steps[1]).toBe(steps[0]);
+  expect(steps[2]).toMatch(/>3$/);
+  expect(html.match(/lucide-trophy/g)).toHaveLength(2);
+});
+
+it('marks you on the podium or in the list', () => {
+  expect(render({ data: { items: ROWS } }, { nickname: 'student_2' }).match(/\(you\)/g)).toHaveLength(1);
+
   const html = render({ data: { items: ROWS } }, { nickname: 'student_7' });
   expect(html.match(/<li.*?<\/li>/g).findIndex((row) => row.includes('(you)'))).toBe(6);
 });

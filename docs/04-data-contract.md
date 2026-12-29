@@ -180,7 +180,7 @@ UTC. "Signed in" means the request has `Authorization: Bearer <token>`.
   "uploader": { "nickname": "kofi_codes" },
   "fileKind": "IMAGES",                // or "PDF"
   "fileCount": 3,
-  "thumbUrl": "https://res.cloudinary.com/...", // null for PDFs
+  "thumbUrl": "https://res.cloudinary.com/...", // for a PDF: its first page, made by Cloudinary; null if there is none
   "voteCount": 12, "viewCount": 40, "createdAt": "2026-01-12T10:30:00.000Z" }
 
 // PaperDetail: PaperSummary plus
@@ -213,7 +213,7 @@ Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD
 | `POST /papers/:id/vote` | signed in | | `200 { "voted": true, "voteCount" }` (`voted: false` after removing) |
 | `POST /papers/:id/report` | signed in | `{ "reason", "note"? }` (see "Report reasons") | `200 { "reported": true, "hidden": false }` |
 | `GET /users/:nickname` | none | | `200 { "user": PublicUser, "papers": [PaperSummary] }` (active papers, newest first, at most 50) |
-| `GET /leaderboard` | none | no filters ([D-018](DECISIONS.md)) | `200 { "items": [ { "rank", "nickname", "stars" } ] }` (top 50) |
+| `GET /leaderboard` | none | no filters ([D-018](DECISIONS.md)) | `200 { "items": [ { "rank", "nickname", "stars" } ] }` (top 50; the same stars share a rank) |
 | `GET /health` | none | | `200 { "ok": true }` (for Render's health check; not in the brief) |
 
 **Report reasons** ([D-028](DECISIONS.md)): `reason` is one of `WRONG_DETAILS`, `UNREADABLE`,

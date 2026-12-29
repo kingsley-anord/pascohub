@@ -1,5 +1,5 @@
 import { AppError } from '../../lib/AppError.js';
-import { deleteFiles, toFileKeys } from '../../lib/cloudinary.js';
+import { deleteFiles, toFileKeys, toPdfThumbUrl } from '../../lib/cloudinary.js';
 import { prisma } from '../../lib/prisma.js';
 import { findSchoolId } from '../schools/schools.service.js';
 import { takeStarsOff } from '../stars/starRules.js';
@@ -21,7 +21,7 @@ const summaryFields = {
   },
   uploader: { select: { nickname: true } },
   // The first file gives the thumbnail and the kind; lists never load the full images (FR-SRCH-04).
-  files: { select: { thumbUrl: true, mimeType: true }, orderBy: { order: 'asc' }, take: 1 },
+  files: { select: { url: true, thumbUrl: true, mimeType: true }, orderBy: { order: 'asc' }, take: 1 },
   _count: { select: { files: true } },
 };
 
@@ -65,6 +65,8 @@ export async function changePaper(id, work) {
 
 function toPaperSummary({ course, files, _count, ...paper }) {
   const { school, code, title } = course;
+  const [firstFile] = files;
+  const isPdf = firstFile.mimeType === 'application/pdf';
   return {
     id: paper.id,
     school,
@@ -74,9 +76,9 @@ function toPaperSummary({ course, files, _count, ...paper }) {
     examType: paper.examType,
     level: paper.level,
     uploader: paper.uploader,
-    fileKind: files[0].mimeType === 'application/pdf' ? 'PDF' : 'IMAGES',
+    fileKind: isPdf ? 'PDF' : 'IMAGES',
     fileCount: _count.files,
-    thumbUrl: files[0].thumbUrl,
+    thumbUrl: isPdf ? toPdfThumbUrl(firstFile.url) : firstFile.thumbUrl,
     voteCount: paper.voteCount,
     viewCount: paper.viewCount,
     createdAt: paper.createdAt,

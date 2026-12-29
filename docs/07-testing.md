@@ -69,6 +69,9 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-55 | FR-SRCH-05 | Open a school with more than 20 papers and go through the pages; then try the course, year and semester filters, and Top | One heading per course with code and title, codes in order, newest year first. A course that goes on is first on the next page. The filters keep the headings. Top is one plain list | [ ] |
 | TC-56 | D-047 | On a small and a large phone, tap through the four tabs, then open About, Free textbooks, a paper and a profile. Look at a tablet and a computer too | The tab's name is in the exact middle and changes with the tab; the other pages show none. Nothing overlaps or wraps at 320 px. Tablets and computers look as before | [ ] |
 | TC-57 | FR-AUTH-06 | Log in with a wrong password 4 times, then with the right one; log out and do it again | It never says to wait | [ ] |
+| TC-58 | FR-UPL-07 | Upload a PDF, then look at it and at an older PDF on Home, in Search and on a profile. Then block `res.cloudinary.com` in the browser and reload | The first page shows. When blocked, the PDF box shows instead | [ ] |
+| TC-59 | FR-LDR-01 | Open the leaderboard with 1, 2, 3 and more people, and with people who have the same stars, on a phone and a computer, in light and dark mode | The podium has as many steps as people, up to 3. The same stars: the same number and height | [ ] |
+| TC-60 | D-049 | On a phone and a computer, open Search, Upload and Leaderboard, also with a screen reader; look at a course whose title is stored in capitals | On the phone only the top bar shows the name, and the screen reader still finds one heading. Computers show the heading. The title is in title case | [ ] |
 
 ## Smoke test for the demo
 

@@ -119,7 +119,9 @@ try {
   check('  small photo is not enlarged', stored[2], [200, 'webp', 800, 400, false, null]);
 
   const second = await upload(b.token, [pdf], { courseCode: `${COURSE.slice(0, 3)}-${COURSE.slice(3)}`, courseTitle: 'Another title', semester: 'SECOND' });
-  check('upload a PDF: 201, no thumbnail, first title kept', [second.status, second.body.paper?.fileKind, second.body.paper?.thumbUrl, second.body.paper?.course.title], [201, 'PDF', null, 'Sample Course']);
+  check('upload a PDF: 201, first title kept', [second.status, second.body.paper?.fileKind, second.body.paper?.course.title], [201, 'PDF', 'Sample Course']);
+  const firstPage = await fetch(second.body.paper.thumbUrl);
+  check('  its first page as a picture (not 200: look at Strict transformations, SETUP.md step 5)', [firstPage.status, firstPage.headers.get('content-type')], [200, 'image/jpeg']);
   const pdfAnswer = await fetch(second.body.paper.files[0].url);
   check('  PDF opens as a PDF and is unchanged (a 401 here: turn on PDF delivery, SETUP.md step 5)', [pdfAnswer.status, pdfAnswer.headers.get('content-type'), Buffer.from(await pdfAnswer.arrayBuffer()).equals(pdf)], [200, 'application/pdf', true]);
   check('one course for every spelling', await prisma.course.count({ where: { code: COURSE } }), 1);
@@ -178,7 +180,7 @@ try {
   check('profile: unknown person', codeOf(await call('GET', `/users/nobody_${run}`)), [404, 'NOT_FOUND']);
   const leaders = async () => (await call('GET', '/leaderboard')).body.items;
   const board = await leaders();
-  check('leaderboard: at most 50, highest first, ranked, nobody with 0', [board.length <= 50, board.every(({ rank, stars }, index) => rank === index + 1 && stars > 0 && stars <= (board[index - 1]?.stars ?? stars))], [true, true]);
+  check('leaderboard: at most 50, highest first, ranked, nobody with 0', [board.length <= 50, board.every(({ rank, stars }, index) => rank === board.findIndex((row) => row.stars === board[index].stars) + 1 && stars > 0 && stars <= (board[index - 1]?.stars ?? stars))], [true, true]);
   const isFull = board.length === 50 && board.at(-1).stars >= starsNow; // then the test user may not fit
   check('leaderboard: the test user is on it, with nickname, stars and rank only', isFull || Object.keys(board.find(({ nickname, stars }) => nickname === a.nickname && stars === starsNow) ?? {}).toSorted(), isFull || ['nickname', 'rank', 'stars']);
 

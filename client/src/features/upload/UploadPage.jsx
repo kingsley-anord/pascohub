@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { useSession } from '@/features/auth/session';
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
+import { showCourseTitle } from '@/lib/courseTitle';
 import { showApiError } from '@/lib/formErrors';
 import { EXAM_TYPE_LABELS, SEMESTER_OPTIONS } from '@/lib/labels';
 
@@ -52,7 +53,7 @@ export default function UploadPage() {
   /** A listed course brings its title. For a new one, a title that is already typed stays. */
   function pickTitle(next) {
     if (next && !next.isNew) {
-      setValue('courseTitle', next.title);
+      setValue('courseTitle', showCourseTitle(next.title)); // only to look at: `toFormData` sends the course's own
       form.clearErrors('courseTitle');
     } else if (isListed) {
       setValue('courseTitle', '');
@@ -76,7 +77,7 @@ export default function UploadPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <PageHeader title="Upload a paper" description="Share a past question paper with other students." />
+      <PageHeader title="Upload a paper" isInTopBar description="Share a past question paper with other students." />
       <Card className="p-4 md:p-6">
         <form ref={formRef} noValidate onSubmit={handleSubmit(submit)} className="flex flex-col gap-5">
           <Controller

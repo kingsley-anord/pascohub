@@ -60,7 +60,8 @@ You should see "Push guard installed". It stops you pushing to `main` or `develo
 
 1. In Cloudinary, open the dashboard and copy the **cloud name**, **API key** and **API secret**.
 2. Open **Settings**, then **Security**, and turn on delivery of **PDF and ZIP files**. Free accounts block
-   it by default, and uploaded PDFs would not open.
+   it by default, and uploaded PDFs would not open. On the same page, leave **Strict transformations** off (it is by
+   default), or the pictures of a PDF's first page would not load.
 3. Pick a folder name for your uploads: `dev-yournickname`.
 
 ## 6. Server settings

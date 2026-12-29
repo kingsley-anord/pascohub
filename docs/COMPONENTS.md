@@ -33,12 +33,12 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | --- | --- |
 | `Layout`, `Header`, `TopBar`, `BottomNav` | Around every page already. Don't add them to a screen. |
 | `AccountMenu`, `InstallSteps` | The circle at the top right and its menu. In the header already. The rows and themes are in `accountMenuItems.js`. |
-| `PageHeader` | The title at the top of a page. Also sets the browser tab's title. |
+| `PageHeader` | The title at the top of a page. Also sets the browser tab's title. `isInTopBar` hides it on phones, where the top bar has the same name. |
 | `Field` | Label, control, hint and error message, linked for screen readers |
 | `PasswordInput` | An `Input` for a password, with a show/hide button. Goes inside a `Field` |
 | `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |
 | `CheckboxField` | A tick box with its text and error message |
-| `PaperPicture` | A paper's first page or a PDF badge. Give it a size with `className` |
+| `PaperPicture` | A paper's first page, or a PDF box when it can't load. Give it a size with `className` |
 | `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `isBrief` is for lists of many schools: it adds the school and leaves out the exam type, uploader and upvotes. `isInCourse` is for papers under their course's heading: the card starts with the year and semester. |
 | `Pagination` | Previous and Next |
 | `StarCount` | A person's stars |

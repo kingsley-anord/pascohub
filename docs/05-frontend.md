@@ -37,7 +37,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Picking a school opens S-02 for that school.
 - A small card that opens S-11. It is the only way there: the navigation doesn't have it.
 - The newest paper from any school as one large card, then "Latest papers": the next 6 in two columns (three from
-  768 px), with "View all" to S-02. Each has the thumbnail or a PDF badge, course code, title, school, year and semester.
+  768 px), with "View all" to S-02. Each has the first page (a PDF box if a PDF's can't load), course code, title, school, year and semester.
 - Empty: "No papers yet. New uploads will show here." (the school list is never empty: 318 schools).
 - Errors: the school list and the latest papers load apart, so if one fails the other still works.
 
@@ -48,7 +48,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - By course: one heading for each course with its code and title, and its papers under it, newest year first. A course that
   goes on over the page has its heading there again. These cards start with the year and semester, not the course.
 - Top, and the papers of every school: one plain list.
-- A list of paper cards: thumbnail (or a PDF badge), course code and title, year, semester, exam type,
+- A list of paper cards: first page (a PDF box if a PDF's can't load), course code and title, year, semester, exam type,
   uploader nickname, vote count.
 - Loading: the loading star (`LoadingStar`), also after a new filter, sort or page.
 - 20 per page with Next and Previous. Filters live in the URL, so a search can be shared.
@@ -102,6 +102,8 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Empty: "No papers yet."
 
 ### S-08 Leaderboard
+- The first three on a podium, the first in the middle; with fewer people, fewer steps. People who share a rank stand
+  equally high. From the 4th person on, a list. Everyone shows once.
 - Rank, nickname (links to the profile), stars. Top 50. One list for everyone, no school filter
   ([D-018](DECISIONS.md)).
 - Empty: "No stars yet."
@@ -139,12 +141,14 @@ server, this can take up to a minute" (FR-SYS-05).
 - Build for a 360 px wide phone first, then widen. Check 360 px, 768 px and 1280 px.
 - Tap targets at least 44 px high; inputs at least 16 px text (stops phones zooming in).
 - One column on phones; paper cards in a grid from 768 px.
+- Course titles stored in capitals show in title case (`showCourseTitle`); the stored title never changes.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
 - Navigation: a top bar with the logo, Search, Upload, Leaderboard and the account menu. On phones it has the
   logo and name on the left, the open tab's name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the
   bottom: Home, Search, Upload, Leaders. Your own profile is in the account menu, not in the bar.
 - The name in the middle is the one the bottom bar marks (`components/tabs.js`). Other pages, like a paper or About, show none.
-  Screen readers skip it: each page keeps its one `h1`. The logo and the app's name are smaller on phones to make room.
+  Screen readers skip it: each page keeps its one `h1`. On phones, Search (before a school is picked), Upload and
+  Leaderboard keep it for screen readers only (`isInTopBar` in `PageHeader`). The logo and the app's name are smaller on phones to make room.
 - Guests can open every link. Upload asks them to log in first, then opens.
 - Light or dark is the person's choice, or else the device's setting, also for the browser's and the phone's status bar
   ([DESIGN.md](DESIGN.md#colours)).

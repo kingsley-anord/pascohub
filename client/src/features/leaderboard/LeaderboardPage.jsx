@@ -12,21 +12,25 @@ import { cn } from '@/lib/utils';
 import { useRequest } from '@/lib/useRequest';
 
 import { getLeaderboard } from './api';
+import { Podium } from './Podium';
 
-/** S-08: the 50 people with the most stars. */
+const ON_PODIUM = 3;
+
+/** S-08: the 50 people with the most stars. The first three are on the podium, the others in the list below it. */
 export default function LeaderboardPage() {
   const { user } = useSession();
   const { data, error, isLoading, retry } = useRequest('leaderboard', getLeaderboard);
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <PageHeader title="Leaderboard" description="The 50 people with the most stars. Share papers to earn yours." />
+      <PageHeader title="Leaderboard" isInTopBar description="The 50 people with the most stars. Share papers to earn yours." />
       {isLoading && <LeaderboardSkeleton />}
       {error && <ErrorState error={error} onRetry={retry} />}
       {data?.items.length === 0 && <NoStars />}
-      {data?.items.length > 0 && (
+      {data?.items.length > 0 && <Podium rows={data.items.slice(0, ON_PODIUM)} yourName={user?.nickname} />}
+      {data?.items.length > ON_PODIUM && (
         <Card>
           <ol className="divide-y">
-            {data.items.map((row) => (
+            {data.items.slice(ON_PODIUM).map((row) => (
               <Row key={row.nickname} row={row} isYou={row.nickname === user?.nickname} />
             ))}
           </ol>
@@ -47,7 +51,7 @@ function Row({ row: { rank, nickname, stars }, isYou }) {
       <span
         className={cn(
           'grid size-9 shrink-0 place-content-center rounded-full font-semibold text-gray-600 tabular-nums',
-          rank <= 3 && 'bg-primary text-white',
+          rank <= 3 && 'bg-primary text-white', // someone who shares a place with the podium,
         )}
       >
         <span className="sr-only">Rank </span>
@@ -73,14 +77,17 @@ function NoStars() {
 
 function LeaderboardSkeleton() {
   return (
-    <Card role="status" aria-label="Loading the leaderboard" className="divide-y">
-      {Array.from({ length: 8 }, (_, index) => (
-        <div key={index} className="flex min-h-14 items-center gap-3 px-3 py-2 md:gap-4 md:px-4">
-          <Skeleton className="size-9 rounded-full" />
-          <Skeleton className="h-5 w-32" />
-          <Skeleton className="ml-auto h-5 w-14" />
-        </div>
-      ))}
-    </Card>
+    <div role="status" aria-label="Loading the leaderboard" className="flex flex-col gap-6">
+      <Skeleton className="h-52 rounded-lg" />
+      <Card className="divide-y">
+        {Array.from({ length: 5 }, (_, index) => (
+          <div key={index} className="flex min-h-14 items-center gap-3 px-3 py-2 md:gap-4 md:px-4">
+            <Skeleton className="size-9 rounded-full" />
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="ml-auto h-5 w-14" />
+          </div>
+        ))}
+      </Card>
+    </div>
   );
 }

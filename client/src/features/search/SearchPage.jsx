@@ -60,7 +60,7 @@ export default function SearchPage() {
 function PickSchool({ onPick, problem }) {
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Search" description="Pick your school to search its courses, or look through every paper." />
+      <PageHeader title="Search" isInTopBar description="Pick your school to search its courses, or look through every paper." />
       <Card className="p-4 md:p-6">
         <SchoolPicker value={null} onChange={onPick} error={problem} />
       </Card>
