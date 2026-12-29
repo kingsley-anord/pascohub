@@ -62,7 +62,7 @@ it('gives a plain message when the answer is not JSON or there is no network', a
 it('signs out on UNAUTHENTICATED but not on a wrong password', async () => {
   const listener = vi.fn();
   const stop = onSignedOut(listener);
-  setSession({ token: 'abc', user: null });
+  setSession({ token: 'abc', user: { nickname: 'sample_student' } });
 
   fetch.mockResolvedValueOnce(answer(401, { error: { code: 'INVALID_CREDENTIALS', message: 'Wrong.' } }));
   await expect(http.post('/auth/login', {})).rejects.toThrow('Wrong.');
@@ -72,6 +72,18 @@ it('signs out on UNAUTHENTICATED but not on a wrong password', async () => {
   await expect(http.get('/auth/me')).rejects.toThrow('Log in.');
   expect(getToken()).toBeNull();
   expect(listener).toHaveBeenCalledOnce();
+  stop();
+});
+
+it('forgets an old login quietly when the app opens', async () => {
+  const listener = vi.fn();
+  const stop = onSignedOut(listener);
+  setSession({ token: 'old', user: null });
+
+  fetch.mockResolvedValueOnce(answer(401, { error: { code: 'UNAUTHENTICATED', message: 'Log in.' } }));
+  await expect(http.get('/auth/me')).rejects.toThrow('Log in.');
+  expect(getToken()).toBeNull();
+  expect(listener).not.toHaveBeenCalled();
   stop();
 });
 

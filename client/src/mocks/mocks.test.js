@@ -146,6 +146,27 @@ describe('writing', () => {
     expect(results).toEqual([false, false, true]);
   });
 
+  it('gives nothing to a hidden paper, not even from an admin, like the API', async () => {
+    await logInAs('study_buddy');
+    expect((await settle(recordView('p48'))).counted).toBe(false);
+    await expect(settle(toggleVote('p48'))).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    await expect(settle(reportPaper('p48', { reason: 'OTHER' }))).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+
+  it('refuses a report note over 200 letters', async () => {
+    await logInAs('ama_reads');
+    const report = reportPaper('p2', { reason: 'OTHER', note: 'x'.repeat(201) });
+    await expect(settle(report)).rejects.toMatchObject({ code: 'VALIDATION_ERROR' });
+  });
+
+  it('stops at 20 uploads a day', async () => {
+    await logInAs('ama_reads');
+    const mine = db.papers.find((paper) => paper.uploaderId === 'u3');
+    const createdAt = new Date().toISOString();
+    db.papers.push(...Array.from({ length: 20 }, (_, index) => ({ ...mine, id: `today${index}`, createdAt })));
+    await expect(settle(uploadPaper(new FormData()))).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+  });
+
   it('uploads under a new course, and checks the files', async () => {
     await logInAs('sample_student');
     const makeForm = (...files) => {

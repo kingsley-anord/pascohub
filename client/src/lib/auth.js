@@ -50,15 +50,24 @@ export function useCurrentUser() {
   return useSyncExternalStore(subscribeToUser, () => user);
 }
 
+/** Whether there is a saved token. True before we know who it belongs to. */
+export function useHasToken() {
+  return useSyncExternalStore(subscribeToUser, () => getToken() !== null);
+}
+
 /** Calls `listener` when a request says the token is missing or expired. Returns an unsubscribe function. */
 export function onSignedOut(listener) {
   signedOutListeners.add(listener);
   return () => signedOutListeners.delete(listener);
 }
 
-/** Used by http.js and the mocks: a bad token signs the person out everywhere. */
+/**
+ * Used by http.js and the mocks: a bad token signs the person out everywhere. Someone who comes back with an
+ * old login just becomes a guest; only a login that ends while they use the app sends them to log in.
+ */
 export function handleAuthError(error) {
   if (error?.code !== 'UNAUTHENTICATED') return;
+  const wasSignedIn = user !== null;
   clearSession();
-  signedOutListeners.forEach((listener) => listener());
+  if (wasSignedIn) signedOutListeners.forEach((listener) => listener());
 }

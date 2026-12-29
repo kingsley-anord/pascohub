@@ -33,6 +33,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `Layout`, `Header` | Around every page already. Don't add them to a screen. |
 | `PageHeader` | The title at the top of a page. Also sets the browser tab's title. |
 | `Field` | Label, control, hint and error message, linked for screen readers |
+| `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |
 | `CheckboxField` | A tick box with its text and error message |
 | `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. |
 | `Pagination` | Previous and Next |
@@ -68,7 +69,13 @@ To see each state on mock data, add `?mock=error` or `?mock=empty` to the page's
 ## Forms
 
 Use `react-hook-form` with a `zod` schema, and `Field` around every control. Copy the pattern in
-`client/src/features/uiPreview/SampleForm.jsx`.
+`client/src/features/uiPreview/SampleForm.jsx`. When the API refuses the form, `showApiError` from
+`@/lib/formErrors` puts each message next to its field.
+
+## Who is signed in
+
+`useCurrentUser()` from `@/lib/auth` gives the user or `null`. To send a guest to log in and back again, link
+to `toLogin(location)` from `@/features/auth/nextPath`.
 
 ## Adding or changing a shared component
 

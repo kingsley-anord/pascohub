@@ -27,7 +27,8 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="ml-auto min-w-0">
+        {/* Takes the space that is left, so a long nickname is cut short instead of adding a row. */}
+        <div className="flex min-w-0 flex-1 basis-0 justify-end">
           <AccountLink />
         </div>
       </div>

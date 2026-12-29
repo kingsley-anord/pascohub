@@ -3,43 +3,26 @@ import { isValidCourseCode, normaliseCourseCode } from '@/lib/courseCode';
 import { respond } from '@/mocks/respond';
 import { db, nextId, requireViewer, toPaperDetail, validationError } from '@/mocks/store';
 
-const MAX_FILES = 10;
-const MAX_BYTES = 10 * 1024 * 1024;
-const PDF = 'application/pdf';
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', PDF];
+import { checkFiles, isPdf } from './checkFiles';
 
-function checkFiles(files) {
-  const fail = (code, status, message) => {
-    throw new ApiError(code, message, { status });
-  };
-  const pdfCount = files.filter((file) => file.type === PDF).length;
+const PAPERS_A_DAY = 20;
 
-  if (files.length === 0) fail('NO_FILES', 400, 'Add at least one photo or a PDF.');
-  if (files.length > MAX_FILES) fail('TOO_MANY_FILES', 400, `Add at most ${MAX_FILES} photos.`);
-  if (files.some((file) => file.size > MAX_BYTES)) {
-    fail('FILE_TOO_LARGE', 413, 'Each file can be at most 10 MB.');
-  }
-  if (files.some((file) => /\.hei[cf]$/i.test(file.name))) {
-    fail(
-      'HEIC_NOT_SUPPORTED',
-      415,
-      'iPhone HEIC photos are not supported. In Settings, Camera, Formats, pick Most Compatible.',
-    );
-  }
-  if (files.some((file) => !ALLOWED_TYPES.includes(file.type))) {
-    fail('UNSUPPORTED_FILE_TYPE', 415, 'Use JPEG, PNG, WebP or PDF files.');
-  }
-  if (pdfCount > 0 && files.length > 1) {
-    fail('MIXED_FILES', 400, 'Send either photos or one PDF, not both.');
-  }
+function refuseOverLimit({ id }) {
+  const today = new Date().toISOString().slice(0, 10);
+  const papers = db.papers.filter((paper) => paper.uploaderId === id && paper.createdAt.startsWith(today));
+  if (papers.length < PAPERS_A_DAY) return;
+  throw new ApiError('RATE_LIMITED', `You can upload ${PAPERS_A_DAY} papers a day. Try again tomorrow.`, {
+    status: 429,
+  });
 }
 
-function checkFields({ school, code, title, year, semester, examType, level }) {
+function checkFields({ school, code, title, year, semester, examType, level, lecturer }) {
   const fields = {};
   const thisYear = new Date().getFullYear();
   if (!school) fields.schoolId = 'Pick a school from the list.';
   if (!isValidCourseCode(code)) fields.courseCode = 'Use 4 to 12 letters and digits, like CSC201.';
   if (!title) fields.courseTitle = 'Enter the course title.';
+  if (title.length > 150) fields.courseTitle = 'Use at most 150 letters.';
   if (!Number.isInteger(year) || year < 2000 || year > thisYear) {
     fields.year = `Year must be between 2000 and ${thisYear}.`;
   }
@@ -48,6 +31,7 @@ function checkFields({ school, code, title, year, semester, examType, level }) {
   if (level !== null && (level % 100 !== 0 || level < 100 || level > 900)) {
     fields.level = 'Level must be 100, 200 and so on, up to 900.';
   }
+  if (lecturer.length > 100) fields.lecturer = 'Use at most 100 letters.';
   if (Object.keys(fields).length > 0) throw validationError(fields);
 }
 
@@ -72,12 +56,15 @@ export function uploadPaper(form) {
       semester: read('semester'),
       examType: read('examType'),
       level: read('level') ? Number(read('level')) : null,
+      lecturer: read('lecturer'),
     };
-    checkFiles(files);
+    refuseOverLimit(viewer);
+    const problem = checkFiles(files);
+    if (problem) throw new ApiError(problem.code, problem.message, { status: problem.status });
     checkFields(details);
 
     const id = nextId('p');
-    const isPdf = files[0].type === PDF;
+    const hasPdf = isPdf(files[0]);
     const paper = {
       id,
       courseId: findOrCreateCourse(details.school, details.code, details.title).id,
@@ -86,20 +73,20 @@ export function uploadPaper(form) {
       semester: details.semester,
       examType: details.examType,
       level: details.level,
-      lecturer: read('lecturer') || null,
+      lecturer: details.lecturer || null,
       status: 'ACTIVE',
       viewCount: 0,
       voteCount: 0,
       reportCount: 0,
       createdAt: new Date().toISOString(),
-      fileKind: isPdf ? 'PDF' : 'IMAGES',
+      fileKind: hasPdf ? 'PDF' : 'IMAGES',
       files: files.map((file, index) => {
         const url = URL.createObjectURL(file);
         return {
           id: `${id}-f${index + 1}`,
           url,
-          thumbUrl: isPdf ? null : url,
-          mimeType: isPdf ? PDF : 'image/webp',
+          thumbUrl: hasPdf ? null : url,
+          mimeType: hasPdf ? 'application/pdf' : 'image/webp',
           order: index + 1,
         };
       }),

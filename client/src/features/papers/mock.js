@@ -1,12 +1,14 @@
 import { ApiError } from '@/lib/ApiError';
+import { REPORT_REASON_LABELS } from '@/lib/labels';
 import { respond } from '@/mocks/respond';
-import { db, findPaper, requireViewer, toPaperDetail, validationError } from '@/mocks/store';
+import { db, findPaper, notFound, requireViewer, toPaperDetail, validationError } from '@/mocks/store';
 
 const REPORTS_TO_HIDE = 3;
-const REPORT_REASONS = ['WRONG_DETAILS', 'UNREADABLE', 'NOT_A_PAST_QUESTION', 'PERSONAL_DATA', 'OFFENSIVE', 'OTHER'];
 
-function refuseOwner(paper, viewer, message) {
+/** Upvotes and reports: not on your own paper, and not on a hidden one, not even by an admin. */
+function refuseOwnerAndHidden(paper, viewer, message) {
   if (paper.uploaderId === viewer.id) throw new ApiError('OWN_PAPER', message, { status: 403 });
+  if (paper.status === 'HIDDEN') throw notFound('paper');
 }
 
 export function getPaper(id) {
@@ -18,7 +20,8 @@ export function recordView(id) {
     const viewer = requireViewer();
     const paper = findPaper(id);
     const key = `${viewer.id}:${new Date().toISOString().slice(0, 10)}`;
-    const counted = paper.uploaderId !== viewer.id && !paper.viewKeys.includes(key);
+    const counted =
+      paper.status === 'ACTIVE' && paper.uploaderId !== viewer.id && !paper.viewKeys.includes(key);
     if (counted) {
       paper.viewKeys.push(key);
       paper.viewCount += 1;
@@ -31,7 +34,7 @@ export function toggleVote(id) {
   return respond(() => {
     const viewer = requireViewer();
     const paper = findPaper(id);
-    refuseOwner(paper, viewer, "You can't upvote your own paper.");
+    refuseOwnerAndHidden(paper, viewer, "You can't upvote your own paper.");
     const voted = !paper.voterIds.includes(viewer.id);
     paper.voterIds = voted
       ? [...paper.voterIds, viewer.id]
@@ -41,12 +44,13 @@ export function toggleVote(id) {
   });
 }
 
-export function reportPaper(id, { reason }) {
+export function reportPaper(id, { reason, note = '' }) {
   return respond(() => {
     const viewer = requireViewer();
+    if (!Object.hasOwn(REPORT_REASON_LABELS, reason)) throw validationError({ reason: 'Pick a reason.' });
+    if (note.trim().length > 200) throw validationError({ note: 'Use at most 200 letters.' });
     const paper = findPaper(id);
-    refuseOwner(paper, viewer, "You can't report your own paper.");
-    if (!REPORT_REASONS.includes(reason)) throw validationError({ reason: 'Pick a reason.' });
+    refuseOwnerAndHidden(paper, viewer, "You can't report your own paper.");
     if (paper.reporterIds.includes(viewer.id)) {
       throw new ApiError('ALREADY_REPORTED', 'You already reported this paper.', { status: 409 });
     }

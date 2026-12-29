@@ -11,3 +11,12 @@ export const EXAM_TYPE_LABELS = {
   RESIT: 'Resit',
   OTHER: 'Other',
 };
+
+export const REPORT_REASON_LABELS = {
+  WRONG_DETAILS: 'The details are wrong',
+  UNREADABLE: "It can't be read",
+  NOT_A_PAST_QUESTION: "It isn't a past question paper",
+  PERSONAL_DATA: "It shows someone's personal details",
+  OFFENSIVE: 'It is offensive',
+  OTHER: 'Something else',
+};

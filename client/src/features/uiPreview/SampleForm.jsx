@@ -5,9 +5,9 @@ import { z } from 'zod';
 
 import { CheckboxField } from '@/components/CheckboxField';
 import { Field } from '@/components/Field';
+import { SelectField } from '@/components/SelectField';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { SEMESTER_LABELS } from '@/lib/labels';
 
@@ -39,28 +39,13 @@ export function SampleForm() {
       <Field label="Course title" hint="As written on the paper" error={errors.title?.message}>
         {(field) => <Input {...field} {...register('title')} />}
       </Field>
-      <Field label="Semester" error={errors.semester?.message}>
-        {(field) => (
-          <Controller
-            name="semester"
-            control={control}
-            render={({ field: { value, onChange, onBlur, ref } }) => (
-              <Select value={value} onValueChange={onChange}>
-                <SelectTrigger {...field} ref={ref} onBlur={onBlur}>
-                  <SelectValue placeholder="Pick a semester" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.entries(SEMESTER_LABELS).map(([code, label]) => (
-                    <SelectItem key={code} value={code}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
-        )}
-      </Field>
+      <SelectField
+        control={control}
+        name="semester"
+        label="Semester"
+        options={SEMESTER_LABELS}
+        placeholder="Pick a semester"
+      />
       <Field label="Note" isOptional>
         {(field) => <Textarea {...field} {...register('note')} />}
       </Field>

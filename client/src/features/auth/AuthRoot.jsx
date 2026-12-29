@@ -1,6 +1,10 @@
+import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 
-/** Wraps every page. TODO(F-06): if there is a saved token, call getMe() and setSession({ user }). */
+import { restoreSession } from './session';
+
+/** Wraps every page: signs a returning person back in. Public pages don't wait for it. */
 export function AuthRoot() {
+  useEffect(() => restoreSession(), []);
   return <Outlet />;
 }

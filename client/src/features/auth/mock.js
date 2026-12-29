@@ -2,28 +2,23 @@ import { ApiError } from '@/lib/ApiError';
 import { respond } from '@/mocks/respond';
 import { db, makeToken, nextId, requireViewer, toOwnAccount, validationError } from '@/mocks/store';
 
-const MIN_PASSWORD_LENGTH = 8;
-const BLOCKED_NICKNAMES = ['admin', 'api', 'support', 'moderator'];
+import { signUpSchema } from './signUpSchema';
 
-export function signUp({ nickname: typedNickname, email, password }) {
+const MIN_PASSWORD_LENGTH = 8;
+
+export function signUp(details) {
   return respond(() => {
-    const nickname = typedNickname.trim().toLowerCase();
-    const cleanEmail = email.trim().toLowerCase();
-    if (!/^[a-z0-9_]{3,20}$/.test(nickname)) {
-      throw validationError({
-        nickname: 'Use 3 to 20 letters, digits or underscores.',
-      });
+    const { data, error } = signUpSchema.safeParse(details);
+    if (error) {
+      throw validationError(
+        Object.fromEntries(error.issues.toReversed().map(({ path, message }) => [path[0], message])),
+      );
     }
-    if (BLOCKED_NICKNAMES.includes(nickname)) {
-      throw validationError({ nickname: 'That nickname is not allowed. Try another.' });
-    }
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      throw validationError({ password: `Use at least ${MIN_PASSWORD_LENGTH} characters.` });
-    }
+    const { nickname, email } = data;
     if (db.users.some((user) => user.nickname === nickname)) {
       throw new ApiError('NICKNAME_TAKEN', 'That nickname is taken. Try another.', { status: 409 });
     }
-    if (db.users.some((user) => user.email === cleanEmail)) {
+    if (db.users.some((user) => user.email === email)) {
       throw new ApiError('EMAIL_TAKEN', 'That email already has an account. Log in instead.', {
         status: 409,
       });
@@ -31,7 +26,7 @@ export function signUp({ nickname: typedNickname, email, password }) {
     const user = {
       id: nextId('u'),
       nickname,
-      email: cleanEmail,
+      email,
       role: 'USER',
       joinedAt: new Date().toISOString(),
     };
