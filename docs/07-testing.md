@@ -65,6 +65,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-51 | NFR-05 | Search, then open a photo paper and a PDF: in light and dark mode, with "reduce motion" on, and with a screen reader | The star shows until the papers or pages do. With reduced motion nothing moves. The screen reader says what is loading | [ ] |
 | TC-52 | D-043 | Look at the loading star in `/ui`, in light and dark mode, then with "reduce motion" on | The star and the line show red to violet, clear on the page and on cards. The colours flow along the line without a jump. With reduced motion both stand still | [ ] |
 | TC-53 | FR-UPL-16 | Upload a paper in light and in dark mode; tap a link while it snows; refresh, then go back. Try an upload with the internet off, and one with "reduce motion" on | The paper opens at once with the message and 3 seconds of snow you can see. Links work through it. No snow after a refresh or Back, or when the upload fails. With reduced motion only the message shows | [ ] |
+| TC-54 | FR-SYS-08 | As a guest and signed in, choose the theme that is not your phone's, open every page, close the app and open it again. Then choose Same as device and switch the phone. Do it once with the keyboard and once with a screen reader | Every page and the status bar have the chosen colours, with no flash of the others. The menu has a tick at the choice, and a screen reader says it. Same as device follows the phone at once | [ ] |
 
 ## Smoke test for the demo
 

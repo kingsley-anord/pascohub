@@ -1,9 +1,13 @@
+import { Check } from 'lucide-react';
 import { DropdownMenu as MenuPrimitive } from 'radix-ui';
 
 import { cn } from '@/lib/utils';
 
 const DropdownMenu = MenuPrimitive.Root;
 const DropdownMenuTrigger = MenuPrimitive.Trigger;
+
+const ROW =
+  'flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 py-2 outline-none select-none data-highlighted:bg-primary-soft [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-brand';
 
 function DropdownMenuContent({ className, ...props }) {
   return (
@@ -27,14 +31,21 @@ function DropdownMenuLabel({ className, ...props }) {
 
 /** One row. `asChild` makes a Link of it. `onSelect` runs on a tap, Enter or Space, and the menu closes. */
 function DropdownMenuItem({ className, ...props }) {
+  return <MenuPrimitive.Item className={cn(ROW, className)} {...props} />;
+}
+
+/** Rows of which one is chosen: give it `value`, `onValueChange` and an `aria-label`. */
+const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
+
+/** One of those rows, with a tick when it is the chosen one. The menu stays open, so people see what they chose. */
+function DropdownMenuRadioItem({ className, children, ...props }) {
   return (
-    <MenuPrimitive.Item
-      className={cn(
-        'flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 py-2 outline-none select-none data-highlighted:bg-primary-soft [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-brand',
-        className,
-      )}
-      {...props}
-    />
+    <MenuPrimitive.RadioItem className={cn(ROW, className)} onSelect={(event) => event.preventDefault()} {...props}>
+      {children}
+      <MenuPrimitive.ItemIndicator className="ml-auto">
+        <Check aria-hidden="true" />
+      </MenuPrimitive.ItemIndicator>
+    </MenuPrimitive.RadioItem>
   );
 }
 
@@ -47,6 +58,8 @@ export {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 };

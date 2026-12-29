@@ -141,14 +141,17 @@ server, this can take up to a minute" (FR-SYS-05).
   logo and name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the
   bottom: Home, Search, Upload, Leaders. Your own profile is in the account menu, not in the bar.
 - Guests can open every link. Upload asks them to log in first, then opens.
-- Light or dark follows the device, also for the browser's and the phone's status bar ([DESIGN.md](DESIGN.md#colours)).
+- Light or dark is the person's choice, or else the device's setting, also for the browser's and the phone's status bar
+  ([DESIGN.md](DESIGN.md#colours)).
 
 ## Account menu
 
 The circle at the top right shows a person icon, the same for guests and signed-in people (FR-SYS-07).
 
-- Signed in: the nickname, then My profile, About, Install app, Share app, Log out.
-- Guests: Log in, About, Install app, Share app.
+- Signed in: the nickname, then My profile, About, Install app, Share app, Theme, Log out.
+- Guests: Log in, About, Install app, Share app, Theme.
+- Theme: Light, Dark or Same as device, with a tick at the chosen one. The menu stays open after a choice. It is kept in
+  `localStorage` (`lib/theme.js`), so logging out doesn't change it.
 - Install app opens the browser's own question where there is one (Chrome, Edge). Otherwise it shows the steps for Android
   Chrome and iPhone Safari. It is hidden when the app is open as an app, and in a Chrome or Edge tab once it is installed.
   Safari can't tell a tab that the app is installed, so there it stays.

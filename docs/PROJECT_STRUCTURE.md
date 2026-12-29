@@ -21,6 +21,7 @@ client/
   index.html                    (F-01)
   vite.config.js                (F-01)
   pwa.config.js                 the installable app: name, icons, what is kept on the phone (F-13)
+  theme-tags.js                 light or dark before the first paint, status bar colours
   vercel.json                   opens the app on every path (B-13)
   tailwind.config.js            design tokens (DS-05)
   package.json, package-lock.json   (F-01)
