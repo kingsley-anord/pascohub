@@ -1,5 +1,6 @@
 import { toast } from 'sonner';
 
+// The site keeps its first address (D-037).
 const APP_URL = 'https://pascohub.vercel.app';
 
 /** Opens the phone's share menu. Where there is none, or it fails, copies the link instead. */
@@ -7,8 +8,8 @@ export async function shareApp() {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: 'PascoHub',
-        text: 'Find and share past exam questions on PascoHub.',
+        title: 'PascoBooks',
+        text: 'Past questions and free textbooks.',
         url: APP_URL,
       });
       return;

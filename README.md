@@ -1,6 +1,9 @@
-# PascoHub
+# PascoBooks
 
-PascoHub is a web app for sharing past exam questions ("pasco") from Ghanaian tertiary schools.
+**Past questions and free textbooks.**
+
+PascoBooks is a web app for sharing past exam questions ("pasco") from Ghanaian tertiary schools, with links to free
+textbooks. It was called PascoHub until D-037, and the repository, web addresses and settings keep that name.
 Students upload papers under a public nickname; their real name and email never appear in the app.
 Anyone can search by school, course code and year, and open a paper. Uploaders earn stars when other
 signed-in students view and upvote their papers, and a leaderboard shows the top uploaders.

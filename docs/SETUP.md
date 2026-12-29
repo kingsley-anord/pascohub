@@ -1,6 +1,6 @@
 # Set-up
 
-Everything you need to run PascoHub on your own computer, step by step. Commands are for Windows
+Everything you need to run PascoBooks on your own computer, step by step. Commands are for Windows
 PowerShell; they also work in a macOS or Linux terminal unless noted. If something fails, check
 [Problems and fixes](#problems-and-fixes) first.
 

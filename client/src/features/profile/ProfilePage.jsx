@@ -19,7 +19,7 @@ import { shareApp } from './shareApp';
 
 const MAX_PAPERS = 50; // the API sends no more than the newest 50
 
-/** S-07: anyone's stars and papers. On your own page there are also Share PascoHub and Log out buttons. */
+/** S-07: anyone's stars and papers. On your own page there are also Share PascoBooks and Log out buttons. */
 export default function ProfilePage() {
   const nickname = useParams().nickname.toLowerCase(); // nicknames are saved in lowercase (D-024)
   const navigate = useNavigate();
@@ -39,7 +39,7 @@ export default function ProfilePage() {
             <div className="flex flex-col gap-2 self-start md:self-auto">
               <Button onClick={shareApp}>
                 <Share2 aria-hidden="true" />
-                Share PascoHub
+                Share PascoBooks
               </Button>
               <Button variant="outline" onClick={() => logOut(navigate)}>
                 <LogOut aria-hidden="true" />

@@ -8,7 +8,7 @@ When one is settled, the answer goes into [DECISIONS.md](DECISIONS.md) and the r
 
 | ID | Question | Why it matters | Recommendation | Who decides | Needed by | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q-001 | What is the product called? Ideas: Pasco, PascoHub, MyPasco, Pasco GH. | The name goes on the logo, the site title and the slides. | Closed: the product name is PascoHub (D-010). | lead | Day 2 | Closed |
+| Q-001 | What is the product called? Ideas: Pasco, PascoHub, MyPasco, Pasco GH. | The name goes on the logo, the site title and the slides. | Closed: the product name is PascoHub (D-010). Renamed PascoBooks later (D-037). | lead | Day 2 | Closed |
 | Q-002 | How many stars is a counted view worth? The brief fixes an upvote at 5 but doesn't say for views. | The stars arithmetic and the hide rule depend on it. | 1 star per counted view. | lead | Day 2 | Closed: D-015 |
 | Q-003 | Can uploaders upvote or report their own paper? | Self-votes would let people farm their own stars. | No for both: the button is hidden, and the server answers `OWN_PAPER`. | lead | Day 2 | Closed: D-016 (voting), D-019 (reporting) |
 | Q-004 | How is a hidden paper restored? Setting `status` back in Prisma Studio doesn't give the stars back or clear the reports, so one more report hides it again. | A restored paper would lose its stars and come back hidden. | A small script, `npm run paper:restore -- <paperId>`, that in one transaction sets `ACTIVE`, adds the stars back, deletes the paper's reports and sets `reportCount` to 0. Prisma Studio stays for looking. | lead | Day 7 | Closed: D-017 |

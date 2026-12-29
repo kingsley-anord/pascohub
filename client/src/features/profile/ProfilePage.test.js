@@ -47,12 +47,12 @@ it('shows the nickname, stars, join date and papers', () => {
   }
 });
 
-it('has Share PascoHub above Log out on your own profile only, even when it did not load', () => {
-  const buttons = /Share PascoHub.*Log out/;
+it('has Share PascoBooks above Log out on your own profile only, even when it did not load', () => {
+  const buttons = /Share PascoBooks.*Log out/;
   expect(render(found([PAPER]), { viewer: 'kofi_codes' })).toMatch(buttons);
   expect(render(failed('SERVER_ERROR', 'It broke.'), { viewer: 'kofi_codes' })).toMatch(buttons);
   for (const viewer of ['ama_reads', undefined]) {
-    expect(render(found([PAPER]), { viewer })).not.toMatch(/Share PascoHub|Log out/);
+    expect(render(found([PAPER]), { viewer })).not.toMatch(/Share PascoBooks|Log out/);
   }
 });
 

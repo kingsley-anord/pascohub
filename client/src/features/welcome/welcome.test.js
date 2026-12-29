@@ -29,7 +29,7 @@ beforeEach(() => setBrowsing(false));
 
 it('welcomes a guest at "/", without any navigation', () => {
   const html = open('/');
-  for (const text of ['Welcome to PascoHub!', 'Nickname or email', 'Show password', 'href="/signup"', 'Browse without signing in']) {
+  for (const text of ['Welcome to PascoBooks!', 'Past questions and free textbooks.', 'Nickname or email', 'Show password', 'href="/signup"', 'Browse without signing in']) {
     expect(html).toContain(text);
   }
   expect(html).toMatch(/<button type="submit".*Log in/);
@@ -42,7 +42,7 @@ it('shows Home to a guest who chose to browse, until that is cleared', () => {
   expect(html).toContain('the home page');
   expect(html).toContain('<nav');
   setBrowsing(false);
-  expect(open('/')).toContain('Welcome to PascoHub!');
+  expect(open('/')).toContain('Welcome to PascoBooks!');
 });
 
 it.each(['user', 'restoring', 'failed'])('never shows it to someone who is signed in (%s)', (status) => {
@@ -53,5 +53,5 @@ it.each(['/papers/p1', '/search?school=ug', '/leaderboard', '/login'])('opens %s
   const html = open(address);
   expect(html).toContain('another page');
   expect(html).toContain('<nav');
-  expect(html).not.toContain('Welcome to PascoHub!');
+  expect(html).not.toContain('Welcome to PascoBooks!');
 });

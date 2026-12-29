@@ -11,7 +11,7 @@ export function HomeTop() {
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-2 text-lg font-bold tracking-tight">
             <img src="/icon.svg" alt="" className="size-9" />
-            PascoHub
+            PascoBooks
           </p>
           <ProfileCircle />
         </div>

@@ -23,7 +23,7 @@ export function Header({ isHome = false }) {
       <div className="page-width grid grid-cols-[1fr_auto_1fr] items-center md:flex md:gap-x-6">
         <Link to="/" className="col-start-2 flex h-14 shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
           <img src="/icon.svg" alt="" className="size-9" />
-          PascoHub
+          PascoBooks
         </Link>
         <nav aria-label="Main" className="hidden md:flex">
           {LINKS.map(({ to, label }) => (

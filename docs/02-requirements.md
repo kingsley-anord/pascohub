@@ -117,7 +117,7 @@ entry, then update it here.
 | ID | Rule |
 | --- | --- |
 | FR-BOOK-01 | `/books` is open to everyone and lists free, legal textbook libraries by subject. One card on Home opens it. |
-| FR-BOOK-02 | It only links to the libraries' own pages, in a new tab. PascoHub never hosts or copies a book ([D-036](DECISIONS.md)). |
+| FR-BOOK-02 | It only links to the libraries' own pages, in a new tab. PascoBooks never hosts or copies a book ([D-036](DECISIONS.md)). |
 
 ## System
 

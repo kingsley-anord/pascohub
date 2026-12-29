@@ -1,6 +1,6 @@
 # Docs
 
-Everything about PascoHub that isn't code. Each topic lives in one file; other files link to it
+Everything about PascoBooks that isn't code. Each topic lives in one file; other files link to it
 instead of repeating it. If two files disagree, say so in an issue.
 
 ## Reading order

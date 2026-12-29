@@ -2,7 +2,9 @@
 
 ## What it is
 
-PascoHub is a web app where students share past exam questions ("pasco") from Ghanaian tertiary
+**PascoBooks: past questions and free textbooks.** It was called PascoHub at first ([D-037](DECISIONS.md)).
+
+PascoBooks is a web app where students share past exam questions ("pasco") from Ghanaian tertiary
 schools. Students upload papers under a public nickname. Anyone can find a paper by picking a school,
 then a course code, then a year and semester, and open it. Uploaders earn stars when other signed-in
 students view and upvote their papers. A leaderboard shows the top uploaders.
@@ -14,7 +16,7 @@ nickname.
 
 Past questions are the main way students prepare for exams, but they are scattered across WhatsApp
 groups, photocopy shops and old seniors. They are hard to find for a given course and year, and the
-people who share them get nothing back. PascoHub puts them in one searchable place and gives
+people who share them get nothing back. PascoBooks puts them in one searchable place and gives
 sharers visible credit (stars) without exposing who they are.
 
 ## Who uses it

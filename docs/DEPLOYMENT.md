@@ -1,6 +1,6 @@
 # Deployment
 
-How PascoHub runs on free hosting, every settings name, and how the lead releases. Real values
+How PascoBooks runs on free hosting, every settings name, and how the lead releases. Real values
 never go in the repo: they are set in each service's dashboard.
 
 ## Services
@@ -81,7 +81,7 @@ build on Vercel stops with a message when either client setting is missing or wr
 ## The installed app (PWA)
 
 - **Android (Chrome):** menu, **Add to Home screen**, **Install**. **iPhone (Safari):** Share, **Add to Home Screen**.
-- After a release, people see "A new version of PascoHub is ready". It waits for them, so no form is lost.
+- After a release, people see "A new version of PascoBooks is ready". It waits for them, so no form is lost.
 - It needs HTTPS, so a phone can only install the live site. On a computer, try it with `npm run build` and
   `npm run preview` in `client/` (`http://localhost:4173`). `npm run dev` has no service worker.
 - Never run `npm run preview` on port 5173: its service worker would then answer instead of `npm run dev`.

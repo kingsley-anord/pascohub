@@ -84,7 +84,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-07 Profile
 - Nickname, stars (large), join date, and the user's active papers as cards. Your own has
-  Share PascoHub (the phone's share menu, or else it copies the link) and Log out.
+  Share PascoBooks (the phone's share menu, or else it copies the link) and Log out.
 - Empty: "No papers yet."
 
 ### S-08 Leaderboard

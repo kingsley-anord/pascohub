@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 export function NotFoundPage() {
   return (
     <>
-      <title>Not found | PascoHub</title>
+      <title>Not found | PascoBooks</title>
       <h1 className="sr-only">Not found</h1>
       <EmptyState
         icon={FileQuestion}

@@ -48,7 +48,7 @@ async function send(method, path, { query, body } = {}) {
       body: body === undefined ? body : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError('NETWORK_ERROR', "We can't reach PascoHub. Check your connection and try again.");
+    throw new ApiError('NETWORK_ERROR', "We can't reach PascoBooks. Check your connection and try again.");
   }
 
   if (!response.ok) {

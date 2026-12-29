@@ -8,7 +8,7 @@ function connectionError({ isSent, isStalled }) {
   if (isSent) {
     return new ApiError(
       'NO_ANSWER',
-      "Your files were sent, but we lost the connection before PascoHub answered. Look at your profile: if the paper isn't there, upload it again. Your details stay here.",
+      "Your files were sent, but we lost the connection before PascoBooks answered. Look at your profile: if the paper isn't there, upload it again. Your details stay here.",
     );
   }
   if (navigator.onLine === false) {

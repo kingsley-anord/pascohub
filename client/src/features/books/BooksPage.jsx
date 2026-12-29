@@ -33,7 +33,7 @@ export default function BooksPage() {
         </LinkGroup>
       </div>
       <p className="text-sm text-gray-600">
-        PascoHub doesn&apos;t keep any of these books or run these websites.
+        PascoBooks doesn&apos;t keep any of these books or run these websites.
       </p>
     </div>
   );

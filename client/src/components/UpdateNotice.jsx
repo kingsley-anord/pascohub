@@ -14,7 +14,7 @@ export function UpdateNotice() {
       role="status"
       className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b bg-primary-soft px-4 py-2 text-sm font-medium text-brand"
     >
-      A new version of PascoHub is ready
+      A new version of PascoBooks is ready
       <span className="flex gap-2">
         <Button onClick={() => updateServiceWorker(true)}>Update</Button>
         <Button variant="ghost" onClick={() => setIsReady(false)}>

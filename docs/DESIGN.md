@@ -94,6 +94,7 @@ Large and soft, like an iPhone's. A shape inside another takes the next size dow
 - `client/public/icon.svg`: the icon. The browser tab and the header use it.
 - `client/public/logo.svg`: the icon with the name, as shapes, so it needs no font. It has dark text: use it on
   white or light backgrounds only. The header shows the icon with the name in white instead.
+- The name is PascoBooks, written as one word with a capital P and B. The tagline: "Past questions and free textbooks."
 
 To change the icon:
 

@@ -19,7 +19,7 @@ import { SchoolShortcuts } from './SchoolShortcuts';
 export default function HomePage() {
   return (
     <>
-      <title>PascoHub: past exam questions</title>
+      <title>PascoBooks: past questions and free textbooks</title>
       <HomeTop />
       <div className="page-width flex flex-col gap-8 pb-6 md:py-8">
         {/* On phones the search box sits half over the edge of the navy top. */}

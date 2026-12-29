@@ -14,7 +14,7 @@ export function WelcomePage() {
   useEffect(() => startNextPageAtTop, []);
   return (
     <>
-      <title>Welcome to PascoHub</title>
+      <title>Welcome to PascoBooks</title>
       <LogInSection />
       <section
         aria-label="Other ways in"
@@ -52,8 +52,8 @@ function LogInSection() {
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex flex-col items-center text-center">
           <img src="/icon.svg" alt="" className="size-24" />
-          <h1 className="mt-2 text-2xl font-bold">Welcome to PascoHub!</h1>
-          <p className="mt-1">Find and share past exam questions.</p>
+          <h1 className="mt-2 text-2xl font-bold">Welcome to PascoBooks!</h1>
+          <p className="mt-1">Past questions and free textbooks.</p>
         </div>
         <form noValidate onSubmit={form.handleSubmit(logInWith)} className={`flex flex-col gap-4 ${ON_BLUE}`}>
           {errors.root && <FieldError>{errors.root.message}</FieldError>}

@@ -43,8 +43,8 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-29 | mocks | Set `VITE_USE_MOCKS=false`, restart, repeat TC-01, TC-12 and TC-21 | Same results against the real API | [ ] |
 | TC-30 | deploy | On the live site, open `/papers/<id>` directly and reload | The paper page loads (no host 404) | [ ] |
 | TC-31 | FR-STAR-05, FR-REP-04 | Open your own paper; then send `POST /papers/:id/vote` and `POST /papers/:id/report` for it with your token (Thunder Client) | No upvote or report button on the page; both calls get `OWN_PAPER` and change nothing | [ ] |
-| TC-32 | F-13 | On the live site, install the app on an Android phone (Chrome) and an iPhone (Safari), then open it from its icon | It opens full screen with the PascoHub icon and name; log in and upload work | [ ] |
-| TC-33 | F-13 | In the installed app, turn on flight mode and open it | The app opens and says it can't reach PascoHub; "Try again" works once back online | [ ] |
+| TC-32 | F-13 | On the live site, install the app on an Android phone (Chrome) and an iPhone (Safari), then open it from its icon | It opens full screen with the PascoBooks icon and name; log in and upload work | [ ] |
+| TC-33 | F-13 | In the installed app, turn on flight mode and open it | The app opens and says it can't reach PascoBooks; "Try again" works once back online | [ ] |
 | TC-34 | FR-AUTH-06, deploy | On the live site, fail to log in 11 times on one phone's mobile data, then log in on another network | The first phone gets `RATE_LIMITED`; the other logs in | [ ] |
 | TC-35 | FR-AUTH-08 | As a guest, open `/`, choose "Browse without signing in" and reload; then log in and log out | The welcome screen shows first, Home after browsing and after the reload, and the welcome screen again after logging out | [ ] |
 | TC-36 | FR-AUTH-08 | As a guest on a new device, open a shared `/papers/<id>` link | The paper opens, with no welcome screen | [ ] |
@@ -52,6 +52,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-38 | FR-UPL-13 | On a phone, upload a new camera photo at its largest size, held sideways and then upright | It uploads, is upright, and the smallest text is easy to read | [ ] |
 | TC-39 | FR-UPL-14 | Press Upload with fields missing; then fill all in and press it in flight mode | The message is next to the button and the first problem is shown; then "You're offline", with everything still filled in | [ ] |
 | TC-40 | FR-BOOK-01, FR-BOOK-02 | As a guest, open "Free textbooks" from Home and tap every link | Each opens the right subject on the library's own website, in a new tab | [ ] |
+| TC-41 | D-037 | On a phone that was signed in before the rename, and with the app installed, open it and accept the update | Still signed in; every screen says PascoBooks. The name under the icon can take some days to change | [ ] |
 
 ## Smoke test for the demo
 

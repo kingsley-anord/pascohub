@@ -20,7 +20,11 @@ it('opens the share menu with the link', async () => {
   const share = vi.fn().mockResolvedValue();
   useBrowser({ share });
   await shareApp();
-  expect(share).toHaveBeenCalledWith(expect.objectContaining({ url: URL }));
+  expect(share).toHaveBeenCalledWith({
+    title: 'PascoBooks',
+    text: 'Past questions and free textbooks.',
+    url: URL,
+  });
   expect(writeText).not.toHaveBeenCalled();
 });
 

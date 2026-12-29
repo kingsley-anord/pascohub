@@ -6,10 +6,10 @@ export const pwa = {
   registerType: 'prompt',
   injectRegister: false,
   manifest: {
-    id: '/',
-    name: 'PascoHub',
-    short_name: 'PascoHub',
-    description: 'Find and share past exam questions from Ghanaian tertiary schools.',
+    id: '/', // never change it: phones would treat the app as a new one
+    name: 'PascoBooks',
+    short_name: 'PascoBooks',
+    description: 'Past questions and free textbooks.',
     lang: 'en',
     start_url: '/',
     scope: '/',

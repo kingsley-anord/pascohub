@@ -51,7 +51,7 @@ it('shows the icon and the name in the header, next to the links', () => {
   const html = render(Header, '/search');
   expect(html).toContain('src="/icon.svg"');
   expect(readLinks(html)).toEqual([
-    ['PascoHub', '/', false],
+    ['PascoBooks', '/', false],
     ['Search', '/search', true],
     ['Upload', '/upload', false],
     ['Leaderboard', '/leaderboard', false],
