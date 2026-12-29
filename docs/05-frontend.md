@@ -66,7 +66,8 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 - Errors: `NICKNAME_TAKEN` and `EMAIL_TAKEN` next to their field; `INVALID_CREDENTIALS` above the form.
 
 ### S-07 Profile
-- Nickname, stars (large), join date, and the user's active papers as cards. Your own has a Log out button.
+- Nickname, stars (large), join date, and the user's active papers as cards. Your own has
+  Share PascoHub (the phone's share menu, or else it copies the link) and Log out.
 - Empty: "No uploads yet."
 
 ### S-08 Leaderboard
@@ -93,7 +94,7 @@ server, this can take up to a minute" (FR-SYS-05).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
 - Navigation: a top bar with the logo, Search, Upload, Leaderboard, and Log in or the nickname with Log out. On
-  phones the links move to a bar at the bottom: Home, Search, Upload, Leaderboard, Profile.
+  phones the links move to a bar at the bottom: Home, Search, Upload, Leaders, Profile.
 
 ## School search ranking
 

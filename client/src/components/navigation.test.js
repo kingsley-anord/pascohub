@@ -31,14 +31,14 @@ it('has the five links in the bottom bar, and guests go to log in for Profile', 
     ['Home', '/', true],
     ['Search', '/search', false],
     ['Upload', '/upload', false],
-    ['Leaderboard', '/leaderboard', false],
+    ['Leaders', '/leaderboard', false],
     ['Profile', '/profile', false], // asks for a login (RequireAuth), then opens their own page
   ]);
 });
 
 it.each([
   ['/search?school=ug', ['Search']],
-  ['/leaderboard', ['Leaderboard']],
+  ['/leaderboard', ['Leaders']],
   ['/u/kofi_codes', ['Profile']],
   ['/u/someone_else', []],
   ['/papers/p1', []],

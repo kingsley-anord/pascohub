@@ -1,4 +1,4 @@
-import { FileText, LogOut, Upload, UserRound } from 'lucide-react';
+import { FileText, LogOut, Share2, Upload, UserRound } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 
 import { EmptyState } from '@/components/EmptyState';
@@ -15,10 +15,11 @@ import { formatDate } from '@/lib/formatDate';
 import { useRequest } from '@/lib/useRequest';
 
 import { getProfile } from './api';
+import { shareApp } from './shareApp';
 
 const MAX_PAPERS = 50; // the API sends no more than the newest 50
 
-/** S-07: anyone's stars and papers. On your own page there is also a Log out button. */
+/** S-07: anyone's stars and papers. On your own page there are also Share PascoHub and Log out buttons. */
 export default function ProfilePage() {
   const nickname = useParams().nickname.toLowerCase(); // nicknames are saved in lowercase (D-024)
   const { user } = useSession();
@@ -32,12 +33,18 @@ export default function ProfilePage() {
         title={nickname}
         description={isOwn ? 'This is your profile. Everyone can see it.' : undefined}
         action={
-          // Doesn't wait for the profile, so logging out works even when it can't load.
+          // These don't wait for the profile, so logging out works even when it can't load.
           isOwn && (
-            <Button variant="outline" className="self-start md:self-auto" onClick={logOut}>
-              <LogOut aria-hidden="true" />
-              Log out
-            </Button>
+            <div className="flex flex-col gap-2 self-start md:self-auto">
+              <Button onClick={shareApp}>
+                <Share2 aria-hidden="true" />
+                Share PascoHub
+              </Button>
+              <Button variant="outline" onClick={logOut}>
+                <LogOut aria-hidden="true" />
+                Log out
+              </Button>
+            </div>
           )
         }
       />

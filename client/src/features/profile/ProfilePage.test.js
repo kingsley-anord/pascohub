@@ -47,11 +47,13 @@ it('shows the nickname, stars, join date and papers', () => {
   }
 });
 
-it('has Log out on your own profile only, even when it did not load', () => {
-  expect(render(found([PAPER]), { viewer: 'kofi_codes' })).toContain('Log out');
-  expect(render(failed('SERVER_ERROR', 'It broke.'), { viewer: 'kofi_codes' })).toContain('Log out');
-  expect(render(found([PAPER]), { viewer: 'ama_reads' })).not.toContain('Log out');
-  expect(render(found([PAPER]))).not.toContain('Log out');
+it('has Share PascoHub above Log out on your own profile only, even when it did not load', () => {
+  const buttons = /Share PascoHub.*Log out/;
+  expect(render(found([PAPER]), { viewer: 'kofi_codes' })).toMatch(buttons);
+  expect(render(failed('SERVER_ERROR', 'It broke.'), { viewer: 'kofi_codes' })).toMatch(buttons);
+  for (const viewer of ['ama_reads', undefined]) {
+    expect(render(found([PAPER]), { viewer })).not.toMatch(/Share PascoHub|Log out/);
+  }
 });
 
 it('offers an upload only to the person whose empty profile it is', () => {
