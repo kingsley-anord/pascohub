@@ -45,7 +45,7 @@
   margin: 0 auto var(--gap-bottom);
 }
 
-/* Clear glass: what is behind shows through, blurred. Nearly solid white where that can't work or isn't wanted. */
+/* Clear glass: what is behind shows through, blurred. Nearly solid where that can't work or isn't wanted. */
 @utility glass {
   @apply border border-white bg-glass/95 shadow-lg;
 

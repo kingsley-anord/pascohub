@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 
+import { pwa } from '../../pwa.config.js';
 import { palette } from '../../tailwind.config.js';
 
 const WHITE = '#FFFFFF';
@@ -32,7 +33,7 @@ const PAIRS = [
   ),
   ...['accent', 'gray-400'].flatMap((shape) => SURFACES.map((surface) => [shape, surface, SHAPE])),
   ...['gray-600', 'gray-900', 'brand'].map((text) => [text, 'primary-soft', TEXT]),
-  ...['gray-700', 'gray-800', 'brand'].map((text) => [text, 'gray-100', TEXT]),
+  ...['gray-500', 'gray-600', 'gray-700', 'gray-800', 'brand'].map((text) => [text, 'gray-100', TEXT]),
   ['brand', 'gray-200', TEXT],
 ];
 
@@ -43,6 +44,13 @@ it.each(['light', 'dark'])('has readable colours in %s mode', (mode) => {
     tooLow.push({ front: 'white', back, least: TEXT, is: contrast(WHITE, colours[back]) });
   }
   expect(tooLow.filter(({ is, least }) => is < least)).toEqual([]);
+});
+
+it('has a sage page in light mode, also behind the installed app while it opens', () => {
+  const { light } = palette;
+  expect(light['gray-50']).toBe('#E0E9E4');
+  expect([light.card, light.field, light.popover, light.glass]).toEqual(Array(4).fill('#EFF4F1'));
+  expect(pwa.manifest).toMatchObject({ background_color: light['gray-50'], theme_color: light.bar });
 });
 
 // The shares are the ones in `glass`, in index.css.

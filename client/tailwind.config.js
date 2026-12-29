@@ -11,21 +11,21 @@ const COLOURS = {
   'primary-soft': ['#E1E9F7', '#1D2E55'],
   brand: ['#1D4390', '#93B4FA'], // blue text, icons and outlines
   'brand-strong': ['#14306B', '#B9CEFF'],
-  accent: ['#C77700', '#F0A23A'], // stars and icons only, never text
-  success: ['#18794E', '#6FD3A0'],
-  warning: ['#9A5B00', '#F0B95C'],
+  accent: ['#B86C00', '#F0A23A'], // stars and icons only, never text
+  success: ['#176F48', '#6FD3A0'],
+  warning: ['#8F5300', '#F0B95C'],
   error: ['#C4281C', '#FF9B90'],
-  card: ['#FAFBFD', '#151E2F'],
-  field: ['#FFFFFF', '#0F1726'], // boxes people type in
-  popover: ['#FFFFFF', '#1C273B'], // lists and dialogs, above the page
-  glass: ['#FFFFFF', '#1A2436'],
+  card: ['#EFF4F1', '#151E2F'],
+  field: ['#EFF4F1', '#0F1726'], // boxes people type in
+  popover: ['#EFF4F1', '#1C273B'], // lists and dialogs, above the page
+  glass: ['#EFF4F1', '#1A2436'],
   overlay: ['#131A26', '#000000'], // behind a dialog
-  'gray-50': ['#EFF2F7', '#0B111D'], // the page
-  'gray-100': ['#E6EAF1', '#202B40'],
-  'gray-200': ['#D9DFE8', '#2A364C'],
-  'gray-300': ['#C4CBD6', '#3D4A62'],
-  'gray-400': ['#7D889B', '#72809A'],
-  'gray-500': ['#5F6B7F', '#97A4BA'],
+  'gray-50': ['#E0E9E4', '#0B111D'], // the page
+  'gray-100': ['#D3DED8', '#202B40'],
+  'gray-200': ['#C5D2CB', '#2A364C'],
+  'gray-300': ['#AEBFB6', '#3D4A62'],
+  'gray-400': ['#6C7D74', '#72809A'],
+  'gray-500': ['#506158', '#97A4BA'],
   'gray-600': ['#4C576A', '#AEB9CB'],
   'gray-700': ['#364052', '#C6CFDD'],
   'gray-800': ['#222B3A', '#DEE4EE'],

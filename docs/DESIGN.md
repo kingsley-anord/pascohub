@@ -31,27 +31,29 @@ borders of fields at least **3:1**. When you use a colour on a new background, a
 | `primary-soft` | `bg-primary-soft` | `#E1E9F7` | `#1D2E55` | The highlighted row in a list, secondary buttons, the round shortcuts |
 | `brand` | `text-brand`, `border-brand` | `#1D4390` | `#93B4FA` | Blue text, links, icons and outlines |
 | `brand-strong` | `text-brand-strong` | `#14306B` | `#B9CEFF` | The active tab's label, hovered links |
-| `accent` | `text-accent`, `fill-accent` | `#C77700` | `#F0A23A` | Stars and icons only, never text |
-| `success` | `text-success` | `#18794E` | `#6FD3A0` | "Uploaded" messages |
-| `warning` | `text-warning` | `#9A5B00` | `#F0B95C` | "Waking up the server" |
+| `accent` | `text-accent`, `fill-accent` | `#B86C00` | `#F0A23A` | Stars and icons only, never text |
+| `success` | `text-success` | `#176F48` | `#6FD3A0` | "Uploaded" messages |
+| `warning` | `text-warning` | `#8F5300` | `#F0B95C` | "Waking up the server" |
 | `error` | `text-error`, `border-error` | `#C4281C` | `#FF9B90` | Form errors, failed requests |
-| `card` | `bg-card` | `#FAFBFD` | `#151E2F` | Cards, empty and error boxes |
-| `field` | `bg-background` | `#FFFFFF` | `#0F1726` | Boxes people type in, outline buttons |
-| `popover` | `bg-popover` | `#FFFFFF` | `#1C273B` | Lists and dialogs |
-| `glass` | `glass` | `#FFFFFF` | `#1A2436` | The phone bar, see-through |
+| `card` | `bg-card` | `#EFF4F1` | `#151E2F` | Cards, empty and error boxes |
+| `field` | `bg-background` | `#EFF4F1` | `#0F1726` | Boxes people type in, outline buttons |
+| `popover` | `bg-popover` | `#EFF4F1` | `#1C273B` | Lists and dialogs |
+| `glass` | `glass` | `#EFF4F1` | `#1A2436` | The phone bar, see-through |
 | `overlay` | `bg-overlay/60` | `#131A26` | `#000000` | Behind a dialog |
-| `gray-50` | `bg-gray-50` | `#EFF2F7` | `#0B111D` | The page |
-| `gray-100` | `bg-gray-100` | `#E6EAF1` | `#202B40` | Hover, disabled boxes |
-| `gray-200` | `border-gray-200` | `#D9DFE8` | `#2A364C` | Lines that only decorate, skeletons |
-| `gray-300` | `border-gray-300` | `#C4CBD6` | `#3D4A62` | Dashed empty boxes |
-| `gray-400` | `border-input` | `#7D889B` | `#72809A` | Borders of inputs |
-| `gray-500` | `text-gray-500` | `#5F6B7F` | `#97A4BA` | Placeholders, quiet icons |
+| `gray-50` | `bg-gray-50` | `#E0E9E4` | `#0B111D` | The page |
+| `gray-100` | `bg-gray-100` | `#D3DED8` | `#202B40` | Hover, disabled boxes |
+| `gray-200` | `border-gray-200` | `#C5D2CB` | `#2A364C` | Lines that only decorate, skeletons |
+| `gray-300` | `border-gray-300` | `#AEBFB6` | `#3D4A62` | Dashed empty boxes |
+| `gray-400` | `border-input` | `#6C7D74` | `#72809A` | Borders of inputs |
+| `gray-500` | `text-gray-500` | `#506158` | `#97A4BA` | Placeholders, quiet icons |
 | `gray-600` | `text-gray-600` | `#4C576A` | `#AEB9CB` | Secondary text |
 | `gray-700` | `text-gray-700` | `#364052` | `#C6CFDD` | Ghost buttons |
 | `gray-800` | `text-gray-800` | `#222B3A` | `#DEE4EE` | Labels |
 | `gray-900` | `text-gray-900` | `#131A26` | `#F2F5FA` | Body text, titles |
 
 - Blue as a background is `primary`; blue as text or a line is `brand`. In dark mode they are not the same.
+- In light mode the page is soft sage and everything on it (cards, fields, lists, dialogs, the phone bar) is one lighter
+  sage, so borders and shadows separate them ([D-035](DECISIONS.md)). The greys up to `gray-500` lean green to match.
 - In dark mode the greys turn round: `gray-900` is always the strongest text and `gray-50` always the page.
 - `white` is white in both modes: text on `bar` and `primary`, and behind scans of paper. Boxes use `bg-card`.
 - `destructive` buttons are the same red in both modes.
@@ -123,7 +125,7 @@ with the new contrast numbers in this file.
 - Phone first: design at 360 px wide, then 768 px and 1280 px.
 - Tap targets at least 44 px high. Visible focus outlines for keyboard users.
 - Spacing from Tailwind's default scale (`p-2`, `p-4`, `gap-6`); no one-off pixel values.
-- The phone bar floats on "clear glass" (`glass` in `client/src/index.css`): white at 65% over a blur, or
+- The phone bar floats on "clear glass" (`glass` in `client/src/index.css`): light sage at 65% over a blur, or
   dark at 80% in dark mode, and nearly solid without blur or when people ask for less transparency. Text on glass is
   `gray-800` or `brand-strong`, which pass WCAG AA over any content.
 - Every screen needs a loading, an empty and an error look ([05-frontend.md](05-frontend.md)).
