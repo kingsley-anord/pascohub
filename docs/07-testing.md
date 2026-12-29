@@ -46,6 +46,8 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-32 | F-13 | On the live site, install the app on an Android phone (Chrome) and an iPhone (Safari), then open it from its icon | It opens full screen with the PascoHub icon and name; log in and upload work | [ ] |
 | TC-33 | F-13 | In the installed app, turn on flight mode and open it | The app opens and says it can't reach PascoHub; "Try again" works once back online | [ ] |
 | TC-34 | FR-AUTH-06, deploy | On the live site, fail to log in 11 times on one phone's mobile data, then log in on another network | The first phone gets `RATE_LIMITED`; the other logs in | [ ] |
+| TC-35 | FR-AUTH-08 | As a guest, open `/`, choose "Browse without signing in" and reload; then log in and log out | The welcome screen shows first, Home after browsing and after the reload, and the welcome screen again after logging out | [ ] |
+| TC-36 | FR-AUTH-08 | As a guest on a new device, open a shared `/papers/<id>` link | The paper opens, with no welcome screen | [ ] |
 
 ## Smoke test for the demo
 
@@ -53,7 +55,7 @@ Run it on the live site the day before the demo and again an hour before. Nothin
 change. Use a phone for steps 3 to 7.
 
 1. Open the API's `/api/health` a minute early (it sleeps when idle) and wait for `{ "ok": true }`.
-2. Open the site. Home loads with the school picker and the latest papers.
+2. Open the site. The welcome screen shows; choose "Browse without signing in". Home loads with the school picker and the latest papers.
 3. Type `knust`: KNUST is first. Pick it, pick a course with papers, filter by year.
 4. Open a paper: pages load and scroll; the uploader's nickname shows.
 5. Sign up as a new demo user (a made-up nickname and an `@example.com` email).
@@ -62,6 +64,6 @@ change. Use a phone for steps 3 to 7.
 8. On a second device, signed in as another user: open and upvote the paper.
 9. On the first device: the profile's stars went up (+1 view, +5 upvote); the leaderboard shows it.
 10. Report flow (if not cut): show the report form. Don't hide a real paper on stage.
-11. Log out; open a paper as a guest: it opens, with the "log in so your views count" line.
+11. Log out: the welcome screen shows. Open a paper as a guest: it opens, with the "log in so your views count" line.
 
 If a step fails on the day: skip it, say what it would do, and note it in [STATUS.md](STATUS.md) afterwards.

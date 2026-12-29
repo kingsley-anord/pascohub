@@ -19,7 +19,7 @@ screens only hide what a person can't use. Team roles (lead, schema owner, and s
 
 | Page | Route | Guest | User | Admin |
 | --- | --- | --- | --- | --- |
-| Home | `/` | Yes | Yes | Yes |
+| Home | `/` | Yes, after the welcome screen (FR-AUTH-08) | Yes | Yes |
 | Search results | `/search` | Yes | Yes | Yes |
 | Paper | `/papers/:id` | Yes (active papers) | Yes (active, plus their own hidden ones) | Yes (all) |
 | Upload | `/upload` | Login | Yes | Yes |

@@ -17,6 +17,7 @@ entry, then update it here.
 | FR-AUTH-05 | Log in takes an email or a nickname, plus the password. A wrong pair gives the same message whichever part is wrong. |
 | FR-AUTH-06 | Sign-up and log-in together allow 10 attempts per 15 minutes per IP address. |
 | FR-AUTH-07 | `GET /auth/me` returns the signed-in user's own account, the only place their email is returned. An expired or bad token gives `UNAUTHENTICATED`. |
+| FR-AUTH-08 | A guest who opens `/` sees a welcome screen: log in, create an account, or browse without signing in. The device remembers browsing until someone logs out. Other links never show it ([D-030](DECISIONS.md)). |
 
 ## Schools
 

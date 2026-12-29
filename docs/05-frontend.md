@@ -17,11 +17,13 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 | S-07 | Profile | `/u/:nickname` (`/profile` opens your own; guests log in first) | everyone | `GET /users/:nickname` |
 | S-08 | Leaderboard | `/leaderboard` | everyone | `GET /leaderboard` |
 | S-09 | Not found | any other path | everyone | none |
+| S-10 | Welcome | `/`, in place of S-01 | guests who haven't chosen to browse | `POST /auth/login` |
 
 Every screen has a loading state (a skeleton shaped like the real content), an empty state (says what is
 missing and what to do next) and an error state (the API's `message` and a "Try again" button).
 
 ### S-01 Home
+- Guests see S-10 here first, until they sign in or choose to browse.
 - The app name, one line on what it does, and the school picker ([School search ranking](#school-search-ranking)).
 - Picking a school opens S-02 for that school.
 - "Latest papers": the 6 newest active papers from every school, as cards that also show the school.
@@ -75,6 +77,12 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 - Rank, nickname (links to the profile), stars. Top 50. One list for everyone, no school filter
   ([D-018](DECISIONS.md)).
 - Empty: "No stars yet. Upload a paper to start."
+
+### S-10 Welcome
+- Only at `/`, only for guests, and with no top or bottom navigation. Any other link opens directly.
+- Log in (the same form rules and messages as S-06), "Create account" (opens S-05) and "Browse without signing in".
+- All three lead to Home. Browsing is remembered on the device until someone logs out.
+- Logging out, from any page, comes back here.
 
 ### S-09 Not found
 - "We can't find that page or paper" and a button back to Home.

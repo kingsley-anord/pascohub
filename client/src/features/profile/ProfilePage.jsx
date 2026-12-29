@@ -1,5 +1,5 @@
 import { FileText, LogOut, Share2, Upload, UserRound } from 'lucide-react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
@@ -22,6 +22,7 @@ const MAX_PAPERS = 50; // the API sends no more than the newest 50
 /** S-07: anyone's stars and papers. On your own page there are also Share PascoHub and Log out buttons. */
 export default function ProfilePage() {
   const nickname = useParams().nickname.toLowerCase(); // nicknames are saved in lowercase (D-024)
+  const navigate = useNavigate();
   const { user } = useSession();
   const isOwn = user?.nickname === nickname;
   const { data, error, isLoading, retry } = useRequest(`profile:${nickname}`, () => getProfile(nickname));
@@ -40,7 +41,7 @@ export default function ProfilePage() {
                 <Share2 aria-hidden="true" />
                 Share PascoHub
               </Button>
-              <Button variant="outline" onClick={logOut}>
+              <Button variant="outline" onClick={() => logOut(navigate)}>
                 <LogOut aria-hidden="true" />
                 Log out
               </Button>

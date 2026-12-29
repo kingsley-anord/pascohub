@@ -35,6 +35,7 @@ client/
     mocks/                      shared mock data and the in-memory store (F-02)
     features/
       home/                     home page (F-05)
+      welcome/                  welcome screen, shown to guests in place of Home
       notFound/                 not found page (F-03)
       uiPreview/                the /ui preview of every shared component
       auth/                     sign up, log in, signed-in state (F-06)

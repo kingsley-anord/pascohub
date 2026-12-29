@@ -23,7 +23,7 @@ export const router = createBrowserRouter([
       {
         Component: Layout,
         children: [
-          { index: true, lazy: page(() => import('@/features/home/HomePage')) },
+          { index: true, lazy: page(() => import('@/features/welcome/StartPage')) },
           { path: 'search', lazy: page(() => import('@/features/search/SearchPage')) },
           { path: 'papers/:id', lazy: page(() => import('@/features/papers/PaperPage')) },
           { path: 'u/:nickname', lazy: page(() => import('@/features/profile/ProfilePage')) },

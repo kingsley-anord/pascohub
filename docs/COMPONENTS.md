@@ -33,6 +33,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `Layout`, `Header`, `BottomNav` | Around every page already. Don't add them to a screen. |
 | `PageHeader` | The title at the top of a page. Also sets the browser tab's title. |
 | `Field` | Label, control, hint and error message, linked for screen readers |
+| `PasswordInput` | An `Input` for a password, with a show/hide button. Goes inside a `Field` |
 | `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |
 | `CheckboxField` | A tick box with its text and error message |
 | `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `showSchool` adds the school, for lists of many schools. |

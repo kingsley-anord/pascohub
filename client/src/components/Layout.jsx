@@ -6,29 +6,40 @@ import { Header } from '@/components/Header';
 import { SlowServerNotice } from '@/components/SlowServerNotice';
 import { UpdateNotice } from '@/components/UpdateNotice';
 import { Toaster } from '@/components/ui/toaster';
+import { useShowWelcome } from '@/features/welcome/useShowWelcome';
 import { onSignedOut } from '@/lib/auth';
 import { useIsServerSlow } from '@/lib/slowRequests';
+import { cn } from '@/lib/utils';
 
-/** The frame around every page: header, slow-server notice, page, bottom bar, toasts. */
+/** The frame around every page: header, slow-server notice, page, bottom bar, toasts. The welcome screen has no navigation. */
 export function Layout() {
   const isServerSlow = useIsServerSlow();
+  const isWelcome = useShowWelcome();
   useLoginRedirect();
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-primary"
-      >
-        Skip to the page
-      </a>
-      <Header />
+      {!isWelcome && (
+        <>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-primary"
+          >
+            Skip to the page
+          </a>
+          <Header />
+        </>
+      )}
       <UpdateNotice />
       {isServerSlow && <SlowServerNotice />}
-      <main id="main" tabIndex={-1} className="page-width flex-1 py-6 outline-none md:py-8">
+      <main
+        id="main"
+        tabIndex={-1}
+        className={cn('flex-1 outline-none', isWelcome ? 'flex flex-col' : 'page-width py-6 md:py-8')}
+      >
         <Outlet />
       </main>
-      <BottomNav />
+      {!isWelcome && <BottomNav />}
       <Toaster />
       <ScrollRestoration />
     </div>
