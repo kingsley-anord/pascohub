@@ -7,14 +7,18 @@ import { Pagination } from '@/components/Pagination';
 import { PaperList } from '@/components/PaperList';
 import { Button } from '@/components/ui/button';
 
-const SORTS = [
-  ['newest', 'Newest'],
-  ['top', 'Top'],
-];
+import { CourseGroups } from './CourseGroups';
 
-/** The papers found (cards name their school when it isn't chosen), with the sort switch and the pages. `request` is what useRequest gives. */
+/**
+ * The papers found, with the sort switch and the pages. One school's papers are under their courses; the papers of every
+ * school (whose cards name it) and the top ones are a plain list. `request` is what useRequest gives.
+ */
 export function SearchResults({ filters, request, onChange, onPageChange }) {
   const { data, error, isLoading, retry } = request;
+  const sorts = [
+    ['newest', filters.school ? 'By course' : 'Newest'],
+    ['top', 'Top'],
+  ];
   return (
     <section aria-label="Results" className="flex flex-col gap-4">
       <div className="flex min-h-11 items-center justify-between gap-3">
@@ -22,7 +26,7 @@ export function SearchResults({ filters, request, onChange, onPageChange }) {
           {data ? countPapers(data.total) : 'Papers'}
         </h2>
         <div role="group" aria-label="Sort by" className="flex gap-1">
-          {SORTS.map(([sort, label]) => (
+          {sorts.map(([sort, label]) => (
             <Button
               key={sort}
               variant={filters.sort === sort ? 'secondary' : 'ghost'}
@@ -42,7 +46,11 @@ export function SearchResults({ filters, request, onChange, onPageChange }) {
       )}
       {data && data.items.length > 0 && (
         <>
-          <PaperList papers={data.items} isBrief={!filters.school} />
+          {filters.school && filters.sort !== 'top' ? (
+            <CourseGroups papers={data.items} />
+          ) : (
+            <PaperList papers={data.items} isBrief={!filters.school} />
+          )}
           <Pagination page={data.page} pageSize={data.pageSize} total={data.total} onPageChange={onPageChange} />
         </>
       )}

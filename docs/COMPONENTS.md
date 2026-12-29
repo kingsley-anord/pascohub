@@ -39,7 +39,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |
 | `CheckboxField` | A tick box with its text and error message |
 | `PaperPicture` | A paper's first page or a PDF badge. Give it a size with `className` |
-| `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `isBrief` is for lists of many schools: it adds the school and leaves out the exam type, uploader and upvotes. |
+| `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `isBrief` is for lists of many schools: it adds the school and leaves out the exam type, uploader and upvotes. `isInCourse` is for papers under their course's heading: the card starts with the year and semester. |
 | `Pagination` | Previous and Next |
 | `StarCount` | A person's stars |
 | `LoadingStar` | The loading animation: the logo's star over a line, both in rainbow colours. `message` says what is loading; without one it is gone. `share` (0 to 1) makes the line show real progress. `isQuiet` is for all but the first of many. |

@@ -65,6 +65,29 @@ it('shows the school, the count and the papers', () => {
   for (const text of ['University of Ghana', '41 papers', 'CSM281', 'href="/papers/p1"']) expect(html).toContain(text);
 });
 
+it('puts one school\'s papers under a heading for each course, in the order they came', () => {
+  const inCourse = (id, code, year) => ({ ...PAPER, id, year, course: { code, title: `Title of ${code}` } });
+  const papers = found([inCourse('p1', 'ACC101', 2024), inCourse('p2', 'ACC101', 2021), inCourse('p3', 'CSM281', 2025)]);
+  const outline = (html) =>
+    [...html.matchAll(/<h([34])[^>]*>(.*?)<\/h\1>/g)].map(([, level, text]) => `${level} ${text.replace(/<[^>]+>/g, '')}`);
+  expect(outline(render('/search?school=ug', papers))).toEqual([
+    '3 ACC101 Title of ACC101',
+    '4 ACC101, 2024, 1st semester',
+    '4 ACC101, 2021, 1st semester',
+    '3 CSM281 Title of CSM281',
+    '4 CSM281, 2025, 1st semester',
+  ]);
+  // The top papers, and the papers of every school, stay a plain list.
+  for (const address of ['/search?school=ug&sort=top', '/search']) {
+    expect(outline(render(address, papers))).toEqual(['3 ACC101', '3 ACC101', '3 CSM281']);
+  }
+});
+
+it('names the first way to sort after what it does', () => {
+  expect(render('/search?school=ug')).toMatch(/aria-pressed="true"[^>]*>By course</);
+  expect(render('/search')).toMatch(/aria-pressed="true"[^>]*>Newest</);
+});
+
 it('sends every filter in the address to the API', () => {
   render('/search?school=ug&course=csm281&year=2024&semester=FIRST&sort=top&page=2');
   useRequest.mock.calls.find(([key]) => key.startsWith('papers:'))[1]();

@@ -71,8 +71,9 @@ entry, then update it here.
 | --- | --- |
 | FR-SRCH-01 | Without a school, the search page and the API give papers from every school ([D-029](DECISIONS.md)). With one, course, year and semester are optional filters. |
 | FR-SRCH-02 | Only papers with status `ACTIVE` are returned. |
-| FR-SRCH-03 | Results come 20 per page, sorted by newest (default) or top (most upvotes, then most views). |
+| FR-SRCH-03 | Results come 20 per page, sorted by newest (default; for one school see FR-SRCH-05) or top (most upvotes, then most views). |
 | FR-SRCH-04 | Result lists show thumbnails, never full images. |
+| FR-SRCH-05 | The papers of one school come course by course, in the order of the course codes, and in a course the newest year first, then the latest semester. The API sorts before it cuts the pages, so a course is never split up by another. Top stays one list ([D-046](DECISIONS.md)). |
 
 ## Paper page
 

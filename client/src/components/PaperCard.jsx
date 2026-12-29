@@ -8,29 +8,35 @@ import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 
 /**
  * One paper in a list. `paper` is a PaperSummary from the data contract. `isBrief` is for lists of many schools: it
- * adds the school, and leaves out the exam type, the uploader and the upvotes.
+ * adds the school, and leaves out the exam type, the uploader and the upvotes. `isInCourse` is for a list under a course's
+ * own heading: the year and semester take the place of the code and title.
  */
-export function PaperCard({ paper, isBrief = false }) {
+export function PaperCard({ paper, isBrief = false, isInCourse = false }) {
   const { school, course } = paper;
+  const when = `${paper.year}, ${SEMESTER_LABELS[paper.semester]}`;
+  const Heading = isInCourse ? 'h4' : 'h3';
   return (
     <Card className="relative flex h-full gap-3 p-3 shadow-xs transition-colors hover:border-brand has-focus-visible:border-brand">
       <PaperPicture paper={paper} className="h-32 w-24" />
       <div className="flex min-w-0 flex-1 flex-col">
-        <h3 className="text-lg font-bold text-brand">
+        <Heading className="text-lg font-bold text-brand">
           <Link to={`/papers/${paper.id}`} className="after:absolute after:inset-0 after:rounded-lg">
-            {course.code}
+            {isInCourse ? (
+              <>
+                <span className="sr-only">{course.code}, </span>
+                {when}
+              </>
+            ) : (
+              course.code
+            )}
           </Link>
-        </h3>
-        <p className="truncate text-gray-900">{course.title}</p>
+        </Heading>
+        {!isInCourse && <p className="truncate text-gray-900">{course.title}</p>}
         {isBrief && <p className="mt-1 line-clamp-2 text-sm font-medium text-gray-700">{school.name}</p>}
         <p className="mt-1 text-sm text-gray-600">
-          {paper.year}, {SEMESTER_LABELS[paper.semester]}
-          {!isBrief && (
-            <>
-              <br />
-              {EXAM_TYPE_LABELS[paper.examType]}
-            </>
-          )}
+          {!isInCourse && when}
+          {!isInCourse && !isBrief && <br />}
+          {!isBrief && EXAM_TYPE_LABELS[paper.examType]}
         </p>
         {!isBrief && <UploaderAndVotes paper={paper} />}
       </div>

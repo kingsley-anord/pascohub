@@ -76,6 +76,20 @@ describe('reading', () => {
     expect(top.items.every((paper) => paper.semester === 'FIRST')).toBe(true);
   });
 
+  it('keeps the papers of a course together across pages, newest year first', async () => {
+    const { total } = await settle(searchPapers({ school: KNUST }));
+    const pages = Array.from({ length: Math.ceil(total / 20) }, (_, index) => searchPapers({ school: KNUST, page: index + 1 }));
+    const items = (await Promise.all(pages.map(settle))).flatMap((page) => page.items);
+    expect(pages.length).toBeGreaterThan(1);
+    expect(new Set(items.map(({ id }) => id)).size).toBe(total);
+    const codes = items.map(({ course }) => course.code);
+    expect(codes).toEqual(codes.toSorted());
+    for (const code of new Set(codes)) {
+      const years = items.filter(({ course }) => course.code === code).map(({ year }) => year);
+      expect(years).toEqual(years.toSorted((a, b) => b - a));
+    }
+  });
+
   it('gives the newest papers of every school when none is picked, without hidden ones', async () => {
     const { items, total } = await settle(searchPapers({}));
     const active = db.papers.filter((paper) => paper.status === 'ACTIVE');
