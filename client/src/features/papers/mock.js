@@ -3,6 +3,7 @@ import { respond } from '@/mocks/respond';
 import { db, findPaper, requireViewer, toPaperDetail, validationError } from '@/mocks/store';
 
 const REPORTS_TO_HIDE = 3;
+const REPORT_REASONS = ['WRONG_DETAILS', 'UNREADABLE', 'NOT_A_PAST_QUESTION', 'PERSONAL_DATA', 'OFFENSIVE', 'OTHER'];
 
 function refuseOwner(paper, viewer, message) {
   if (paper.uploaderId === viewer.id) throw new ApiError('OWN_PAPER', message, { status: 403 });
@@ -40,13 +41,12 @@ export function toggleVote(id) {
   });
 }
 
-// TODO(Q-008): the list of reasons.
 export function reportPaper(id, { reason }) {
   return respond(() => {
     const viewer = requireViewer();
     const paper = findPaper(id);
     refuseOwner(paper, viewer, "You can't report your own paper.");
-    if (!reason) throw validationError({ reason: 'Pick a reason.' });
+    if (!REPORT_REASONS.includes(reason)) throw validationError({ reason: 'Pick a reason.' });
     if (paper.reporterIds.includes(viewer.id)) {
       throw new ApiError('ALREADY_REPORTED', 'You already reported this paper.', { status: 409 });
     }

@@ -22,3 +22,8 @@ export async function searchPapers(req, res) {
 export async function getPaper(req, res) {
   res.json({ paper: await service.getPaper(req.params.id, req.user) });
 }
+
+export async function deletePaper(req, res) {
+  await service.deletePaper(req.params.id, req.user);
+  res.status(204).end();
+}

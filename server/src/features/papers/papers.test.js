@@ -8,11 +8,12 @@ import { createToken } from '../../lib/token.js';
 vi.mock('../../lib/prisma.js', () => ({
   prisma: {
     $transaction: vi.fn(),
+    $queryRaw: vi.fn(),
     school: { findUnique: vi.fn() },
     user: { update: vi.fn() },
     paper: { findMany: vi.fn(), findUnique: vi.fn(), findUniqueOrThrow: vi.fn(), count: vi.fn(), update: vi.fn() },
     paperView: { createMany: vi.fn() },
-    vote: { count: vi.fn(), createMany: vi.fn(), deleteMany: vi.fn() },
+    vote: { count: vi.fn(), create: vi.fn(), deleteMany: vi.fn() },
     report: { count: vi.fn() },
   },
 }));
@@ -53,6 +54,7 @@ beforeEach(() => {
     _count: { files: 1 },
   };
   prisma.$transaction.mockImplementation((work) => work(prisma));
+  prisma.$queryRaw.mockResolvedValue([{ id: 'p1' }]);
   prisma.school.findUnique.mockResolvedValue({ id: 7 });
   prisma.paper.findUnique.mockImplementation(async () => paper);
   prisma.paper.findUniqueOrThrow.mockImplementation(async () => paper);
@@ -135,7 +137,6 @@ describe('stars', () => {
 
   it('upvotes for 5 stars and takes them back (FR-STAR-04)', async () => {
     prisma.vote.deleteMany.mockResolvedValueOnce({ count: 0 }).mockResolvedValueOnce({ count: 1 });
-    prisma.vote.createMany.mockResolvedValue({ count: 1 });
     expect((await call('POST', '/p1/vote', OTHER)).body.voted).toBe(true);
     expect((await call('POST', '/p1/vote', OTHER)).body.voted).toBe(false);
     expect(prisma.user.update.mock.calls.map(([{ data }]) => data.stars)).toEqual([{ increment: 5 }, { decrement: 5 }]);
@@ -154,5 +155,7 @@ describe('stars', () => {
     prisma.paperView.createMany.mockResolvedValue({ count: 1 });
     prisma.paper.update.mockRejectedValue(Object.assign(new Error('gone'), { code: 'P2025' }));
     expect((await call('POST', '/p1/view', OTHER)).status).toBe(404);
+    prisma.$queryRaw.mockResolvedValue([]);
+    expect((await call('POST', '/p1/vote', OTHER)).status).toBe(404);
   });
 });

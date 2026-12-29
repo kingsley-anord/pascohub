@@ -20,8 +20,8 @@ vi.mock('../../lib/prisma.js', () => ({
     report: { count: vi.fn() },
   },
 }));
-vi.mock('../../lib/cloudinary.js', () => ({
-  toStorageKey: (name) => `dev-test/${name}`,
+vi.mock('../../lib/cloudinary.js', async (importOriginal) => ({
+  ...(await importOriginal()),
   uploadFile: vi.fn(),
   deleteFiles: vi.fn(),
 }));

@@ -110,7 +110,8 @@ model Report {
   id        String   @id @default(cuid())
   paperId   String
   userId    String
-  reason    String
+  reason    String            // a code, see "Report reasons"
+  note      String?
   createdAt DateTime @default(now())
   paper     Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
   user      User     @relation(fields: [userId], references: [id])
@@ -119,7 +120,7 @@ model Report {
 ```
 
 **Stars arithmetic** ([D-015](DECISIONS.md)): a paper's stars are `viewCount x 1 + voteCount x 5`.
-Hiding (or deleting, [Q-006](OPEN-QUESTIONS.md)) a paper takes exactly that many stars off its uploader,
+Hiding or deleting ([D-027](DECISIONS.md)) an active paper takes exactly that many stars off its uploader,
 in the same transaction. Restoring a hidden paper does not give them back ([D-017](DECISIONS.md)).
 
 ## Seeding schools
@@ -206,10 +207,14 @@ Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD
 | `POST /papers` | signed in | multipart: `schoolId`, `courseCode`, `courseTitle`, `year`, `semester`, `examType`, `level`?, `lecturer`?, `files[]` | `201 { "paper": PaperDetail }` |
 | `DELETE /papers/:id` | owner or admin | | `204`, no body |
 | `POST /papers/:id/vote` | signed in | | `200 { "voted": true, "voteCount" }` (`voted: false` after removing) |
-| `POST /papers/:id/report` | signed in | `{ "reason", "note"? }` ([Q-008](OPEN-QUESTIONS.md)) | `200 { "reported": true, "hidden": false }` |
+| `POST /papers/:id/report` | signed in | `{ "reason", "note"? }` (see "Report reasons") | `200 { "reported": true, "hidden": false }` |
 | `GET /users/:nickname` | none | | `200 { "user": PublicUser, "papers": [PaperSummary] }` (active papers, newest first, at most 50) |
 | `GET /leaderboard` | none | no filters ([D-018](DECISIONS.md)) | `200 { "items": [ { "rank", "nickname", "stars" } ] }` (top 50) |
 | `GET /health` | none | | `200 { "ok": true }` (for Render's health check; not in the brief) |
+
+**Report reasons** ([D-028](DECISIONS.md)): `reason` is one of `WRONG_DETAILS`, `UNREADABLE`,
+`NOT_A_PAST_QUESTION`, `PERSONAL_DATA`, `OFFENSIVE`, `OTHER`. `note` is optional, at most 200 characters.
+Neither is ever returned by the API; admins read them in Prisma Studio.
 
 ### Error shape and codes
 

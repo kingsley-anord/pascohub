@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { AppError } from '../../lib/AppError.js';
-import { deleteFiles, toStorageKey, uploadFile } from '../../lib/cloudinary.js';
+import { deleteFiles, toStorageKey, toThumbName, uploadFile } from '../../lib/cloudinary.js';
 import { prisma } from '../../lib/prisma.js';
 import { startOfToday } from '../../lib/today.js';
 import { getPaper } from '../papers/papers.service.js';
@@ -42,11 +42,8 @@ async function prepareFiles(files) {
   return prepared;
 }
 
-// A thumbnail's key is always its page's key plus "_thumb", so deleting a paper (B-11) can find it.
-const toThumbName = (name) => `${name}_thumb`;
-
 const toStorageKeys = ({ name, thumb }) =>
-  thumb ? [toStorageKey(name), toStorageKey(toThumbName(name))] : [toStorageKey(name)];
+  thumb ? [toStorageKey(name), toThumbName(toStorageKey(name))] : [toStorageKey(name)];
 
 async function storeFile({ name, page, thumb, mimeType }, index) {
   // Both finish, even when one fails, so nothing arrives after the clean-up.

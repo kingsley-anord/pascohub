@@ -127,7 +127,8 @@ model Report {
   id        String   @id @default(cuid())
   paperId   String
   userId    String
-  reason    String
+  reason    String // a code: docs/04-data-contract.md, "Report reasons"
+  note      String?
   createdAt DateTime @default(now())
   paper     Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
   user      User     @relation(fields: [userId], references: [id])

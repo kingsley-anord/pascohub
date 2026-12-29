@@ -1,6 +1,8 @@
 import { AppError } from '../../lib/AppError.js';
+import { deleteFiles, toFileKeys } from '../../lib/cloudinary.js';
 import { prisma } from '../../lib/prisma.js';
 import { findSchoolId } from '../schools/schools.service.js';
+import { takeStarsOff } from '../stars/starRules.js';
 
 const PAGE_SIZE = 20;
 
@@ -39,7 +41,26 @@ const SORTS = {
   top: [{ voteCount: 'desc' }, { viewCount: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
 };
 
+const isOwnerOrAdmin = (paper, user) => user?.role === 'ADMIN' || user?.id === paper.uploaderId;
+
 export const paperNotFound = () => new AppError('NOT_FOUND', 404, "We can't find that paper.");
+
+/**
+ * Runs `work` in one transaction that has the paper's row to itself. Views, votes, reports and deletes all
+ * start here, so they wait for each other instead of clashing.
+ */
+export async function changePaper(id, work) {
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const rows = await tx.$queryRaw`SELECT id FROM "Paper" WHERE id = ${id} FOR UPDATE`;
+      if (rows.length === 0) throw paperNotFound(); // deleted a moment ago
+      return work(tx);
+    });
+  } catch (error) {
+    if (error.code === 'P2025') throw paperNotFound(); // hidden a moment ago
+    throw error;
+  }
+}
 
 function toPaperSummary({ course, files, _count, ...paper }) {
   const { school, code, title } = course;
@@ -83,6 +104,17 @@ export async function searchPapers({ school, course, year, semester, sort = 'new
   return { items: papers.map(toPaperSummary), page, pageSize: PAGE_SIZE, total };
 }
 
+/** One person's active papers, newest first (FR-PROF-01). */
+export async function getPapersBy(uploaderId, limit) {
+  const papers = await prisma.paper.findMany({
+    where: { uploaderId, status: 'ACTIVE' },
+    select: summaryFields,
+    orderBy: SORTS.newest,
+    take: limit,
+  });
+  return papers.map(toPaperSummary);
+}
+
 async function getViewerBlock(paper, user) {
   const key = { userId: user.id, paperId: paper.id };
   const [votes, reports] = await Promise.all([
@@ -95,8 +127,7 @@ async function getViewerBlock(paper, user) {
 /** One paper. `user` is req.user, or null for a guest. Hidden papers: FR-PAP-03. */
 export async function getPaper(id, user) {
   const paper = await prisma.paper.findUnique({ where: { id }, select: detailFields });
-  const canSeeHidden = user && (user.role === 'ADMIN' || user.id === paper?.uploaderId);
-  if (!paper || (paper.status === 'HIDDEN' && !canSeeHidden)) throw paperNotFound();
+  if (!paper || (paper.status === 'HIDDEN' && !isOwnerOrAdmin(paper, user))) throw paperNotFound();
   return {
     ...toPaperSummary(paper),
     lecturer: paper.lecturer,
@@ -104,4 +135,30 @@ export async function getPaper(id, user) {
     files: paper.files,
     viewer: user ? await getViewerBlock(paper, user) : null,
   };
+}
+
+/** Deletes a paper for its uploader or an admin, with its files and its stars (FR-PAP-04, D-027). */
+export async function deletePaper(id, user) {
+  const paper = await prisma.paper.findUnique({
+    where: { id },
+    select: { uploaderId: true, status: true, files: { select: { storageKey: true, thumbUrl: true } } },
+  });
+  if (!paper) throw paperNotFound();
+  if (!isOwnerOrAdmin(paper, user)) {
+    if (paper.status === 'HIDDEN') throw paperNotFound();
+    throw new AppError('FORBIDDEN', 403, 'You can only delete your own papers.');
+  }
+
+  // Files first: if Cloudinary fails, the paper is still there and the person can try again. The other way
+  // round, files nobody can find would stay online.
+  await deleteFiles(paper.files.flatMap(toFileKeys));
+  await changePaper(id, async (tx) => {
+    // The status and counts as they are at the moment of deleting. Votes, views, reports and file rows go too.
+    const deleted = await tx.paper.delete({
+      where: { id },
+      select: { uploaderId: true, status: true, viewCount: true, voteCount: true },
+    });
+    // A hidden paper's stars came off when it was hidden.
+    if (deleted.status === 'ACTIVE') await takeStarsOff(tx, deleted);
+  });
 }

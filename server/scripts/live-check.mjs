@@ -1,4 +1,4 @@
-// Checks the papers API end to end against the database and Cloudinary folder in server/.env, using
+// Checks papers, stars, reports, profiles and the leaderboard end to end against the database and Cloudinary folder in server/.env, using
 // made-up users and files only, then deletes everything it made, also when a check fails.
 // It never prints a setting. Run from server/:  node scripts/live-check.mjs
 import { randomBytes } from 'node:crypto';
@@ -8,6 +8,7 @@ import sharp from 'sharp';
 
 import { app } from '../src/app.js';
 import { env } from '../src/config/env.js';
+import { toFileKeys } from '../src/lib/cloudinary.js';
 import { prisma } from '../src/lib/prisma.js';
 
 if (env.NODE_ENV === 'production' || env.CLOUDINARY_FOLDER === 'prod') {
@@ -49,16 +50,15 @@ async function call(method, path, { token, body } = {}) {
     headers: { ...(token && { Authorization: `Bearer ${token}` }), ...(body && !isForm && { 'Content-Type': 'application/json' }) },
     body: isForm || !body ? body : JSON.stringify(body),
   });
-  return { status: response.status, body: await response.json() };
+  return { status: response.status, body: response.status === 204 ? null : await response.json() };
 }
-const codeOf = ({ status, body }) => [status, body.error?.code];
+const codeOf = ({ status, body }) => [status, body?.error?.code];
 
 async function signUp(letter) {
   const nickname = `test_${run}_${letter}`;
-  const { body } = await call('POST', '/auth/signup', {
-    body: { nickname, email: `${nickname}@example.com`, password: randomBytes(12).toString('hex') },
-  });
-  return { token: body.token, ...body.user };
+  const password = randomBytes(12).toString('hex');
+  const { body } = await call('POST', '/auth/signup', { body: { nickname, email: `${nickname}@example.com`, password } });
+  return { token: body.token, password, ...body.user };
 }
 const starsOf = async ({ id }) => (await prisma.user.findUnique({ where: { id }, select: { stars: true } })).stars;
 
@@ -93,11 +93,11 @@ function upload(token, files, changes) {
   return call('POST', '/papers', { token, body: form });
 }
 
-const countRows = async () => [await prisma.user.count(), await prisma.paper.count(), await prisma.course.count(), await prisma.vote.count(), await prisma.paperView.count(), await prisma.paperFile.count()];
+const countRows = async () => [await prisma.user.count(), await prisma.paper.count(), await prisma.course.count(), await prisma.vote.count(), await prisma.paperView.count(), await prisma.report.count(), await prisma.paperFile.count()];
 const before = await countRows();
 
 try {
-  const [a, b, c] = [await signUp('a'), await signUp('b'), await signUp('c')];
+  const [a, b, c, d] = [await signUp('a'), await signUp('b'), await signUp('c'), await signUp('d')];
 
   // --- Upload (B-06, B-07) ---
   const first = await upload(a.token, [sideways, png], { courseCode: `${COURSE.slice(0, 3).toLowerCase()} ${COURSE.slice(3)}`, level: 200, lecturer: 'Dr. Sample' });
@@ -168,8 +168,35 @@ try {
   const after = await prisma.paper.findUnique({ where: { id: paper.id }, select: { voteCount: true, viewCount: true, _count: { select: { votes: true } } } });
   check('6 votes at once: counts, rows and stars still agree', [after.voteCount, await starsOf(a)], [after._count.votes, after.viewCount + 5 * after._count.votes]);
 
+  // --- Profile and leaderboard (B-12) ---
+  const profileOf = (user) => call('GET', `/users/${user.nickname}`);
+  const starsNow = await starsOf(a);
+  const profile = await call('GET', `/users/${a.nickname.toUpperCase()}`);
+  check('profile: nickname, stars, join date and nothing else', profile.body.user, { nickname: a.nickname, stars: starsNow, joinedAt: a.joinedAt });
+  check('profile: their active papers', profile.body.papers.map(({ id }) => id), [paper.id]);
+  check('profile: no private fields', /email|passwordHash|uploaderId|storageKey/.test(JSON.stringify(profile.body)), false);
+  check('profile: unknown person', codeOf(await call('GET', `/users/nobody_${run}`)), [404, 'NOT_FOUND']);
+  const leaders = async () => (await call('GET', '/leaderboard')).body.items;
+  const board = await leaders();
+  check('leaderboard: at most 50, highest first, ranked, nobody with 0', [board.length <= 50, board.every(({ rank, stars }, index) => rank === index + 1 && stars > 0 && stars <= (board[index - 1]?.stars ?? stars))], [true, true]);
+  const isFull = board.length === 50 && board.at(-1).stars >= starsNow; // then the test user may not fit
+  check('leaderboard: the test user is on it, with nickname, stars and rank only', isFull || Object.keys(board.find(({ nickname, stars }) => nickname === a.nickname && stars === starsNow) ?? {}).toSorted(), isFull || ['nickname', 'rank', 'stars']);
+
+  // --- Reports (B-10) ---
+  const report = (user, body = { reason: 'UNREADABLE' }) => call('POST', `/papers/${paper.id}/report`, { token: user?.token, body });
+  check('report refused: guest, own paper', [codeOf(await report(null)), codeOf(await report(a))], [[401, 'UNAUTHENTICATED'], [403, 'OWN_PAPER']]);
+  check('report refused: unknown reason, long note', [codeOf(await report(b, { reason: 'BORING' })), codeOf(await report(b, { reason: 'OTHER', note: 'x'.repeat(201) }))], Array(2).fill([400, 'VALIDATION_ERROR']));
+  check('1st report: not hidden', (await report(b, { reason: 'OTHER', note: ' Sample note ' })).body, { reported: true, hidden: false });
+  check('  reason and note are saved', await prisma.report.findMany({ where: { paperId: paper.id }, select: { reason: true, note: true } }), [{ reason: 'OTHER', note: 'Sample note' }]);
+  check('  the viewer block shows it', (await call('GET', `/papers/${paper.id}`, { token: b.token })).body.paper.viewer.hasReported, true);
+  check('same person again', codeOf(await report(b)), [409, 'ALREADY_REPORTED']);
+  // The last two reports and a view and a vote, all at once.
+  const [third, fourth] = await Promise.all([report(c), report(d), post(d, 'view'), post(d, 'vote')]);
+  check('2nd and 3rd report at once: one of them hides it', [third.body.hidden, fourth.body.hidden].toSorted(), [false, true]);
+  check("  all its stars are off, also with a view and a vote at the same moment", await starsOf(a), 0);
+  check('  gone from the profile and the leaderboard', [(await profileOf(a)).body.papers.length, (await leaders()).some(({ nickname }) => nickname === a.nickname)], [0, false]);
+
   // --- Hidden papers (FR-PAP-03) ---
-  await prisma.paper.update({ where: { id: paper.id }, data: { status: 'HIDDEN' } });
   const open = async (user) => (await call('GET', `/papers/${paper.id}`, { token: user?.token })).status;
   check('hidden: guest 404, other user 404, owner 200', [await open(null), await open(b), await open(a)], [404, 404, 200]);
   check('hidden: gone from search, no views or votes', [(await search('')).body.total, codeOf(await post(b, 'view'))[0], codeOf(await post(b, 'vote'))[0]], [1, 404, 404]);
@@ -180,19 +207,44 @@ try {
   const rush = await Promise.all(Array.from({ length: 4 }, () => upload(a.token, [png])));
   check('20 a day: 1 of 4 uploads at once gets the last place', rush.map(({ status }) => status).toSorted(), [201, 429, 429, 429]);
   check('20 a day: then refused', codeOf(await upload(a.token, [png])), [429, 'RATE_LIMITED']);
+
+  // --- Delete (B-11) ---
+  const keysOf = async (id) => (await prisma.paperFile.findMany({ where: { paperId: id }, select: { storageKey: true, thumbUrl: true } })).flatMap(toFileKeys);
+  const isGone = async (keys) => {
+    const answers = await Promise.all(keys.map((key) => cloudinary.uploader.destroy(key, { resource_type: 'image' })));
+    return answers.every(({ result }) => result === 'not found');
+  };
+  const remove = (id, user) => call('DELETE', `/papers/${id}`, { token: user?.token });
+  const pdfId = second.body.paper.id;
+  await call('POST', `/papers/${pdfId}/view`, { token: c.token });
+  await call('POST', `/papers/${pdfId}/vote`, { token: c.token });
+  await call('POST', `/papers/${pdfId}/report`, { token: c.token, body: { reason: 'OTHER' } });
+  check('delete refused: guest, someone else', [codeOf(await remove(pdfId)), codeOf(await remove(pdfId, c))], [[401, 'UNAUTHENTICATED'], [403, 'FORBIDDEN']]);
+  const [starsBefore, pdfKeys] = [await starsOf(b), await keysOf(pdfId)];
+  check('owner deletes their paper: 204', (await remove(pdfId, b)).status, 204);
+  check('  its 6 stars are off', [starsBefore, await starsOf(b)], [6, 0]);
+  check('  not found any more, and its Cloudinary file is gone', [codeOf(await remove(pdfId, b)), await isGone(pdfKeys)], [[404, 'NOT_FOUND'], true]);
+  check('hidden: someone else gets not found', codeOf(await remove(paper.id, c)), [404, 'NOT_FOUND']);
+  await prisma.user.update({ where: { id: d.id }, data: { role: 'ADMIN' } });
+  const admin = (await call('POST', '/auth/login', { body: { identifier: d.nickname, password: d.password } })).body;
+  const photoKeys = await keysOf(paper.id);
+  check('admin opens and deletes a hidden paper', [await open(admin), (await remove(paper.id, admin)).status], [200, 204]);
+  check('  photos and thumbnails are gone from Cloudinary', [photoKeys.length, await isGone(photoKeys)], [4, true]);
+  check('  its stars are not taken off twice', await starsOf(a), 0);
 } catch (error) {
   failures += 1;
   console.error('FAIL  the check itself stopped:', describe(error));
 } finally {
   // --- Clean up: only what this run made ---
   const files = await prisma.paperFile.findMany({ where: { paper: { uploader: mine } }, select: { storageKey: true, thumbUrl: true } });
-  const keys = files.flatMap(({ storageKey, thumbUrl }) => (thumbUrl ? [storageKey, `${storageKey}_thumb`] : [storageKey]));
+  const keys = files.flatMap(toFileKeys);
   // The database is cleaned even when Cloudinary fails.
   const removed = await Promise.allSettled(keys.map((key) => cloudinary.uploader.destroy(key, { resource_type: 'image', invalidate: true })));
   const left = keys.filter((key, index) => removed[index].value?.result !== 'ok');
   check(`cleaned up: ${keys.length} Cloudinary files deleted`, left.length, 0);
   if (left.length) console.log(`      delete these by hand in Cloudinary:\n      ${left.join('\n      ')}`);
   await prisma.vote.deleteMany({ where: { user: mine } });
+  await prisma.report.deleteMany({ where: { user: mine } });
   await prisma.paper.deleteMany({ where: { uploader: mine } });
   await prisma.course.deleteMany({ where: { code: COURSE } });
   await prisma.user.deleteMany({ where: mine });

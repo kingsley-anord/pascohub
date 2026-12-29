@@ -53,7 +53,7 @@ server/
     data/schools.json           (B-03)
     data/school-aliases.json    extra aliases, merged at seed time
     scripts/                    one-off scripts such as the CSV converter (B-03)
-  scripts/live-check.mjs        checks the papers API on your own Neon and Cloudinary (B-09)
+  scripts/live-check.mjs        checks the API on your own Neon and Cloudinary (B-09 to B-12)
   src/
     index.js  app.js            (B-01)
     config/env.js               (B-01)

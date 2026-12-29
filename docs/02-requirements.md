@@ -74,7 +74,7 @@ entry, then update it here.
 | FR-PAP-01 | Anyone can open an active paper: its details, its page images (or the PDF), the uploader's nickname, the vote count. |
 | FR-PAP-02 | Full images load lazily, one after another as the person scrolls. A PDF opens in the browser's viewer. |
 | FR-PAP-03 | A hidden paper is "not found" for everyone except its uploader and admins. |
-| FR-PAP-04 | The uploader or an admin can delete a paper. Its Cloudinary files are deleted too. Stars: [Q-006](OPEN-QUESTIONS.md). |
+| FR-PAP-04 | The uploader or an admin can delete a paper. Its Cloudinary files are deleted too, and its stars are taken off the uploader ([D-027](DECISIONS.md)). |
 
 ## Stars
 
@@ -92,7 +92,7 @@ entry, then update it here.
 
 | ID | Rule |
 | --- | --- |
-| FR-REP-01 | A signed-in user can report a paper once, with a reason ([Q-008](OPEN-QUESTIONS.md)). |
+| FR-REP-01 | A signed-in user can report a paper once, with a reason from a fixed list and an optional note of up to 200 characters ([D-028](DECISIONS.md)). |
 | FR-REP-02 | After 3 reports from different users the paper becomes `HIDDEN` and leaves search, profiles and the leaderboard totals. |
 | FR-REP-03 | An admin restores a hidden paper in Prisma Studio by setting `status` to `ACTIVE` and `reportCount` to 0. Its stars are not given back ([D-017](DECISIONS.md)). |
 | FR-REP-04 | Uploaders cannot report their own paper: the button is hidden and the server answers `OWN_PAPER` ([D-019](DECISIONS.md)). |

@@ -39,7 +39,7 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 - The paper's details, then the pages: images in order, lazy loaded, tap to open full size. For a PDF, an
   "Open PDF" button (phones) and the PDF shown in the page on wider screens.
 - Upvote button with the count (filled when the viewer has voted). Hidden on the viewer's own paper.
-- Report button: a short form with the reason list ([Q-008](OPEN-QUESTIONS.md)). Hidden on the viewer's
+- Report button: a short form with the reason list ([D-028](DECISIONS.md)). Hidden on the viewer's
   own paper.
 - Delete button for the owner and admins, behind a confirmation.
 - When a signed-in viewer opens the page, call `POST /papers/:id/view` once.

@@ -23,6 +23,13 @@ function toError(action, error) {
 /** The key a file named `name` gets. Known before uploading, so a failed upload can be cleaned up too. */
 export const toStorageKey = (name) => `${env.CLOUDINARY_FOLDER}/${name}`;
 
+/** A thumbnail's name or key is always its page's plus "_thumb". */
+export const toThumbName = (name) => `${name}_thumb`;
+
+/** Every Cloudinary key behind one PaperFile row. PDFs have no thumbnail. */
+export const toFileKeys = ({ storageKey, thumbUrl }) =>
+  thumbUrl ? [storageKey, toThumbName(storageKey)] : [storageKey];
+
 /** Uploads from memory (FR-UPL-08). Returns its public address and its key. */
 export function uploadFile(buffer, name) {
   const options = { folder: env.CLOUDINARY_FOLDER, public_id: name, resource_type: RESOURCE_TYPE };
