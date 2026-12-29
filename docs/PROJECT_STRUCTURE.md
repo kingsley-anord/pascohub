@@ -20,6 +20,8 @@ client/
   .env.example
   index.html                    (F-01)
   vite.config.js                (F-01)
+  pwa.config.js                 the installable app: name, icons, what is kept on the phone (F-13)
+  vercel.json                   opens the app on every path (B-13)
   tailwind.config.js            design tokens (DS-05)
   package.json, package-lock.json   (F-01)
   public/                       logo, favicon, placeholder images for mocks
@@ -53,6 +55,7 @@ server/
     data/schools.json           (B-03)
     data/school-aliases.json    extra aliases, merged at seed time
     scripts/                    one-off scripts such as the CSV converter (B-03)
+  scripts/make-icons.mjs        makes the app's PNG icons from icon.svg (F-13)
   scripts/live-check.mjs        checks the API on your own Neon and Cloudinary (B-09 to B-12)
   src/
     index.js  app.js            (B-01)

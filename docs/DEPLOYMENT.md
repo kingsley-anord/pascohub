@@ -28,18 +28,27 @@ never go in the repo: they are set in each service's dashboard.
    | Health check path | `/api/health` |
    | Instance type | Free |
 
-   Add the server settings below. Deploy, then open `https://<render-url>/api/health`.
-4. **Seed once.** From your computer, with the production `DIRECT_URL` and `DATABASE_URL` in a temporary
-   terminal session only (never in a file): `npx prisma db seed`. Check 318 schools in Prisma Studio.
+   Add the server settings below, including `NODE_VERSION`. The site has no address yet, so set `CLIENT_ORIGIN`
+   to `https://example.com` for now (step 7). Deploy, then open `https://<render-url>/api/health`.
+4. **Seed once**, from your computer, in `server/`. The addresses are typed into this terminal only, never a
+   file or the command history. Your own `server/.env` fills in the other settings.
+
+   ```powershell
+   $env:DATABASE_URL = Read-Host "Production pooled address"
+   $env:DIRECT_URL = Read-Host "Production direct address"
+   npx prisma db seed
+   Remove-Item Env:DATABASE_URL, Env:DIRECT_URL
+   ```
+
+   It ends with "The database now has 318."
 5. **Frontend.**
-   - **Vercel:** New Project, import the repo, root directory `client`, framework Vite.
+   - **Vercel:** New Project, import the repo, root directory `client`, framework Vite. In Settings, check that the
+     production branch is `main` and the Node.js version is 24.x.
    - **Netlify:** base directory `client`, build command `npm run build`, publish directory `client/dist`.
 
    Add the client settings below, then deploy.
-6. **Direct links.** React Router needs every path to serve `index.html`, or opening `/papers/<id>` directly
-   gives the host's 404 page. Add one file in task F-12:
-   - Vercel: `client/vercel.json` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
-   - Netlify: `client/public/_redirects` with the line `/* /index.html 200`
+6. **Direct links.** `client/vercel.json` already makes every path open the app, so `/papers/<id>` works
+   directly. On Netlify, add `client/public/_redirects` with the line `/* /index.html 200` instead.
 7. **Connect them.** Set `CLIENT_ORIGIN` on Render to the frontend's URL (no trailing slash) and redeploy
    the API.
 8. **Check** with the [smoke test](07-testing.md#smoke-test-for-the-demo).
@@ -53,6 +62,7 @@ Adding a name: put it in the right `.env.example`, in this table, and in the PR'
 | --- | --- | --- | --- |
 | `VITE_USE_MOCKS` | client | Vercel or Netlify | Always `false` in production |
 | `VITE_API_URL` | client | Vercel or Netlify | The Render URL followed by `/api` |
+| `NODE_VERSION` | server | Render | `24`, the version CI uses. Only Render reads it, so it is not in `.env.example` |
 | `NODE_ENV` | server | Render | `production` |
 | `PORT` | server | Render sets it | Don't set it on Render |
 | `DATABASE_URL` | server | Render | Neon production, pooled |
@@ -65,7 +75,17 @@ Adding a name: put it in the right `.env.example`, in this table, and in the PR'
 | `CLOUDINARY_API_SECRET` | server | Render | From the lead's Cloudinary dashboard |
 | `CLOUDINARY_FOLDER` | server | Render | `prod` |
 
-Vite settings are read at build time: after changing one on Vercel or Netlify, redeploy the frontend.
+Vite settings are read at build time: after changing one on Vercel or Netlify, redeploy the frontend. A live
+build on Vercel stops with a message when either client setting is missing or wrong.
+
+## The installed app (PWA)
+
+- **Android (Chrome):** menu, **Add to Home screen**, **Install**. **iPhone (Safari):** Share, **Add to Home Screen**.
+- After a release, people see "A new version of PascoHub is ready". It waits for them, so no form is lost.
+- It needs HTTPS, so a phone can only install the live site. On a computer, try it with `npm run build` and
+  `npm run preview` in `client/` (`http://localhost:4173`). `npm run dev` has no service worker.
+- Never run `npm run preview` on port 5173: its service worker would then answer instead of `npm run dev`.
+- Only the app's own files are kept on the phone, never answers from the API or people's papers.
 
 ## Release steps
 

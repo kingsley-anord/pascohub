@@ -57,6 +57,17 @@ uses `accent` for hover backgrounds; ours use `gray-100`, because `accent` is th
 Inter is self-hosted through `@fontsource-variable/inter` (approved by the lead), imported in
 `client/src/main.jsx`. These four sizes are the only ones in the theme.
 
+## The app icon
+
+`client/public/icon.svg` is a placeholder "P" until DS-02. To swap it:
+
+1. Replace `client/public/icon.svg` with the logo's icon: square, and it still reads at 32 px.
+2. In `server/`, run `npm run icons`. It makes the four PNG files that phones use.
+3. Commit all five files. People who installed the app may see the old icon for a while.
+
+The PNGs with a background use `primary`. An icon that is not on `primary` needs its colour changed in
+`server/scripts/make-icons.mjs`.
+
 ## Tokens in the Tailwind config
 
 `client/tailwind.config.js` is the single source of truth for design values. Components use the class names

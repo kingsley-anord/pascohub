@@ -41,6 +41,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `EmptyState` | Nothing to show: say what is missing and what to do next |
 | `ErrorState` | A failed request: its message and "Try again" |
 | `SlowServerNotice` | Shows by itself after 5 seconds. Don't add it to a screen. |
+| `UpdateNotice` | Offers a new version of the app. In the Layout already. |
 | `Combobox` | The base of the two pickers below. Use those instead. |
 | `PlaceholderPage` | Stands in for screens that aren't built yet |
 

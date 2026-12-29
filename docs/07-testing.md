@@ -43,6 +43,9 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-29 | mocks | Set `VITE_USE_MOCKS=false`, restart, repeat TC-01, TC-12 and TC-21 | Same results against the real API | [ ] |
 | TC-30 | deploy | On the live site, open `/papers/<id>` directly and reload | The paper page loads (no host 404) | [ ] |
 | TC-31 | FR-STAR-05, FR-REP-04 | Open your own paper; then send `POST /papers/:id/vote` and `POST /papers/:id/report` for it with your token (Thunder Client) | No upvote or report button on the page; both calls get `OWN_PAPER` and change nothing | [ ] |
+| TC-32 | F-13 | On the live site, install the app on an Android phone (Chrome) and an iPhone (Safari), then open it from its icon | It opens full screen with the PascoHub icon and name; log in and upload work | [ ] |
+| TC-33 | F-13 | In the installed app, turn on flight mode and open it | The app opens and says it can't reach PascoHub; "Try again" works once back online | [ ] |
+| TC-34 | FR-AUTH-06, deploy | On the live site, fail to log in 11 times on one phone's mobile data, then log in on another network | The first phone gets `RATE_LIMITED`; the other logs in | [ ] |
 
 ## Smoke test for the demo
 

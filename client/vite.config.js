@@ -1,10 +1,34 @@
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
+import { pwa } from './pwa.config.js';
+
+/** Colours the phone's status bar like the header. */
+const themeColor = {
+  name: 'theme-color',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { name: 'theme-color', content: pwa.manifest.theme_color }, injectTo: 'head' },
+  ],
+};
+
+/** Stops a live build on Vercel with missing settings: they are read now, not when the site runs. */
+const checkLiveSettings = {
+  name: 'check-live-settings',
+  configResolved({ env }) {
+    if (process.env.VERCEL_ENV !== 'production') return;
+    if (env.VITE_USE_MOCKS !== 'false' || !/^https:\/\/[^/]+\/api$/.test(env.VITE_API_URL ?? '')) {
+      throw new Error(
+        'In Vercel, set VITE_USE_MOCKS to false and VITE_API_URL to the Render address followed by /api, then redeploy.',
+      );
+    }
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), VitePWA(pwa), themeColor, checkLiveSettings],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

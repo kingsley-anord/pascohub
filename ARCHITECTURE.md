@@ -56,8 +56,10 @@ screen (features/<name>/SomePage.jsx)
   with status 500, and its details are logged, never sent to the browser.
 - **Private fields:** public queries list their fields with Prisma `select`. `email` and `passwordHash`
   are only read inside the auth service.
-- **Behind Render's proxy:** `app.set('trust proxy', 1)` must be set, or the rate limits see every
-  visitor as the same address.
+- **Behind Render's proxies:** `trust proxy` lists the addresses to skip (`config/trustedProxies.js`), so
+  `req.ip` is the real visitor and the rate limits count each one apart. Don't replace it with a number.
+- **No copies of answers:** every `/api` answer says `Cache-Control: no-store`, and the client's service worker
+  keeps only the app's own files (`client/pwa.config.js`).
 - **Config:** `config/env.js` stops the server at start if a required setting is missing, with a message
   naming it. Nothing else reads `process.env`.
 

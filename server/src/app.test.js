@@ -189,6 +189,21 @@ describe('accounts', () => {
     }
   });
 
+  it.each([
+    ['one proxy', (visitor) => visitor],
+    ['Cloudflare, then Render', (visitor) => `${visitor}, 172.70.1.1, 10.20.0.1`],
+    ['a made-up address in front', (visitor) => `1.2.3.${(lastVisitor += 1) % 250}, ${visitor}, 172.70.1.1`],
+  ])('counts each visitor apart behind %s', async (name, chain) => {
+    const block = 100 + name.length; // its own addresses for each case
+    for (let count = 0; count < 10; count += 1) await logIn('nobody', 'wrong password', chain(`203.0.${block}.7`));
+    expect((await logIn('nobody', 'wrong password', chain(`203.0.${block}.7`))).status).toBe(429);
+    expect((await logIn('nobody', 'wrong password', chain(`203.0.${block}.8`))).status).toBe(401);
+  });
+
+  it('tells browsers to keep no copy of an answer', async () => {
+    expect((await call('GET', '/auth/me')).headers.get('cache-control')).toBe('no-store');
+  });
+
   it('allows 10 tries per address, sign up and log in together (TC-10)', async () => {
     const ip = '10.1.1.1';
     await call('POST', '/auth/signup', { body: {}, ip });

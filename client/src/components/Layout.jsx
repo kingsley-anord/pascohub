@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-route
 
 import { Header } from '@/components/Header';
 import { SlowServerNotice } from '@/components/SlowServerNotice';
+import { UpdateNotice } from '@/components/UpdateNotice';
 import { Toaster } from '@/components/ui/toaster';
 import { onSignedOut } from '@/lib/auth';
 import { useIsServerSlow } from '@/lib/slowRequests';
@@ -21,6 +22,7 @@ export function Layout() {
         Skip to the page
       </a>
       <Header />
+      <UpdateNotice />
       {isServerSlow && <SlowServerNotice />}
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none md:py-8">
         <Outlet />
