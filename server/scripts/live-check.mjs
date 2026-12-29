@@ -109,7 +109,8 @@ try {
   check('  keys are in CLOUDINARY_FOLDER', rows.every(({ storageKey }) => storageKey.startsWith(`${env.CLOUDINARY_FOLDER}/`) && storageKey.split('/').length === env.CLOUDINARY_FOLDER.split('/').length + 1), true);
   check('  thumbnail address uses the key plus _thumb', rows.every(({ thumbUrl, storageKey }) => thumbUrl.includes(`${storageKey}_thumb`)), true);
   const stored = await Promise.all([paper.files[0].url, paper.files[0].thumbUrl, paper.files[1].url].map(async (url) => {
-    const response = await fetch(url);
+    // As a browser asks. Without it, Cloudinary may answer a .webp address with a PNG.
+    const response = await fetch(url, { headers: { Accept: 'image/webp' } });
     const { format, width, height, exif, orientation } = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
     return [response.status, format, width, height, Boolean(exif), orientation ?? null];
   }));
