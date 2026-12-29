@@ -30,7 +30,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 
 | Component | Use it for |
 | --- | --- |
-| `Layout`, `Header` | Around every page already. Don't add them to a screen. |
+| `Layout`, `Header`, `BottomNav` | Around every page already. Don't add them to a screen. |
 | `PageHeader` | The title at the top of a page. Also sets the browser tab's title. |
 | `Field` | Label, control, hint and error message, linked for screen readers |
 | `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |

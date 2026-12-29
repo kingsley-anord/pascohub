@@ -55,7 +55,7 @@ server/
     data/schools.json           (B-03)
     data/school-aliases.json    extra aliases, merged at seed time
     scripts/                    one-off scripts such as the CSV converter (B-03)
-  scripts/make-icons.mjs        makes the app's PNG icons from icon.svg (F-13)
+  scripts/make-icons.mjs        makes the app's PNG icons and favicon.ico from icon.svg (F-13)
   scripts/live-check.mjs        checks the API on your own Neon and Cloudinary (B-09 to B-12)
   src/
     index.js  app.js            (B-01)

@@ -14,7 +14,7 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 | S-04 | Upload | `/upload` | signed in | `GET /schools`, `GET /schools/:slug/courses`, `POST /papers` |
 | S-05 | Sign up | `/signup` | guests | `POST /auth/signup` |
 | S-06 | Log in | `/login?next=` | guests | `POST /auth/login` |
-| S-07 | Profile | `/u/:nickname` | everyone | `GET /users/:nickname` |
+| S-07 | Profile | `/u/:nickname` (`/profile` opens your own; guests log in first) | everyone | `GET /users/:nickname` |
 | S-08 | Leaderboard | `/leaderboard` | everyone | `GET /leaderboard` |
 | S-09 | Not found | any other path | everyone | none |
 
@@ -66,7 +66,7 @@ missing and what to do next) and an error state (the API's `message` and a "Try 
 - Errors: `NICKNAME_TAKEN` and `EMAIL_TAKEN` next to their field; `INVALID_CREDENTIALS` above the form.
 
 ### S-07 Profile
-- Nickname, stars (large), join date, and the user's active papers as cards.
+- Nickname, stars (large), join date, and the user's active papers as cards. Your own has a Log out button.
 - Empty: "No uploads yet."
 
 ### S-08 Leaderboard
@@ -92,7 +92,8 @@ server, this can take up to a minute" (FR-SYS-05).
 - Tap targets at least 44 px high; inputs at least 16 px text (stops phones zooming in).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
-- Navigation: a top bar with the app name, Search, Upload, Leaderboard, and Log in or the nickname.
+- Navigation: a top bar with the logo, Search, Upload, Leaderboard, and Log in or the nickname with Log out. On
+  phones the links move to a bar at the bottom: Home, Search, Upload, Leaderboard, Profile.
 
 ## School search ranking
 

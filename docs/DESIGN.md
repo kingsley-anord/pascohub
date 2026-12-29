@@ -57,16 +57,20 @@ uses `accent` for hover backgrounds; ours use `gray-100`, because `accent` is th
 Inter is self-hosted through `@fontsource-variable/inter` (approved by the lead), imported in
 `client/src/main.jsx`. These four sizes are the only ones in the theme.
 
-## The app icon
+## The logo and the app icon
 
-`client/public/icon.svg` is a placeholder "P" until DS-02. To swap it:
+- `client/public/icon.svg`: the icon. The browser tab and the header use it.
+- `client/public/logo.svg`: the icon with the name, as shapes, so it needs no font. It has dark text: use it on
+  white or light backgrounds only. The blue header shows the icon with the name in white instead.
 
-1. Replace `client/public/icon.svg` with the logo's icon: square, and it still reads at 32 px.
-2. In `server/`, run `npm run icons`. It makes the four PNG files that phones use.
-3. Commit all five files. People who installed the app may see the old icon for a while.
+To change the icon:
 
-The PNGs with a background use `primary`. An icon that is not on `primary` needs its colour changed in
-`server/scripts/make-icons.mjs`.
+1. Replace `client/public/icon.svg`: square, and it still reads at 32 px. Change the icon inside `logo.svg` too.
+2. In `server/`, run `npm run icons`. It makes the four PNG files that phones use, and `favicon.ico`.
+3. Commit all the files. People who installed the app may see the old icon for a while.
+
+The maskable and iPhone icons are filled to the corners with `primary` (a server test checks it). An icon that is
+not on `primary` needs its colour changed in `server/scripts/make-icons.mjs`.
 
 ## Tokens in the Tailwind config
 

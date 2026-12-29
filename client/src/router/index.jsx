@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router';
 import { Layout } from '@/components/Layout';
 import { AuthRoot } from '@/features/auth/AuthRoot';
 import { GuestOnly } from '@/features/auth/GuestOnly';
+import { OwnProfile } from '@/features/auth/OwnProfile';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { NotFoundPage } from '@/features/notFound/NotFoundPage';
 
@@ -29,7 +30,10 @@ export const router = createBrowserRouter([
           { path: 'leaderboard', lazy: page(() => import('@/features/leaderboard/LeaderboardPage')) },
           {
             Component: RequireAuth,
-            children: [{ path: 'upload', lazy: page(() => import('@/features/upload/UploadPage')) }],
+            children: [
+              { path: 'upload', lazy: page(() => import('@/features/upload/UploadPage')) },
+              { path: 'profile', Component: OwnProfile },
+            ],
           },
           {
             Component: GuestOnly,

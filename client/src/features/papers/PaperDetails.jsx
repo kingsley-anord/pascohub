@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { toLogin } from '@/features/auth/nextPath';
 import { useCurrentUser } from '@/lib/auth';
+import { formatDate } from '@/lib/formatDate';
 import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 
 import { recordView } from './api';
@@ -14,9 +15,6 @@ import { DeleteButton } from './DeleteButton';
 import { PaperFiles } from './PaperFiles';
 import { ReportButton } from './ReportButton';
 import { VoteButton } from './VoteButton';
-
-const formatDate = (date) =>
-  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** `paper` is a PaperDetail. `onHidden` runs when this viewer's report hides it. */
 export function PaperDetails({ paper, onHidden }) {

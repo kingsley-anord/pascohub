@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 
+import { BottomNav } from '@/components/BottomNav';
 import { Header } from '@/components/Header';
 import { SlowServerNotice } from '@/components/SlowServerNotice';
 import { UpdateNotice } from '@/components/UpdateNotice';
@@ -8,7 +9,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { onSignedOut } from '@/lib/auth';
 import { useIsServerSlow } from '@/lib/slowRequests';
 
-/** The frame around every page: header, slow-server notice, page, toasts. */
+/** The frame around every page: header, slow-server notice, page, bottom bar, toasts. */
 export function Layout() {
   const isServerSlow = useIsServerSlow();
   useLoginRedirect();
@@ -24,9 +25,10 @@ export function Layout() {
       <Header />
       <UpdateNotice />
       {isServerSlow && <SlowServerNotice />}
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none md:py-8">
+      <main id="main" tabIndex={-1} className="page-width flex-1 py-6 outline-none md:py-8">
         <Outlet />
       </main>
+      <BottomNav />
       <Toaster />
       <ScrollRestoration />
     </div>
