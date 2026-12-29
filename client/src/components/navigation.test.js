@@ -5,7 +5,7 @@ import { expect, it, vi } from 'vitest';
 
 import { useSession } from '@/features/auth/session';
 
-import { getMenuItems } from './accountMenuItems';
+import { getMenuItems, THEMES } from './accountMenuItems';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
 
@@ -68,9 +68,10 @@ it('has the account menu on the right, with the same person icon for everyone', 
 it('has the right rows in the account menu', () => {
   const labels = (options) => getMenuItems(options).map(({ label }) => label);
   const { user } = KOFI;
-  expect(labels({ user, isInstalled: false })).toEqual(['My profile', 'About', 'Install app', 'Share app', 'Log out']);
+  expect(labels({ user, isInstalled: false })).toEqual(['My profile', 'About', 'Install app', 'Share app']);
   expect(labels({ isInstalled: false })).toEqual(['Log in', 'About', 'Install app', 'Share app']);
   expect(labels({ user, isInstalled: true })).not.toContain('Install app');
+  expect(THEMES.map(({ label }) => label)).toEqual(['Light', 'Dark', 'Same as device']);
   expect(getMenuItems({ user })[0].to).toBe('/u/kofi_codes');
   expect(getMenuItems({})[0].to).toBe('/login');
 });

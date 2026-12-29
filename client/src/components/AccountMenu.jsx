@@ -7,6 +7,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -15,8 +17,9 @@ import { logOut } from '@/features/auth/logOut';
 import { useSession } from '@/features/auth/session';
 import { shareApp } from '@/features/profile/shareApp';
 import { askToInstall, useIsInstalled } from '@/lib/installApp';
+import { setTheme, useTheme } from '@/lib/theme';
 
-import { getMenuItems } from './accountMenuItems';
+import { getMenuItems, LOG_OUT, THEMES } from './accountMenuItems';
 import { InstallSteps } from './InstallSteps';
 
 /** The person in a circle at the top right, the same for guests and signed-in people. It opens the account menu. */
@@ -54,20 +57,16 @@ export function AccountMenu() {
               <DropdownMenuSeparator />
             </>
           )}
-          {getMenuItems({ user, isInstalled }).map(({ label, icon: Icon, to, action }) =>
-            to ? (
-              <DropdownMenuItem key={label} asChild>
-                <Link to={to}>
-                  <Icon aria-hidden="true" />
-                  {label}
-                </Link>
-              </DropdownMenuItem>
-            ) : (
-              <DropdownMenuItem key={label} onSelect={actions[action]}>
-                <Icon aria-hidden="true" />
-                {label}
-              </DropdownMenuItem>
-            ),
+          {getMenuItems({ user, isInstalled }).map((item) => (
+            <MenuRow key={item.label} item={item} onSelect={actions[item.action]} />
+          ))}
+          <DropdownMenuSeparator />
+          <ThemeChoice />
+          {user && (
+            <>
+              <DropdownMenuSeparator />
+              <MenuRow item={LOG_OUT} onSelect={actions.logOut} />
+            </>
           )}
         </DropdownMenuContent>
       </DropdownMenu>
@@ -80,5 +79,38 @@ export function AccountMenu() {
         }}
       />
     </>
+  );
+}
+
+function MenuRow({ item: { label, icon: Icon, to }, onSelect }) {
+  const content = (
+    <>
+      <Icon aria-hidden="true" />
+      {label}
+    </>
+  );
+  if (to) {
+    return (
+      <DropdownMenuItem asChild>
+        <Link to={to}>{content}</Link>
+      </DropdownMenuItem>
+    );
+  }
+  return <DropdownMenuItem onSelect={onSelect}>{content}</DropdownMenuItem>;
+}
+
+/** Light, dark or the same as the device, for this device only (D-045). */
+function ThemeChoice() {
+  const theme = useTheme();
+  return (
+    <DropdownMenuRadioGroup aria-label="Theme" value={theme} onValueChange={setTheme}>
+      <DropdownMenuLabel aria-hidden="true">Theme</DropdownMenuLabel>
+      {THEMES.map(({ value, label, icon: Icon }) => (
+        <DropdownMenuRadioItem key={value} value={value}>
+          <Icon aria-hidden="true" />
+          {label}
+        </DropdownMenuRadioItem>
+      ))}
+    </DropdownMenuRadioGroup>
   );
 }

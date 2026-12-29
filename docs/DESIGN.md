@@ -16,8 +16,12 @@ The name, the logo and the design system, and how the design values reach the co
 
 ## Colours
 
-Every colour has a light and a dark value. The device's own setting picks one, with no switch in the app
-([D-032](DECISIONS.md)). Use the class names below and dark mode works by itself: no `dark:` classes in components.
+Every colour has a light and a dark value. The choice under Theme in the account menu picks one, or else the device's own
+setting ([D-045](DECISIONS.md)). Use the class names below and dark mode works by itself: no `dark:` classes in components.
+
+A choice sets `data-theme` on `<html>`. `client/theme-tags.js` puts a small script in the page for that, so it happens before
+anything is drawn. In CSS that needs more than another colour, use `@variant dark`, never `prefers-color-scheme`: that only
+looks at the device (a test checks it).
 
 `client/src/lib/colours.test.js` checks the contrast in both modes: text needs at least **4.5:1**, icons and the
 borders of fields at least **3:1**. When you use a colour on a new background, add the pair to that test.

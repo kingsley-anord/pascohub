@@ -1,7 +1,7 @@
 // The single source of truth for design values (docs/DESIGN.md). Owner: the design owner.
 // Every colour, font, text size and corner in the app comes from here, including the shadcn/ui components.
 
-/** Each colour in light and in dark mode. The device's own setting picks one (see `plugins`). */
+/** Each colour in light and in dark mode. The person's choice picks one, or else the device's setting (see `plugins`). */
 const COLOURS = {
   //                  light      dark
   bar: ['#1D4390', '#101C38'], // the header, the top of the welcome screen and the phone's status bar
@@ -45,6 +45,7 @@ const pick = (index) => Object.fromEntries(Object.entries(COLOURS).map(([name, v
 export const palette = { light: pick(0), dark: pick(1) };
 
 const toCss = (colours) => Object.fromEntries(Object.entries(colours).map(([name, value]) => [`--c-${name}`, value]));
+const dark = { 'color-scheme': 'dark', ...toCss(palette.dark) };
 const c = (name) => `var(--c-${name})`;
 
 const white = '#FFFFFF'; // on `bar`, `primary` and scans of paper, in both modes
@@ -117,8 +118,9 @@ export default {
   plugins: [
     ({ addBase }) =>
       addBase({
-        ':root': { 'color-scheme': 'light dark', ...toCss(palette.light) },
-        '@media (prefers-color-scheme: dark)': { ':root': toCss(palette.dark) },
+        ':root': { 'color-scheme': 'light', ...toCss(palette.light) },
+        '@media (prefers-color-scheme: dark)': { ':root:not([data-theme="light"])': dark },
+        ':root[data-theme="dark"]': dark,
       }),
   ],
 };

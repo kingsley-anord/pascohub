@@ -14,5 +14,5 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-  { files: ['*.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['*.config.js', 'theme-tags.js'], languageOptions: { globals: globals.node } },
 ]);

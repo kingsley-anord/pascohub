@@ -2,6 +2,19 @@
 @import "tw-animate-css";
 @config "../tailwind.config.js";
 
+/* Dark mode, for the few styles that need more than another colour: chosen in the account menu, or else the device's (D-045). */
+@custom-variant dark {
+  &:where(:root[data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -108,7 +121,7 @@
   }
 
   /* Dark glass is less clear, so its light text stays readable over white paper. */
-  @media (prefers-color-scheme: dark) {
+  @variant dark {
     @apply border-white/15 bg-glass/80;
   }
 
