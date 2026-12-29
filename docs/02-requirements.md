@@ -140,3 +140,4 @@ entry, then update it here.
 | NFR-02 | Every form field has a visible label; everything works with a keyboard. |
 | NFR-03 | A search result page loads in under 3 seconds on a phone on mobile data once the API is awake (thumbnails only). |
 | NFR-04 | No secrets in the repo; settings come from environment variables listed in [DEPLOYMENT.md](DEPLOYMENT.md). |
+| NFR-05 | People can see and hear (with a screen reader) that something is loading. Nothing spins or moves for people who ask for less motion. |

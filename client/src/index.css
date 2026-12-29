@@ -28,6 +28,33 @@
   }
 }
 
+/* The line under the loading star. Each colour stands out from its track in both modes (lib/colours.test.js). */
+@utility rainbow {
+  background-image: linear-gradient(
+    to right,
+    var(--c-rainbow-red),
+    var(--c-rainbow-orange),
+    var(--c-rainbow-yellow),
+    var(--c-rainbow-green),
+    var(--c-rainbow-blue),
+    var(--c-rainbow-purple)
+  );
+}
+
+/* From just before the start of the track to just after its end: the line is 2/5 as wide as the track. */
+@theme {
+  --animate-loading-line: loading-line 1.4s ease-in-out infinite;
+
+  @keyframes loading-line {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
 /* The width of the header and every page, clear of a phone's notch when it is held sideways. */
 @utility page-width {
   @apply mx-auto w-full max-w-6xl;

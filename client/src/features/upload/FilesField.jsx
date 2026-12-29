@@ -1,7 +1,8 @@
 import { FileText, ImagePlus, X } from 'lucide-react';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Field } from '@/components/Field';
+import { LoadingStar } from '@/components/LoadingStar';
 import { Button } from '@/components/ui/button';
 
 import { checkFile, getAcceptedTypes, isPdf, MAX_FILES } from './checkFiles';
@@ -17,7 +18,13 @@ const formatSize = (bytes) =>
  */
 export function FilesField({ value: files, onChange, onBusyChange, error, disabled, ref }) {
   const inputRef = useRef(null);
+  const progressRef = useRef(null);
   const [progress, setProgress] = useState(null);
+  const isBusy = progress !== null;
+  useEffect(() => {
+    // Out from behind the bottom bar, but only as far as needed.
+    if (isBusy) progressRef.current.scrollIntoView({ block: 'nearest' });
+  }, [isBusy]);
 
   async function addFiles(event) {
     const chosen = [...event.target.files];
@@ -55,9 +62,9 @@ export function FilesField({ value: files, onChange, onBusyChange, error, disabl
           </Button>
         )}
       </Field>
-      <p role="status" className={progress ? 'text-sm text-gray-600' : 'sr-only'}>
-        {progress}
-      </p>
+      <div ref={progressRef} className={isBusy ? undefined : 'sr-only'}>
+        <LoadingStar message={progress} />
+      </div>
       <input
         ref={inputRef}
         type="file"

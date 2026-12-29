@@ -2,6 +2,7 @@ import { FileSearch } from 'lucide-react';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
+import { LoadingStar } from '@/components/LoadingStar';
 import { Pagination } from '@/components/Pagination';
 import { PaperList } from '@/components/PaperList';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,8 @@ export function SearchResults({ filters, request, onChange, onPageChange }) {
           ))}
         </div>
       </div>
-      {isLoading && <PaperList isLoading isBrief={!filters.school} />}
+      {/* As tall as the screen, so the page doesn't jump while someone changes a filter. */}
+      <LoadingStar message={isLoading ? 'Loading papers' : null} className="min-h-dvh pt-10" />
       {error && <ErrorState error={error} onRetry={retry} />}
       {data && data.items.length === 0 && (
         <NoPapers filters={filters} total={data.total} onChange={onChange} onPageChange={onPageChange} />

@@ -35,6 +35,7 @@ const PAIRS = [
   ...['gray-600', 'gray-900', 'brand'].map((text) => [text, 'primary-soft', TEXT]),
   ...['gray-500', 'gray-600', 'gray-700', 'gray-800', 'brand'].map((text) => [text, 'gray-100', TEXT]),
   ['brand', 'gray-200', TEXT],
+  ...['red', 'orange', 'yellow', 'green', 'blue', 'purple'].map((name) => [`rainbow-${name}`, 'gray-200', SHAPE]),
 ];
 
 it.each(['light', 'dark'])('has readable colours in %s mode', (mode) => {

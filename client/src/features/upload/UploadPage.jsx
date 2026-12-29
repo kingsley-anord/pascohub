@@ -183,7 +183,8 @@ export default function UploadPage() {
               )}
             />
             {problems && <FieldError>{problems}</FieldError>}
-            <Button type="submit" size="lg" isLoading={isSubmitting || isPreparing}>
+            {/* No spinner in the button: the loading star is on the screen. */}
+            <Button type="submit" size="lg" disabled={isSubmitting || isPreparing} aria-busy={isSubmitting || isPreparing || undefined}>
               {isSubmitting ? 'Uploading' : isPreparing ? 'Getting your files ready' : 'Upload paper'}
             </Button>
             {shareSent !== null && <UploadProgress share={shareSent} />}

@@ -20,6 +20,12 @@ const COLOURS = {
   popover: ['#EFF4F1', '#1C273B'], // lists and dialogs, above the page
   glass: ['#EFF4F1', '#1A2436'],
   overlay: ['#131A26', '#000000'], // behind a dialog
+  'rainbow-red': ['#D0281C', '#FF8A80'], // the six are only for the line under the loading star
+  'rainbow-orange': ['#B45309', '#FFB059'],
+  'rainbow-yellow': ['#8A6A00', '#F5D547'],
+  'rainbow-green': ['#15803D', '#6FD39A'],
+  'rainbow-blue': ['#1D63D8', '#7FB2FF'],
+  'rainbow-purple': ['#8B3FD1', '#CFA0FF'],
   'gray-50': ['#E0E9E4', '#0B111D'], // the page
   'gray-100': ['#D3DED8', '#202B40'],
   'gray-200': ['#C5D2CB', '#2A364C'],

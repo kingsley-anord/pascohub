@@ -101,6 +101,13 @@ it.each([
   expect(html).not.toContain('/upload'); // the navigation already has it
 });
 
+it('shows the loading star only while the papers load', () => {
+  expect(render('/search', LOADING)).toMatch(/role="status"[^>]*>Loading papers</);
+  for (const papers of [found([PAPER]), found([]), failed(new ApiError('SERVER_ERROR', 'It broke.'))]) {
+    expect(render('/search', papers)).not.toContain('Loading papers');
+  }
+});
+
 it('still shows the papers when the list of schools fails', () => {
   const html = render('/search?school=ug', undefined, failed(new ApiError('SERVER_ERROR', 'x')));
   expect(html).toContain('University of Ghana');

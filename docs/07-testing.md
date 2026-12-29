@@ -59,6 +59,8 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-45 | FR-CRS-06 | On Upload, type a code that isn't listed, like `ABC 199`, and go to the next field; add a title and upload | The code stays, the title can be typed, the paper is saved under `ABC199`, and the next person sees the course in the list | [ ] |
 | TC-46 | FR-UPL-02 | Open an older paper with a lecturer, and one with a level over 400 | Both open. No lecturer is shown; the level is | [ ] |
 | TC-47 | D-039 | Open Home on a phone, a tablet and a computer, in light and dark mode | The same navy top with the greeting and the search box over its edge. One logo and one account menu; the bottom bar only on the phone | [ ] |
+| TC-50 | FR-UPL-13, D-042 | On a phone, pick 3 large photos and upload them on a slow connection; try once with the internet off | The star spins while the photos are made ready, then the line and the percentage show how much is sent. Offline, the star goes and the message says what to do | [ ] |
+| TC-51 | NFR-05 | Search, then open a photo paper and a PDF: in light and dark mode, with "reduce motion" on, and with a screen reader | The star shows until the papers or pages do. With reduced motion nothing moves. The screen reader says what is loading | [ ] |
 
 ## Smoke test for the demo
 

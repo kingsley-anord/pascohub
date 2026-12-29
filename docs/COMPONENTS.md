@@ -42,6 +42,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `isBrief` is for lists of many schools: it adds the school and leaves out the exam type, uploader and upvotes. |
 | `Pagination` | Previous and Next |
 | `StarCount` | A person's stars |
+| `LoadingStar` | The loading animation: the logo's star over a rainbow line. `message` says what is loading; without one it is gone. `share` (0 to 1) makes the line show real progress. `isQuiet` is for all but the first of many. |
 | `EmptyState` | Nothing to show: say what is missing and what to do next |
 | `ErrorState` | A failed request: its message and "Try again" |
 | `SlowServerNotice` | Shows by itself after 5 seconds. Don't add it to a screen. |
@@ -68,6 +69,8 @@ if (error) return <ErrorState error={error} onRetry={retry} />;
 if (data.items.length === 0) return <EmptyState title="No stars yet" />;
 return <LeaderboardTable rows={data.items} />;
 ```
+
+Papers, search results and files use `LoadingStar` while they load. Other screens keep their skeletons.
 
 To see each state on mock data, add `?mock=error` or `?mock=empty` to the page's address.
 

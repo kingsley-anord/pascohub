@@ -47,12 +47,15 @@ Pages never link to Upload, not even when empty: the navigation always has it.
   semester filters, and a sort switch (Newest, Top).
 - A list of paper cards: thumbnail (or a PDF badge), course code and title, year, semester, exam type,
   uploader nickname, vote count.
+- Loading: the loading star (`LoadingStar`), also after a new filter, sort or page.
 - 20 per page with Next and Previous. Filters live in the URL, so a search can be shared.
 - Empty: "No papers yet for this course", or "No papers match these filters" with a button that clears year and semester.
 
 ### S-03 Paper
 - The paper's details, then the pages: images in order, lazy loaded, tap to open full size. For a PDF, an
   "Open PDF" button (phones) and the PDF shown in the page on wider screens.
+- Loading: the loading star, for the paper, then on each photo or the PDF until it shows. A photo that fails keeps its own
+  "Try again". Browsers don't always say when a PDF fails, so its star goes after 30 seconds at the latest.
 - Upvote button with the count (filled when the viewer has voted). Hidden on the viewer's own paper.
 - Report button: a short form with the reason list ([D-028](DECISIONS.md)). Hidden on the viewer's
   own paper.
@@ -74,7 +77,9 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - A note above the button: "Upload question papers only. Cover any names or index numbers first."
 - Below the note, a tick box, off by default: "I'm allowed to share this paper." Upload does not work until it
   is ticked; trying shows "Tick the box to confirm you can share this paper." (FR-UPL-12). Use `CheckboxField`.
-- While uploading: the button is disabled and a bar below it shows how much is sent. Success: open S-03 for the new paper.
+- While files are made ready, the loading star shows below the file button with "Getting file 1 of 3 ready".
+- While uploading: the button is disabled and the loading star below it shows how much is sent, as a percentage and by its
+  rainbow line. Success: open S-03 for the new paper.
 - Errors: show each field's message from `fields` next to it, a summary next to the Upload button, and go to the
   first field with a problem. Being offline, a lost connection, a very slow one and no answer each have their own
   message (`lib/sendForm.js`).

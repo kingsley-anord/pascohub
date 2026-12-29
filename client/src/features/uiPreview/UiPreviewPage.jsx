@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
+import { LoadingStar } from '@/components/LoadingStar';
 import { PageHeader } from '@/components/PageHeader';
 import { Pagination } from '@/components/Pagination';
 import { PaperList } from '@/components/PaperList';
@@ -96,6 +97,8 @@ export default function UiPreviewPage() {
         <PreviewPagination />
       </Section>
       <Section title="Loading">
+        <LoadingStar message="Loading papers" />
+        <LoadingStar message="Sending your files." share={0.45} isQuiet />
         <PaperList isLoading />
         <SlowServerNotice />
       </Section>
