@@ -30,7 +30,7 @@ export function PaperDetails({ paper, onHidden }) {
       <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:order-last">
         <PageHeader title={course.code} description={course.title} />
         {isHidden && (
-          <p className="flex items-start gap-2 rounded-md border border-warning bg-white p-3 text-warning">
+          <p className="flex items-start gap-2 rounded-md border border-warning bg-card p-3 text-warning">
             <EyeOff className="size-5 shrink-0" aria-hidden="true" />
             This paper is hidden after reports. Only its uploader and admins can see it.
           </p>
@@ -44,7 +44,7 @@ export function PaperDetails({ paper, onHidden }) {
             {paper.level && <Detail label="Level">{paper.level}</Detail>}
             {paper.lecturer && <Detail label="Lecturer">{paper.lecturer}</Detail>}
             <Detail label="Uploader">
-              <Link to={`/u/${uploader.nickname}`} className="font-semibold text-primary underline underline-offset-4">
+              <Link to={`/u/${uploader.nickname}`} className="font-semibold text-brand underline underline-offset-4">
                 {uploader.nickname}
               </Link>
             </Detail>

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { POPULAR_SCHOOLS } from '../../client/src/features/home/schoolShortcuts.js';
+import { POPULAR_SCHOOLS } from '../../client/src/features/home/popularSchoolList.js';
 import { buildSchoolRows, makeAcronym, makeSlug } from './schoolRows.js';
 
 const readJson = (name) => JSON.parse(readFileSync(new URL(`./data/${name}`, import.meta.url), 'utf8'));

@@ -12,9 +12,9 @@ const labelOf = ({ name, shortName }) => (shortName ? `${name} (${shortName})` :
 /**
  * Picks one school from the list. `value` is a School or null; `onChange` gets a School or null.
  * Typed text alone is never a value (FR-SCH-08): leaving the box without picking shows a message, unless
- * `isRequired` is false.
+ * `isRequired` is false. `isSearch` is the big search box on Home, with its label for screen readers only.
  */
-export function SchoolPicker({ value, onChange, label = 'School', error, isRequired = true, onBlur, ...props }) {
+export function SchoolPicker({ value, onChange, label = 'School', error, isRequired = true, isSearch = false, onBlur, ...props }) {
   const [text, setText] = useState('');
   const [hasLeft, setHasLeft] = useState(false);
   const { data, error: loadError, isLoading, retry } = useRequest('schools', getSchools);
@@ -22,12 +22,13 @@ export function SchoolPicker({ value, onChange, label = 'School', error, isRequi
   const isUnpicked = isRequired && hasLeft && !value && text.trim() !== '';
 
   return (
-    <Field label={label} error={error ?? (isUnpicked ? 'Pick a school from the list.' : undefined)}>
+    <Field label={label} isLabelHidden={isSearch} error={error ?? (isUnpicked ? 'Pick a school from the list.' : undefined)}>
       {(control) => (
         <Combobox
           {...control}
           {...props}
-          placeholder="Type a name, like KNUST"
+          placeholder={isSearch ? 'Find your school' : 'Type a name, like KNUST'}
+          isSearch={isSearch}
           text={value ? labelOf(value) : text}
           onTextChange={(next) => {
             setText(next);

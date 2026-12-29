@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url';
 
 import sharp from 'sharp';
 
-import tailwind from '../../client/tailwind.config.js';
+import { palette } from '../../client/tailwind.config.js';
 
 const PUBLIC = new URL('../../client/public/', import.meta.url);
-const background = tailwind.theme.colors.primary.DEFAULT;
+const background = palette.light.primary;
 
 // `logoSize` is the logo's share of the icon. Phones cut the corners of icons with a background,
 // and Android can cut a maskable icon down to a circle 80% wide.

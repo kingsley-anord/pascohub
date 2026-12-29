@@ -13,9 +13,9 @@ vi.mock('@/features/auth/session', () => ({ useSession: vi.fn() }));
 const GUEST = { status: 'guest' };
 const KOFI = { status: 'user', user: { nickname: 'kofi_codes' } };
 
-function render(component, address, session = GUEST, props = {}) {
+function render(component, address, session = GUEST) {
   useSession.mockReturnValue(session);
-  return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [address] }, createElement(component, props)));
+  return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [address] }, createElement(component)));
 }
 
 /** The links in the order they show, as [text, address, whether it is the page you are on]. */
@@ -55,11 +55,12 @@ it('shows the icon and the name in the header, next to the links', () => {
     ['Search', '/search', true],
     ['Upload', '/upload', false],
     ['Leaderboard', '/leaderboard', false],
-    ['Log in', '/login', false],
+    ['Log in', '/login', false], // the circle on phones
+    ['Log in', '/login', false], // wide screens
   ]);
 });
 
-it('hides the header on phones only at Home, which has its own top', () => {
-  expect(render(Header, '/', GUEST, { isHome: true })).toMatch(/<header class="[^"]*hidden[^"]*md:block/);
-  expect(render(Header, '/search')).not.toMatch(/<header class="[^"]*hidden/);
+it('opens your own page from the circle on phones', () => {
+  const [, ...links] = readLinks(render(Header, '/search', KOFI));
+  expect(links).toContainEqual(['KYour profile', '/u/kofi_codes', false]);
 });

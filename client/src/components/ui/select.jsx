@@ -52,7 +52,7 @@ function SelectItem({ className, children, ...props }) {
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute right-3">
-        <Check className="size-5 text-primary" aria-hidden="true" />
+        <Check className="size-5 text-brand" aria-hidden="true" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );

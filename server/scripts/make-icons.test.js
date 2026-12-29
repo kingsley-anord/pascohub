@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { expect, it } from 'vitest';
 
-import tailwind from '../../client/tailwind.config.js';
+import { palette } from '../../client/tailwind.config.js';
 
 const toHex = (pixel) => `#${Buffer.from(pixel).toString('hex')}`.toUpperCase();
 
@@ -17,6 +17,6 @@ it.each([
   const last = size - 1;
   for (const [x, y] of [[0, 0], [last, 0], [0, last], [last, last]]) {
     const start = (y * size + x) * 3;
-    expect(toHex(data.subarray(start, start + 3))).toBe(tailwind.theme.colors.primary.DEFAULT);
+    expect(toHex(data.subarray(start, start + 3))).toBe(palette.light.primary);
   }
 });

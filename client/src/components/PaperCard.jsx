@@ -1,6 +1,7 @@
-import { FileText, ThumbsUp } from 'lucide-react';
+import { ThumbsUp } from 'lucide-react';
 import { Link } from 'react-router';
 
+import { PaperPicture } from '@/components/PaperPicture';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
@@ -12,10 +13,10 @@ import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
 export function PaperCard({ paper, isBrief = false }) {
   const { school, course } = paper;
   return (
-    <Card className="relative flex h-full gap-3 p-3 shadow-xs transition-colors hover:border-primary has-focus-visible:border-primary">
-      <Thumbnail paper={paper} />
+    <Card className="relative flex h-full gap-3 p-3 shadow-xs transition-colors hover:border-brand has-focus-visible:border-brand">
+      <PaperPicture paper={paper} className="h-32 w-24" />
       <div className="flex min-w-0 flex-1 flex-col">
-        <h3 className="text-lg font-bold text-primary">
+        <h3 className="text-lg font-bold text-brand">
           <Link to={`/papers/${paper.id}`} className="after:absolute after:inset-0 after:rounded-lg">
             {course.code}
           </Link>
@@ -48,19 +49,6 @@ function UploaderAndVotes({ paper: { uploader, voteCount } }) {
       </span>
     </div>
   );
-}
-
-function Thumbnail({ paper }) {
-  const frame = 'h-32 w-24 shrink-0 rounded-sm border';
-  if (paper.fileKind === 'PDF' || !paper.thumbUrl) {
-    return (
-      <div className={`${frame} grid place-content-center justify-items-center gap-1 bg-gray-50 text-gray-600`}>
-        <FileText className="size-8" aria-hidden="true" />
-        <span className="text-sm font-semibold">PDF</span>
-      </div>
-    );
-  }
-  return <img src={paper.thumbUrl} alt="" loading="lazy" className={`${frame} bg-white object-cover object-top`} />;
 }
 
 export function PaperCardSkeleton({ isBrief = false }) {

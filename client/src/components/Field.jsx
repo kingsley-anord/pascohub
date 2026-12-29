@@ -18,7 +18,7 @@ export function FieldError({ id, children }) {
  *     {(control) => <Input {...control} {...register('nickname')} />}
  *   </Field>
  */
-export function Field({ label, hint, error, isOptional = false, children }) {
+export function Field({ label, hint, error, isOptional = false, isLabelHidden = false, children }) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
@@ -26,7 +26,7 @@ export function Field({ label, hint, error, isOptional = false, children }) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>
+      <Label htmlFor={id} className={isLabelHidden ? 'sr-only' : undefined}>
         {label}
         {isOptional && <span className="font-normal text-gray-600"> (optional)</span>}
       </Label>

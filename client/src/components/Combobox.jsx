@@ -1,4 +1,4 @@
-import { Check, ChevronDown, LoaderCircle } from 'lucide-react';
+import { Check, ChevronDown, LoaderCircle, Search } from 'lucide-react';
 import { useId, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 /**
  * A text box with a list to pick from. The parent filters `items`; this handles the list and the keyboard
  * (up and down move, Enter picks, Escape closes). SchoolPicker and CourseAutocomplete are built on it.
+ * `isSearch` gives it the look of a big, round search box.
  */
 export function Combobox({
   text,
@@ -17,6 +18,7 @@ export function Combobox({
   getKey,
   renderItem,
   isPicked = false,
+  isSearch = false,
   isLoading = false,
   error = null,
   onRetry,
@@ -73,7 +75,7 @@ export function Combobox({
         aria-expanded={isListShown}
         aria-controls={listId}
         aria-activedescendant={hasOptions ? optionId(active) : undefined}
-        className="pr-10"
+        className={isSearch ? 'h-14 rounded-full pr-5 pl-13 shadow-md' : 'pr-10'}
         value={text}
         onChange={(event) => {
           onTextChange(event.target.value);
@@ -88,8 +90,12 @@ export function Combobox({
         }}
         onKeyDown={handleKeyDown}
       />
-      <span className="pointer-events-none absolute top-3 right-3 text-gray-500">
-        {isPicked ? (
+      <span
+        className={cn('pointer-events-none absolute', isSearch ? 'top-4 left-5 text-brand' : 'top-3 right-3 text-gray-500')}
+      >
+        {isSearch ? (
+          <Search className="size-6" aria-hidden="true" />
+        ) : isPicked ? (
           <Check className="size-5 text-success" aria-hidden="true" />
         ) : (
           <ChevronDown className="size-5" aria-hidden="true" />

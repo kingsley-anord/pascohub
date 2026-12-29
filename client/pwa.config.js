@@ -1,6 +1,4 @@
-import tailwind from './tailwind.config.js';
-
-const { primary, gray } = tailwind.theme.colors;
+import { palette } from './tailwind.config.js';
 
 /** The installable app (F-13, D-020): its name and icons, and what the service worker keeps on the phone. */
 export const pwa = {
@@ -16,8 +14,8 @@ export const pwa = {
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    theme_color: primary.DEFAULT,
-    background_color: gray[50],
+    theme_color: palette.light.bar,
+    background_color: palette.light['gray-50'],
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

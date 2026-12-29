@@ -47,16 +47,21 @@
 
 /* Clear glass: what is behind shows through, blurred. Nearly solid white where that can't work or isn't wanted. */
 @utility glass {
-  @apply border border-white bg-white/95 shadow-lg;
+  @apply border border-white bg-glass/95 shadow-lg;
 
   @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
-    @apply bg-white/65;
+    @apply bg-glass/65;
     -webkit-backdrop-filter: blur(14px) saturate(180%);
     backdrop-filter: blur(14px) saturate(180%);
   }
 
+  /* Dark glass is less clear, so its light text stays readable over white paper. */
+  @media (prefers-color-scheme: dark) {
+    @apply border-white/15 bg-glass/80;
+  }
+
   @media (prefers-reduced-transparency: reduce) or (prefers-contrast: more) {
-    @apply bg-white/95;
+    @apply bg-glass/95;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

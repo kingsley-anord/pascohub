@@ -67,7 +67,7 @@ export function FilesField({ value: files, onChange, error, disabled, ref }) {
 function FileRow({ file, disabled, onRemove }) {
   const problem = checkFile(file);
   return (
-    <li className="flex items-center gap-3 rounded-md border bg-white p-2">
+    <li className="flex items-center gap-3 rounded-md border bg-card p-2">
       <Preview file={file} />
       <div className="min-w-0 flex-1">
         <p className="truncate font-medium">{file.name}</p>

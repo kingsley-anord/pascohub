@@ -31,19 +31,21 @@ function render(request) {
   return renderToStaticMarkup(createElement(MemoryRouter, null, createElement(LatestPapers)));
 }
 
-it('shows the 6 newest papers from every school, each with its school and a link', () => {
+it('shows the newest paper, then the next 6 from every school, and a link to all of them', () => {
   const html = render({ data: { items: PAPERS } });
-  expect([...html.matchAll(/href="\/papers\/(p\d+)"/g)].map(([, id]) => id)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5', 'p6']);
-  for (let number = 1; number <= 6; number += 1) expect(html).toContain(`School ${number}<`);
+  expect([...html.matchAll(/href="\/papers\/(p\d+)"/g)].map(([, id]) => id)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']);
+  for (let number = 1; number <= 7; number += 1) expect(html).toContain(`School ${number}<`);
+  for (const text of ['PDF', 'CSM281', 'Data Structures', '2024, 1st semester']) expect(html).toContain(text);
+  expect(html).toMatch(/href="\/search"[^>]*>View all</);
 
   useRequest.mock.lastCall[1]();
   expect(searchPapers).toHaveBeenCalledWith({ sort: 'newest' });
 });
 
-it('keeps the cards short: course, school, year and semester', () => {
-  const html = render({ data: { items: PAPERS } });
-  for (const text of ['PDF', 'CSM281', 'Data Structures', '2024, 1st semester']) expect(html).toContain(text);
-  expect(html).not.toMatch(/Resit|kofi_codes|upvote/);
+it('leaves out the list when there is only one paper', () => {
+  const html = render({ data: { items: PAPERS.slice(0, 1) } });
+  expect(html).toContain('Newest paper');
+  expect(html).not.toContain('Latest papers');
 });
 
 it('only says there are no papers yet', () => {

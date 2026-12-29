@@ -5,13 +5,17 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 import { pwa } from './pwa.config.js';
+import { palette } from './tailwind.config.js';
 
-/** Colours the phone's status bar like the header. */
+/** Colours the browser's and the phone's status bar like the header, in light and in dark mode. */
 const themeColor = {
   name: 'theme-color',
-  transformIndexHtml: () => [
-    { tag: 'meta', attrs: { name: 'theme-color', content: pwa.manifest.theme_color }, injectTo: 'head' },
-  ],
+  transformIndexHtml: () =>
+    Object.entries(palette).map(([mode, colours]) => ({
+      tag: 'meta',
+      attrs: { name: 'theme-color', content: colours.bar, media: `(prefers-color-scheme: ${mode})` },
+      injectTo: 'head',
+    })),
 };
 
 /** Stops a live build on Vercel with missing settings: they are read now, not when the site runs. */

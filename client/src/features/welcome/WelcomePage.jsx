@@ -41,13 +41,13 @@ function startNextPageAtTop() {
 
 /** Red can't be read on blue, so messages get a white background here. */
 const ON_BLUE =
-  '[&_label]:text-white [&_[role=alert]]:rounded-md [&_[role=alert]]:bg-white [&_[role=alert]]:px-3 [&_[role=alert]]:py-1.5 [&_input]:focus-visible:outline-white';
+  '[&_label]:text-white [&_[role=alert]]:rounded-md [&_[role=alert]]:bg-card [&_[role=alert]]:px-3 [&_[role=alert]]:py-1.5 [&_input]:focus-visible:outline-white';
 
 function LogInSection() {
   const { form, logInWith } = useLogInForm();
   const { errors, isSubmitting } = form.formState;
   return (
-    <section className="relative isolate flex flex-1 flex-col items-center justify-center rounded-b-3xl bg-primary px-6 pt-[max(2rem,env(safe-area-inset-top))] pb-14 text-white">
+    <section className="relative isolate flex flex-1 flex-col items-center justify-center rounded-b-xl bg-bar px-6 pt-[max(2rem,env(safe-area-inset-top))] pb-14 text-white">
       <Papers />
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex flex-col items-center text-center">
@@ -71,7 +71,7 @@ function LogInSection() {
           <Button
             type="submit"
             isLoading={isSubmitting}
-            className="absolute bottom-0 left-1/2 size-16 -translate-x-1/2 translate-y-1/2 rounded-full border-4 border-primary bg-white p-0 text-primary shadow-lg hover:bg-primary-soft active:bg-primary-soft disabled:opacity-100 focus-visible:-outline-offset-8"
+            className="absolute bottom-0 left-1/2 size-16 -translate-x-1/2 translate-y-1/2 rounded-full border-4 border-bar bg-white p-0 text-primary shadow-lg hover:bg-white/90 active:bg-white/90 disabled:opacity-100 focus-visible:-outline-offset-8"
           >
             {!isSubmitting && <ArrowRight className="size-7" aria-hidden="true" />}
             <span className="sr-only">Log in</span>
@@ -85,11 +85,11 @@ function LogInSection() {
 /** Faint sheets of paper behind the form, like the ones in the logo. */
 function Papers() {
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-3xl">
-      <div className="absolute -top-10 -left-16 h-56 w-40 -rotate-12 rounded-2xl bg-white/5" />
-      <div className="absolute -top-20 -right-12 h-56 w-40 rotate-12 rounded-2xl bg-white/5" />
-      <div className="absolute -right-20 bottom-6 h-56 w-40 -rotate-6 rounded-2xl bg-white/5" />
-      <div className="absolute -bottom-20 -left-14 h-56 w-40 rotate-6 rounded-2xl bg-white/5" />
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-xl">
+      <div className="absolute -top-10 -left-16 h-56 w-40 -rotate-12 rounded-md bg-white/5" />
+      <div className="absolute -top-20 -right-12 h-56 w-40 rotate-12 rounded-md bg-white/5" />
+      <div className="absolute -right-20 bottom-6 h-56 w-40 -rotate-6 rounded-md bg-white/5" />
+      <div className="absolute -bottom-20 -left-14 h-56 w-40 rotate-6 rounded-md bg-white/5" />
     </div>
   );
 }

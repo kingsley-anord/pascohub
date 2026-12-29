@@ -36,6 +36,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `PasswordInput` | An `Input` for a password, with a show/hide button. Goes inside a `Field` |
 | `SelectField` | A short fixed list in a form, with its label and error. Give it `control` from `useForm` and `options` from `lib/labels.js` |
 | `CheckboxField` | A tick box with its text and error message |
+| `PaperPicture` | A paper's first page or a PDF badge. Give it a size with `className` |
 | `PaperList`, `PaperCard` | Papers in a list. `<PaperList isLoading />` shows skeletons. `isBrief` is for lists of many schools: it adds the school and leaves out the exam type, uploader and upvotes. |
 | `Pagination` | Previous and Next |
 | `StarCount` | A person's stars |

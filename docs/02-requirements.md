@@ -63,7 +63,7 @@ entry, then update it here.
 
 | ID | Rule |
 | --- | --- |
-| FR-SRCH-01 | The search page needs a school. Course, year and semester are optional filters. The API also answers without a school, with papers from every school; Home uses that for "Latest papers" ([D-029](DECISIONS.md)). |
+| FR-SRCH-01 | Without a school, the search page and the API give papers from every school ([D-029](DECISIONS.md)). With one, course, year and semester are optional filters. |
 | FR-SRCH-02 | Only papers with status `ACTIVE` are returned. |
 | FR-SRCH-03 | Results come 20 per page, sorted by newest (default) or top (most upvotes, then most views). |
 | FR-SRCH-04 | Result lists show thumbnails, never full images. |
@@ -117,7 +117,7 @@ entry, then update it here.
 | FR-SYS-01 | Every error from the API has the shape `{ "error": { "code": "...", "message": "..." } }`. |
 | FR-SYS-02 | Public queries never select `email` or `passwordHash`. |
 | FR-SYS-03 | The API uses helmet, allows only the frontend's origin (cors) and applies the rate limits above. |
-| FR-SYS-04 | Every screen handles loading, empty and error states and works on a phone first (360 px wide). |
+| FR-SYS-04 | Every screen handles loading, empty and error states and works on a phone first (360 px wide), in light and dark mode. |
 | FR-SYS-05 | When the API takes more than 5 seconds to answer (it sleeps when idle), the screen says it is waking up and can take up to a minute. |
 | FR-SYS-06 | Unknown pages show the Not found screen with a way back to search. |
 

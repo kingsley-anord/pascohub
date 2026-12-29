@@ -25,18 +25,18 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-01 Home
 - Guests see S-10 here first, until they sign in or choose to browse.
-- A navy top section: "Hi, <nickname>" (guests: "Welcome") and "Which paper are you looking for?". On phones it also
-  has the logo, the name and a profile circle (guests: log in), and the header is hidden.
-- Over its bottom edge, the school picker ([School search ranking](#school-search-ranking)).
-- One-tap buttons for GCTU, KNUST, UG, UCC and UMaT, each opening S-02. The list is in
-  `client/src/features/home/schoolShortcuts.js`. They work even when the school list doesn't load.
+- A small greeting ("Hi, <nickname>", guests: "Welcome") over the headline "Find your past papers".
+- The school picker as a round search box ([School search ranking](#school-search-ranking)).
+- Round shortcuts for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which opens S-02 with
+  every school. They work even when the school list doesn't load. The list: `client/src/features/home/popularSchoolList.js`.
 - Picking a school opens S-02 for that school.
-- "Latest papers": the 6 newest active papers from every school. Each card has the thumbnail or a PDF badge, course code, title,
-  school, year and semester.
+- The newest paper from any school as one large card, then "Latest papers": the next 6 in two columns (three from
+  768 px), with "View all" to S-02. Each has the thumbnail or a PDF badge, course code, title, school, year and semester.
 - Empty: "No papers yet. New uploads will show here." (the school list is never empty: 318 schools).
 - Errors: the school list and the latest papers load apart, so if one fails the other still works.
 
 ### S-02 Search results
+- Without a school: the school picker, then the papers of every school, with the sort switch and pages.
 - The chosen school at the top (tap to change), a course autocomplete (code and title), year and
   semester filters, and a sort switch (Newest, Top).
 - A list of paper cards: thumbnail (or a PDF badge), course code and title, year, semester, exam type,
@@ -109,7 +109,9 @@ server, this can take up to a minute" (FR-SYS-05).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
 - Navigation: a top bar with the logo, Search, Upload, Leaderboard, and Log in or the nickname with Log out. On
-  phones the links move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile.
+  phones it has the logo and name in the exact middle and a profile circle on the right (guests: log in), and the links
+  move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile.
+- Light or dark follows the device, also for the browser's and the phone's status bar ([DESIGN.md](DESIGN.md#colours)).
 
 ## School search ranking
 

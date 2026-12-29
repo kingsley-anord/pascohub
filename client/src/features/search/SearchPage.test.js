@@ -50,9 +50,12 @@ const lastAddress = () => setParams.mock.lastCall[0].toString();
 
 beforeEach(() => vi.clearAllMocks());
 
-it('asks for a school when there is none, and searches the picked one', () => {
-  expect(render('/search')).toContain('Pick a school first');
-  expect(useRequest).toHaveBeenCalledWith(null, expect.any(Function));
+it('lists the papers of every school until one is picked', () => {
+  const html = render('/search?sort=top&page=2');
+  for (const text of ['school picker', '41 papers', 'University of Ghana', 'href="/papers/p1"']) expect(html).toContain(text);
+  expect(html).not.toContain('Change school');
+  useRequest.mock.calls.find(([key]) => key !== 'schools')[1]();
+  expect(searchPapers).toHaveBeenCalledWith(expect.objectContaining({ school: '', sort: 'top', page: 2 }));
   SchoolPicker.mock.calls[0][0].onChange(SCHOOL);
   expect(lastAddress()).toBe('school=ug');
 });
@@ -84,6 +87,7 @@ it('goes back to page 1 for a new filter, and keeps the filters for a new page',
 });
 
 it.each([
+  ['/search', found([]), 'No papers yet<'],
   ['/search?school=ug', found([]), 'No papers yet for this school'],
   ['/search?school=ug&course=CSM281', found([]), 'No papers yet for this course'],
   ['/search?school=ug&year=2024', found([]), 'No papers match these filters'],

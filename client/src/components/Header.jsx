@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router';
 
 import { AccountLink } from '@/features/auth/AccountLink';
-import { cn } from '@/lib/utils';
+import { ProfileCircle } from '@/features/auth/ProfileCircle';
 
 const LINKS = [
   { to: '/search', label: 'Search' },
@@ -9,20 +9,13 @@ const LINKS = [
   { to: '/leaderboard', label: 'Leaderboard' },
 ];
 
-/**
- * The top bar. On phones the page links are in BottomNav instead. `isHome`: Home's own top section has the logo and
- * the profile on phones, so the bar only shows on wide screens, in the same navy.
- */
-export function Header({ isHome = false }) {
+/** The top bar. On phones the name is in the exact middle and the page links are in BottomNav instead. */
+export function Header() {
   return (
-    <header
-      className={cn(
-        'pt-[env(safe-area-inset-top)] text-white [&_a]:focus-visible:-outline-offset-2 [&_a]:focus-visible:outline-white',
-        isHome ? 'hidden bg-primary-deep md:block' : 'bg-primary',
-      )}
-    >
-      <div className="page-width flex items-center gap-x-6">
-        <Link to="/" className="flex h-14 shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
+    <header className="bg-bar pt-[env(safe-area-inset-top)] text-white [&_a]:focus-visible:-outline-offset-2 [&_a]:focus-visible:outline-white">
+      {/* On phones: an empty column as wide as the profile's, so the name can't be pushed off centre. */}
+      <div className="page-width grid grid-cols-[1fr_auto_1fr] items-center md:flex md:gap-x-6">
+        <Link to="/" className="col-start-2 flex h-14 shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
           <img src="/icon.svg" alt="" className="size-9" />
           PascoHub
         </Link>
@@ -31,14 +24,17 @@ export function Header({ isHome = false }) {
             <NavLink
               key={to}
               to={to}
-              className="flex h-14 items-center border-b-4 border-transparent px-3 font-semibold hover:bg-primary-dark aria-[current=page]:border-white"
+              className="flex h-14 items-center border-b-4 border-transparent px-3 font-semibold hover:bg-white/10 aria-[current=page]:border-white"
             >
               {label}
             </NavLink>
           ))}
         </nav>
+        <div className="justify-self-end md:hidden">
+          <ProfileCircle />
+        </div>
         {/* Takes the space that is left, so a long nickname is cut short instead of adding a row. */}
-        <div className="flex min-w-0 flex-1 basis-0 justify-end">
+        <div className="hidden min-w-0 flex-1 basis-0 justify-end md:flex">
           <AccountLink />
         </div>
       </div>

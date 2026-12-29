@@ -1,8 +1,6 @@
-import { School } from 'lucide-react';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -16,17 +14,16 @@ import { SearchFilters } from './SearchFilters';
 import { readFilters, writeFilters } from './searchParams';
 import { SearchResults } from './SearchResults';
 
-/** S-02. The page address holds every filter, so a search can be shared and Back works. */
+/** S-02. Without a school it lists the papers of every school. The page address holds every filter, so a search can be shared and Back works. */
 export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const filters = readFilters(params);
-  const papers = useRequest(filters.school ? `papers:${JSON.stringify(filters)}` : null, () => searchPapers(filters));
+  const papers = useRequest(`papers:${JSON.stringify(filters)}`, () => searchPapers(filters));
 
   const pickSchool = (school) => {
     if (school) setParams(writeFilters({ school: school.slug })); // courses belong to one school, so start afresh
   };
 
-  if (!filters.school) return <PickSchool onPick={pickSchool} />;
   if (papers.error?.code === 'NOT_FOUND') {
     return <PickSchool onPick={pickSchool} problem="We can't find that school. Pick it from the list." />;
   }
@@ -37,13 +34,19 @@ export default function SearchPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SchoolHeader key={filters.school} slug={filters.school} papers={papers.data?.items} onPick={pickSchool} />
-      <SearchFilters
-        key={`filters:${filters.school}`}
-        filters={filters}
-        papers={papers.data?.items}
-        onChange={changeFilters}
-      />
+      {filters.school ? (
+        <>
+          <SchoolHeader key={filters.school} slug={filters.school} papers={papers.data?.items} onPick={pickSchool} />
+          <SearchFilters
+            key={`filters:${filters.school}`}
+            filters={filters}
+            papers={papers.data?.items}
+            onChange={changeFilters}
+          />
+        </>
+      ) : (
+        <PickSchool onPick={pickSchool} />
+      )}
       <SearchResults
         filters={filters}
         request={papers}
@@ -57,11 +60,10 @@ export default function SearchPage() {
 function PickSchool({ onPick, problem }) {
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Search" description="Find past papers by school, course, year and semester." />
+      <PageHeader title="Search" description="Pick your school to search its courses, or look through every paper." />
       <Card className="p-4 md:p-6">
         <SchoolPicker value={null} onChange={onPick} error={problem} />
       </Card>
-      <EmptyState icon={School} title="Pick a school first" description="Its papers will show here." />
     </div>
   );
 }

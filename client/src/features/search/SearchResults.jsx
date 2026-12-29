@@ -11,7 +11,7 @@ const SORTS = [
   ['top', 'Top'],
 ];
 
-/** The papers found, with the sort switch and the pages. `request` is what useRequest gives. */
+/** The papers found (cards name their school when it isn't chosen), with the sort switch and the pages. `request` is what useRequest gives. */
 export function SearchResults({ filters, request, onChange, onPageChange }) {
   const { data, error, isLoading, retry } = request;
   return (
@@ -33,14 +33,14 @@ export function SearchResults({ filters, request, onChange, onPageChange }) {
           ))}
         </div>
       </div>
-      {isLoading && <PaperList isLoading />}
+      {isLoading && <PaperList isLoading isBrief={!filters.school} />}
       {error && <ErrorState error={error} onRetry={retry} />}
       {data && data.items.length === 0 && (
         <NoPapers filters={filters} total={data.total} onChange={onChange} onPageChange={onPageChange} />
       )}
       {data && data.items.length > 0 && (
         <>
-          <PaperList papers={data.items} />
+          <PaperList papers={data.items} isBrief={!filters.school} />
           <Pagination page={data.page} pageSize={data.pageSize} total={data.total} onPageChange={onPageChange} />
         </>
       )}
@@ -49,6 +49,11 @@ export function SearchResults({ filters, request, onChange, onPageChange }) {
 }
 
 const countPapers = (total) => (total === 1 ? '1 paper' : `${total.toLocaleString('en-GB')} papers`);
+
+function titleFor({ school, course }) {
+  if (!school) return 'No papers yet';
+  return `No papers yet for this ${course ? 'course' : 'school'}`;
+}
 
 function NoPapers({ filters, total, onChange, onPageChange }) {
   if (total > 0) {
@@ -65,7 +70,7 @@ function NoPapers({ filters, total, onChange, onPageChange }) {
   return (
     <EmptyState
       icon={FileSearch}
-      title={isNarrowed ? 'No papers match these filters' : `No papers yet for this ${filters.course ? 'course' : 'school'}`}
+      title={isNarrowed ? 'No papers match these filters' : titleFor(filters)}
       description={isNarrowed ? 'Try any year and any semester.' : 'New uploads will show here.'}
       action={
         isNarrowed && (

@@ -19,14 +19,14 @@ export function BottomNav() {
     { to: user ? `/u/${user.nickname}` : '/profile', label: 'Profile', icon: UserRound, isFilled: true }, // guests log in first
   ];
   return (
-    <nav aria-label="Main" className="floating-bar glass z-30 rounded-3xl p-1 md:hidden">
+    <nav aria-label="Main" className="floating-bar glass z-30 rounded-xl p-1 md:hidden">
       <ul className="flex">
         {links.map(({ to, label, icon: Icon, isFilled }) => (
           <li key={label} className="min-w-0 flex-1">
             {/* gray-800 and primary-dark stay readable on the glass even over black. */}
             <NavLink
               to={to}
-              className="group flex h-15 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-medium text-gray-800 transition-colors duration-200 focus-visible:-outline-offset-2 aria-[current=page]:text-primary-dark"
+              className="group flex h-15 flex-col items-center justify-center gap-0.5 rounded-md text-sm font-medium text-gray-800 transition-colors duration-200 focus-visible:-outline-offset-2 aria-[current=page]:text-brand-strong"
             >
               <span className="relative grid h-8 w-13 place-content-center">
                 <span className="absolute inset-0 scale-75 rounded-full bg-primary opacity-0 transition duration-200 ease-out group-aria-[current=page]:scale-100 group-aria-[current=page]:opacity-100" />

@@ -16,34 +16,44 @@ The name, the logo and the design system, and how the design values reach the co
 
 ## Colours
 
-Check every text colour against its background with a contrast checker (for
-example webaim.org/resources/contrastchecker): body text needs at least **4.5:1**, large text (24 px, or
-19 px bold) and icons or borders at least **3:1**.
+Every colour has a light and a dark value. The device's own setting picks one, with no switch in the app
+([D-032](DECISIONS.md)). Use the class names below and dark mode works by itself: no `dark:` classes in components.
 
-| Token | Tailwind class examples | Value | Contrast on white | Used for |
+`client/src/lib/colours.test.js` checks the contrast in both modes: text needs at least **4.5:1**, icons and the
+borders of fields at least **3:1**. When you use a colour on a new background, add the pair to that test.
+
+| Token | Class examples | Light | Dark | Used for |
 | --- | --- | --- | --- | --- |
-| `primary` | `bg-primary`, `text-primary` | `#1D4390` | 9.30 | Main buttons, links, the logo |
-| `primary-dark` | `hover:bg-primary-dark` | `#14306B` | 12.61 | Hover and pressed states |
-| `primary-deep` | `bg-primary-deep` | `#0F2452` | 15.06 | Home's top section, under white or `gray-200` text (11.24) |
-| `primary-soft` | `bg-primary-soft` | `#E1E9F7` | background | The highlighted row in a list, secondary buttons (`primary` on it: 7.62) |
-| `accent` | `text-accent`, `fill-accent` | `#C77700` | 3.46 | Stars and icons only, never text |
-| `success` | `text-success` | `#18794E` | 5.41 | "Uploaded" messages |
-| `warning` | `text-warning` | `#9A5B00` | 5.43 | "Waking up the server" |
-| `error` | `text-error`, `border-error` | `#C4281C` | 5.73 | Form errors, failed requests |
-| `card` | `bg-card` | `#FAFBFD` | background | Cards, empty and error boxes. White is for the boxes people type in |
-| `gray-50` | `bg-gray-50` | `#EFF2F7` | background | The page |
-| `gray-100` | `bg-gray-100` | `#E6EAF1` | background | Hover, disabled boxes |
-| `gray-200` | `border-gray-200` | `#D9DFE8` | 1.34 | Lines that only decorate, skeletons |
-| `gray-300` | `border-gray-300` | `#C4CBD6` | 1.63 | Dashed empty boxes |
-| `gray-400` | `border-input` | `#7D889B` | 3.58 | Borders of inputs |
-| `gray-500` | `text-gray-500` | `#5F6B7F` | 5.41 | Placeholders, quiet icons |
-| `gray-600` | `text-gray-600` | `#4C576A` | 7.29 | Secondary text |
-| `gray-700` | `text-gray-700` | `#364052` | 10.44 | Ghost buttons |
-| `gray-800` | `text-gray-800` | `#222B3A` | 14.24 | Labels |
-| `gray-900` | `text-gray-900` | `#131A26` | 17.45 | Body text, titles |
+| `bar` | `bg-bar` | `#1D4390` | `#101C38` | The header, the top of the welcome screen, the status bar. White text |
+| `primary` | `bg-primary` | `#1D4390` | `#2F5FC4` | Main buttons, the active tab. White text |
+| `primary-dark` | `hover:bg-primary-dark` | `#14306B` | `#264FA6` | The same, hovered and pressed |
+| `primary-soft` | `bg-primary-soft` | `#E1E9F7` | `#1D2E55` | The highlighted row in a list, secondary buttons, the round shortcuts |
+| `brand` | `text-brand`, `border-brand` | `#1D4390` | `#93B4FA` | Blue text, links, icons and outlines |
+| `brand-strong` | `text-brand-strong` | `#14306B` | `#B9CEFF` | The active tab's label, hovered links |
+| `accent` | `text-accent`, `fill-accent` | `#C77700` | `#F0A23A` | Stars and icons only, never text |
+| `success` | `text-success` | `#18794E` | `#6FD3A0` | "Uploaded" messages |
+| `warning` | `text-warning` | `#9A5B00` | `#F0B95C` | "Waking up the server" |
+| `error` | `text-error`, `border-error` | `#C4281C` | `#FF9B90` | Form errors, failed requests |
+| `card` | `bg-card` | `#FAFBFD` | `#151E2F` | Cards, empty and error boxes |
+| `field` | `bg-background` | `#FFFFFF` | `#0F1726` | Boxes people type in, outline buttons |
+| `popover` | `bg-popover` | `#FFFFFF` | `#1C273B` | Lists and dialogs |
+| `glass` | `glass` | `#FFFFFF` | `#1A2436` | The phone bar, see-through |
+| `overlay` | `bg-overlay/60` | `#131A26` | `#000000` | Behind a dialog |
+| `gray-50` | `bg-gray-50` | `#EFF2F7` | `#0B111D` | The page |
+| `gray-100` | `bg-gray-100` | `#E6EAF1` | `#202B40` | Hover, disabled boxes |
+| `gray-200` | `border-gray-200` | `#D9DFE8` | `#2A364C` | Lines that only decorate, skeletons |
+| `gray-300` | `border-gray-300` | `#C4CBD6` | `#3D4A62` | Dashed empty boxes |
+| `gray-400` | `border-input` | `#7D889B` | `#72809A` | Borders of inputs |
+| `gray-500` | `text-gray-500` | `#5F6B7F` | `#97A4BA` | Placeholders, quiet icons |
+| `gray-600` | `text-gray-600` | `#4C576A` | `#AEB9CB` | Secondary text |
+| `gray-700` | `text-gray-700` | `#364052` | `#C6CFDD` | Ghost buttons |
+| `gray-800` | `text-gray-800` | `#222B3A` | `#DEE4EE` | Labels |
+| `gray-900` | `text-gray-900` | `#131A26` | `#F2F5FA` | Body text, titles |
 
-The page and the cards are soft on purpose, so check colours on `gray-50`, the darker of the two: there `gray-500` has
-4.8, `success` and `warning` 4.8, `error` 5.1, and `accent` and `gray-400` (never text) 3.1 or more.
+- Blue as a background is `primary`; blue as text or a line is `brand`. In dark mode they are not the same.
+- In dark mode the greys turn round: `gray-900` is always the strongest text and `gray-50` always the page.
+- `white` is white in both modes: text on `bar` and `primary`, and behind scans of paper. Boxes use `bg-card`.
+- `destructive` buttons are the same red in both modes.
 
 Tailwind's own palette is switched off, so only these colours exist. shadcn/ui names (`background`, `muted`,
 `destructive`, `border`, `input`, `ring` and so on) point at the same values in the config. shadcn/ui normally
@@ -57,16 +67,30 @@ uses `accent` for hover backgrounds; ours use `gray-100`, because `accent` is th
 | `text-base` | 16 px | 24 px | 400, buttons 600 | Body text and inputs (never smaller on phones) |
 | `text-lg` | 18 px | 26 px | 600 | Card and section titles |
 | `text-2xl` | 24 px | 32 px | 700 | Page titles |
+| `text-4xl` | 40 px | 44 px | 700 | The headline on Home |
 | Font family | | | | Inter, as `font-sans`, everywhere |
 
 Inter is self-hosted through `@fontsource-variable/inter` (approved by the lead), imported in
-`client/src/main.jsx`. These four sizes are the only ones in the theme.
+`client/src/main.jsx`. These five sizes are the only ones in the theme.
+
+## Corners
+
+Large and soft, like an iPhone's. A shape inside another takes the next size down.
+
+| Class | Size | Used for |
+| --- | --- | --- |
+| `rounded-xs` | 6 px | Tick boxes |
+| `rounded-sm` | 10 px | Small pictures, rows in a list |
+| `rounded-md` | 16 px | Buttons, fields, dropdown lists, small boxes |
+| `rounded-lg` | 24 px | Cards, dialogs, large pictures |
+| `rounded-xl` | 32 px | The phone bar, the welcome screen's top |
+| `rounded-full` | round | Icon circles, the search box on Home |
 
 ## The logo and the app icon
 
 - `client/public/icon.svg`: the icon. The browser tab and the header use it.
 - `client/public/logo.svg`: the icon with the name, as shapes, so it needs no font. It has dark text: use it on
-  white or light backgrounds only. The blue header shows the icon with the name in white instead.
+  white or light backgrounds only. The header shows the icon with the name in white instead.
 
 To change the icon:
 
@@ -98,8 +122,8 @@ with the new contrast numbers in this file.
 - Phone first: design at 360 px wide, then 768 px and 1280 px.
 - Tap targets at least 44 px high. Visible focus outlines for keyboard users.
 - Spacing from Tailwind's default scale (`p-2`, `p-4`, `gap-6`); no one-off pixel values.
-- The phone bar floats on "clear glass" (`glass` in `client/src/index.css`): white at 65% over a blur, or nearly
-  solid white without blur or when people ask for less transparency. Text on glass is `gray-800` or `primary-dark`,
-  which pass WCAG AA even over black.
+- The phone bar floats on "clear glass" (`glass` in `client/src/index.css`): white at 65% over a blur, or
+  dark at 80% in dark mode, and nearly solid without blur or when people ask for less transparency. Text on glass is
+  `gray-800` or `brand-strong`, which pass WCAG AA over any content.
 - Every screen needs a loading, an empty and an error look ([05-frontend.md](05-frontend.md)).
 - The shared components already do all of this: [COMPONENTS.md](COMPONENTS.md).

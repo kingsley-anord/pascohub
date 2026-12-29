@@ -7,7 +7,7 @@ function Checkbox({ className, ...props }) {
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        'grid size-6 shrink-0 place-content-center rounded-sm border border-input bg-background disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-error data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
+        'grid size-6 shrink-0 place-content-center rounded-xs border border-input bg-background disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-error data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
         className,
       )}
       {...props}

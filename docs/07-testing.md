@@ -48,6 +48,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-34 | FR-AUTH-06, deploy | On the live site, fail to log in 11 times on one phone's mobile data, then log in on another network | The first phone gets `RATE_LIMITED`; the other logs in | [ ] |
 | TC-35 | FR-AUTH-08 | As a guest, open `/`, choose "Browse without signing in" and reload; then log in and log out | The welcome screen shows first, Home after browsing and after the reload, and the welcome screen again after logging out | [ ] |
 | TC-36 | FR-AUTH-08 | As a guest on a new device, open a shared `/papers/<id>` link | The paper opens, with no welcome screen | [ ] |
+| TC-37 | D-032 | Switch the phone between light and dark mode with the app open, on every screen | The colours and the status bar follow at once, and all text is easy to read | [ ] |
 
 ## Smoke test for the demo
 

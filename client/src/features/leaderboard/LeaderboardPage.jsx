@@ -60,7 +60,7 @@ function Row({ row: { rank, nickname, stars }, isYou }) {
         >
           {nickname}
         </Link>
-        {isYou && <span className="shrink-0 text-sm font-medium text-primary">(you)</span>}
+        {isYou && <span className="shrink-0 text-sm font-medium text-brand">(you)</span>}
       </span>
       <StarCount stars={stars} />
     </li>
