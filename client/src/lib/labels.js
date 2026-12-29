@@ -2,8 +2,11 @@
 export const SEMESTER_LABELS = {
   FIRST: '1st semester',
   SECOND: '2nd semester',
-  THIRD: '3rd semester',
+  THIRD: '3rd semester', // only on older papers
 };
+
+/** What people can pick (D-040), as [value, label] pairs. */
+export const SEMESTER_OPTIONS = ['FIRST', 'SECOND'].map((semester) => [semester, SEMESTER_LABELS[semester]]);
 
 export const EXAM_TYPE_LABELS = {
   MIDSEM: 'Mid-semester',

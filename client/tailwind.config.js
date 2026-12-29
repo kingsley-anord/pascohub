@@ -43,6 +43,18 @@ const c = (name) => `var(--c-${name})`;
 const white = '#FFFFFF'; // on `bar`, `primary` and scans of paper, in both modes
 const gray = Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => [step, c(`gray-${step}`)]));
 
+/** A school's round badge, under white text. The same in both modes, so a school always has its own colour. */
+export const badges = {
+  blue: '#2F5FC4',
+  teal: '#0F7480',
+  green: '#1F7A4D',
+  olive: '#6B6B14',
+  brown: '#9A5412',
+  red: '#B83A32',
+  pink: '#A83A78',
+  purple: '#6D4BB8',
+};
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
@@ -56,6 +68,7 @@ export default {
       primary: { DEFAULT: c('primary'), dark: c('primary-dark'), soft: c('primary-soft'), foreground: white },
       brand: { DEFAULT: c('brand'), strong: c('brand-strong') },
       accent: c('accent'),
+      badge: badges,
       success: c('success'),
       warning: c('warning'),
       error: c('error'),

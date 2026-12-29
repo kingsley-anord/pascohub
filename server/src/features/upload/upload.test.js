@@ -165,6 +165,7 @@ describe('POST /papers', () => {
     [{ year: new Date().getFullYear() + 1 }, 'year'],
     [{ year: '' }, 'year'],
     [{ semester: 'FOURTH' }, 'semester'],
+    [{ semester: 'THIRD' }, 'semester'],
     [{ examType: '' }, 'examType'],
     [{ level: 250 }, 'level'],
     [{ level: 500 }, 'level'],

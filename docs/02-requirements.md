@@ -31,6 +31,7 @@ entry, then update it here.
 | FR-SCH-06 | Typing `knust`, `K.N.U.S.T`, `gctu`, `ug` or `legon` puts the right school first. The first 2 or 3 letters of a name or short name are enough to show a school. Ranking rules: [05-frontend.md](05-frontend.md#school-search-ranking). |
 | FR-SCH-07 | If two schools share an alias, both are shown. The app never picks one by itself. |
 | FR-SCH-08 | The school field is a pick-from-list autocomplete. Free text is never saved. On Upload and Search, tapping it shows 20 well-known schools before anything is typed. |
+| FR-SCH-09 | Every list of schools shows a round badge for each school: its logo if we have the file, or else its short name or initials, always in the same colour. |
 
 ## Courses
 
@@ -61,6 +62,7 @@ entry, then update it here.
 | FR-UPL-12 | The uploader must tick a box confirming they are allowed to share the paper. Until it is ticked, nothing uploads. Checked in the browser only for now ([D-023](DECISIONS.md)). |
 | FR-UPL-13 | Large photos are made smaller in the browser before sending ([D-033](DECISIONS.md)): upright, at most 2000 px wide, still easy to read. PDFs are sent as they are. |
 | FR-UPL-14 | When an upload fails, a message next to the Upload button says why, the first field with a problem is shown, and everything typed and chosen stays. |
+| FR-UPL-15 | Semester is the 1st or the 2nd ([D-040](DECISIONS.md)). Older papers can have the 3rd, and still show it. |
 
 ## Search
 

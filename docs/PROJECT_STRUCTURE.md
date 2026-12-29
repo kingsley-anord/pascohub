@@ -25,6 +25,7 @@ client/
   tailwind.config.js            design tokens (DS-05)
   package.json, package-lock.json   (F-01)
   public/                       logo, favicon, placeholder images for mocks
+    school-logos/               schools' logos, by slug; its README has the file names
   src/
     main.jsx                    (F-01)
     index.css                   Tailwind entry

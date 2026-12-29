@@ -57,6 +57,8 @@ borders of fields at least **3:1**. When you use a colour on a new background, a
 - In dark mode the greys turn round: `gray-900` is always the strongest text and `gray-50` always the page.
 - `white` is white in both modes: text on `bar` and `primary`, and behind scans of paper. Boxes use `bg-card`.
 - `destructive` buttons are the same red in both modes.
+- `badge-blue`, `-teal`, `-green`, `-olive`, `-brown`, `-red`, `-pink` and `-purple` are only for school badges, under white
+  text. They are the same in both modes, and they are not the schools' own colours.
 
 Tailwind's own palette is switched off, so only these colours exist. shadcn/ui names (`background`, `muted`,
 `destructive`, `border`, `input`, `ring` and so on) point at the same values in the config. shadcn/ui normally

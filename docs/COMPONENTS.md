@@ -54,6 +54,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | Component | Use it for |
 | --- | --- |
 | `SchoolPicker` | `value` is a School or `null`; `onChange` gets a School or `null` |
+| `SchoolBadge` | A school's logo, or its short name or initials in its own colour. Decoration only: put the school's name next to it. `className` gives another size |
 | `CourseAutocomplete` | The same for a Course. Needs `schoolSlug`, and `key={school?.slug}`. `allowNew` (upload only) also offers a code we don't have, as `{ code, title: '', isNew: true }`. |
 
 ## Loading data

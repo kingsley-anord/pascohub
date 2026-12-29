@@ -15,7 +15,7 @@ import { useSession } from '@/features/auth/session';
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 import { showApiError } from '@/lib/formErrors';
-import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
+import { EXAM_TYPE_LABELS, SEMESTER_OPTIONS } from '@/lib/labels';
 
 import { uploadPaper } from './api';
 import { readDraft, saveDraft } from './draft';
@@ -127,7 +127,7 @@ export default function UploadPage() {
               control={control}
               name="semester"
               label="Semester"
-              options={SEMESTER_LABELS}
+              options={SEMESTER_OPTIONS}
               placeholder="Pick a semester"
             />
             <SelectField

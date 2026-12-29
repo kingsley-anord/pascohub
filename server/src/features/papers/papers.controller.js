@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { courseCode, optional, semester, year } from '../../lib/paperFields.js';
+import { courseCode, optional, year } from '../../lib/paperFields.js';
 import { validate } from '../../lib/validate.js';
 import * as service from './papers.service.js';
 
@@ -10,7 +10,7 @@ const searchQuery = z.object({
   school: optional(z.string('Pick one school.')),
   course: optional(courseCode),
   year: optional(year),
-  semester: optional(semester),
+  semester: optional(z.enum(['FIRST', 'SECOND', 'THIRD'], 'Pick a semester.')), // THIRD: older papers have it,
   sort: optional(z.enum(['newest', 'top'], 'Sort by newest or top.')),
   page: optional(z.coerce.number('Page must be 1 or more.').int().min(1, 'Page must be 1 or more.').max(MAX_PAGE)),
 });

@@ -37,6 +37,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
+import { SchoolBadge } from '@/features/schools/SchoolBadge';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
 
 import { SampleForm } from './SampleForm';
@@ -137,11 +138,22 @@ export default function UiPreviewPage() {
   );
 }
 
+const SAMPLE_SCHOOLS = [
+  { name: 'University of Ghana', slug: 'university-of-ghana' },
+  { name: 'KNUST', slug: 'kwame-nkrumah-university-of-science-and-technology' },
+  { name: 'Sample College of Education', slug: 'sample-college-of-education' },
+];
+
 function Pickers() {
   const [school, setSchool] = useState(null);
   const [course, setCourse] = useState(null);
   return (
-    <Section title="School and course pickers">
+    <Section title="School badges, school and course pickers">
+      <div className="flex gap-3">
+        {SAMPLE_SCHOOLS.map((school) => (
+          <SchoolBadge key={school.slug} school={school} />
+        ))}
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <SchoolPicker
           value={school}

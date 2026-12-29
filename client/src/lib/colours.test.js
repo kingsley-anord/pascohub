@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 
 import { pwa } from '../../pwa.config.js';
-import { palette } from '../../tailwind.config.js';
+import { badges, palette } from '../../tailwind.config.js';
 
 const WHITE = '#FFFFFF';
 const TEXT = 4.5; // WCAG AA for text
@@ -44,6 +44,10 @@ it.each(['light', 'dark'])('has readable colours in %s mode', (mode) => {
     tooLow.push({ front: 'white', back, least: TEXT, is: contrast(WHITE, colours[back]) });
   }
   expect(tooLow.filter(({ is, least }) => is < least)).toEqual([]);
+});
+
+it('has readable white text on every school badge', () => {
+  for (const colour of Object.values(badges)) expect(contrast(WHITE, colour)).toBeGreaterThanOrEqual(TEXT);
 });
 
 it('has a sage page in light mode, also behind the installed app while it opens', () => {

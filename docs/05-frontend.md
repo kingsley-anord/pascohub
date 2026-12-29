@@ -31,7 +31,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
   "Welcome") and "Which paper are you looking for?". The search box sits half over its bottom edge.
 - From 768 px: the header, then a small greeting over the headline "Find your past papers".
 - The school picker as a round search box ([School search ranking](#school-search-ranking)).
-- Round shortcuts for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which opens S-02 with
+- Round shortcuts (school badges) for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which opens S-02 with
   every school. They work even when the school list doesn't load. The list: `client/src/features/home/popularSchoolList.js`.
 - Picking a school opens S-02 for that school.
 - A small card that opens S-11. It is the only way there: the navigation doesn't have it.
@@ -153,6 +153,10 @@ The picker loads all schools once (`GET /schools`, about 318 rows) and filters i
 On Upload and Search, tapping the empty field shows 20 well-known schools
 (`client/src/features/schools/wellKnownSchools.js`). The big search box on Home doesn't: it has shortcuts under it.
 There is no arrow in the field, and nothing to press: the list changes with each letter.
+
+Each school has a round badge (`SchoolBadge`): the logo from `client/public/school-logos/<slug>.png` if that file was there
+when the app was built, or else its short name or initials on one of eight colours, worked out from the slug. How to add a
+logo: [client/public/school-logos/README.md](../client/public/school-logos/README.md).
 
 1. **Normalise** the typed text and each school's name the same way: lowercase, remove dots, turn commas
    and dashes into spaces, collapse repeated spaces, trim. `K.N.U.S.T` becomes `knust`.
