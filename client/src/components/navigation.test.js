@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { useSession } from '@/features/auth/session';
+import { HomeTop } from '@/features/home/HomeTop';
 
 import { getMenuItems, THEMES } from './accountMenuItems';
 import { BottomNav } from './BottomNav';
@@ -45,6 +46,24 @@ it.each([
 ])('at %s marks %j as the page you are on', (address, expected) => {
   const active = readLinks(render(BottomNav, address, KOFI)).filter(([, , isActive]) => isActive);
   expect(active.map(([label]) => label)).toEqual(expected);
+});
+
+it.each([
+  ['/', 'Home'],
+  ['/search?school=ug', 'Search'],
+  ['/upload', 'Upload'],
+  ['/leaderboard', 'Leaders'],
+  ['/about', ''],
+  ['/books', ''],
+  ['/papers/p1', ''],
+  ['/u/kofi_codes', ''],
+  ['/login?next=%2Fupload', ''],
+])("at %s shows '%s' in the middle of the phone's top bar, only to look at", (address, name) => {
+  for (const component of [Header, HomeTop]) {
+    const html = render(component, address, KOFI);
+    expect(html.match(/<p aria-hidden="true"[^>]*md:hidden[^>]*>(.*?)<\/p>/)[1]).toBe(name);
+  }
+  expect(render(Header, address, KOFI)).not.toMatch(/<h\d/); // the page has its own heading
 });
 
 it('shows the icon and the name in the header, next to the links', () => {
