@@ -28,8 +28,13 @@
   }
 }
 
-/* The line under the loading star. Each colour stands out from its track in both modes (lib/colours.test.js). */
+/*
+ * The colours of the line under the loading star, twice as wide as what shows and starting again halfway, so they flow
+ * through it without a jump. Each one stands out from the page and from cards in both modes (lib/colours.test.js).
+ */
 @utility rainbow {
+  width: 200%;
+  background-size: 50% 100%;
   background-image: linear-gradient(
     to right,
     var(--c-rainbow-red),
@@ -37,20 +42,29 @@
     var(--c-rainbow-yellow),
     var(--c-rainbow-green),
     var(--c-rainbow-blue),
-    var(--c-rainbow-purple)
+    var(--c-rainbow-indigo),
+    var(--c-rainbow-violet),
+    var(--c-rainbow-red)
   );
 }
 
-/* From just before the start of the track to just after its end: the line is 2/5 as wide as the track. */
 @theme {
-  --animate-loading-line: loading-line 1.4s ease-in-out infinite;
+  --animate-loading-line: loading-line 1.6s ease-in-out infinite;
+  --animate-rainbow: rainbow 1.2s linear infinite;
 
+  /* From just before the start of the track to just after its end: the line is half as wide as the track. */
   @keyframes loading-line {
     from {
       transform: translateX(-100%);
     }
     to {
-      transform: translateX(250%);
+      transform: translateX(200%);
+    }
+  }
+
+  @keyframes rainbow {
+    from {
+      transform: translateX(-50%);
     }
   }
 }

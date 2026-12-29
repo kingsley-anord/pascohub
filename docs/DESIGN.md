@@ -40,12 +40,13 @@ borders of fields at least **3:1**. When you use a colour on a new background, a
 | `popover` | `bg-popover` | `#EFF4F1` | `#1C273B` | Lists and dialogs |
 | `glass` | `glass` | `#EFF4F1` | `#1A2436` | The phone bar, see-through |
 | `overlay` | `bg-overlay/60` | `#131A26` | `#000000` | Behind a dialog |
-| `rainbow-red` | `rainbow` | `#D0281C` | `#FF8A80` | The line under the loading star, with the five below. Nothing else |
-| `rainbow-orange` | `rainbow` | `#B45309` | `#FFB059` | |
-| `rainbow-yellow` | `rainbow` | `#8A6A00` | `#F5D547` | |
-| `rainbow-green` | `rainbow` | `#15803D` | `#6FD39A` | |
-| `rainbow-blue` | `rainbow` | `#1D63D8` | `#7FB2FF` | |
-| `rainbow-purple` | `rainbow` | `#8B3FD1` | `#CFA0FF` | |
+| `rainbow-red` | `rainbow` | `#DC2626` | `#FF7A70` | The loading star and its line, with the six below. Nothing else |
+| `rainbow-orange` | `rainbow` | `#CC5500` | `#FFA94D` | |
+| `rainbow-yellow` | `rainbow` | `#A07800` | `#FFE04A` | |
+| `rainbow-green` | `rainbow` | `#16873F` | `#5FD98A` | |
+| `rainbow-blue` | `rainbow` | `#1D74E0` | `#5CB2FF` | |
+| `rainbow-indigo` | `rainbow` | `#4A3FD6` | `#8F96FF` | |
+| `rainbow-violet` | `rainbow` | `#A32BD0` | `#DD8CFF` | |
 | `gray-50` | `bg-gray-50` | `#E0E9E4` | `#0B111D` | The page |
 | `gray-100` | `bg-gray-100` | `#D3DED8` | `#202B40` | Hover, disabled boxes |
 | `gray-200` | `border-gray-200` | `#C5D2CB` | `#2A364C` | Lines that only decorate, skeletons |

@@ -20,12 +20,13 @@ const COLOURS = {
   popover: ['#EFF4F1', '#1C273B'], // lists and dialogs, above the page
   glass: ['#EFF4F1', '#1A2436'],
   overlay: ['#131A26', '#000000'], // behind a dialog
-  'rainbow-red': ['#D0281C', '#FF8A80'], // the six are only for the line under the loading star
-  'rainbow-orange': ['#B45309', '#FFB059'],
-  'rainbow-yellow': ['#8A6A00', '#F5D547'],
-  'rainbow-green': ['#15803D', '#6FD39A'],
-  'rainbow-blue': ['#1D63D8', '#7FB2FF'],
-  'rainbow-purple': ['#8B3FD1', '#CFA0FF'],
+  'rainbow-red': ['#DC2626', '#FF7A70'], // the seven are only for the loading star and its line
+  'rainbow-orange': ['#CC5500', '#FFA94D'],
+  'rainbow-yellow': ['#A07800', '#FFE04A'],
+  'rainbow-green': ['#16873F', '#5FD98A'],
+  'rainbow-blue': ['#1D74E0', '#5CB2FF'],
+  'rainbow-indigo': ['#4A3FD6', '#8F96FF'],
+  'rainbow-violet': ['#A32BD0', '#DD8CFF'],
   'gray-50': ['#E0E9E4', '#0B111D'], // the page
   'gray-100': ['#D3DED8', '#202B40'],
   'gray-200': ['#C5D2CB', '#2A364C'],

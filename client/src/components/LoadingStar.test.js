@@ -17,7 +17,19 @@ it("shows the logo's star, and says what is loading on the screen and to screen 
 
 it('stands still for people who ask for less motion', () => {
   const html = render({ message: 'Loading papers' });
-  expect(html.match(/[\w:-]*animate-[\w-]+/g)).toEqual(['motion-safe:animate-spin', 'motion-safe:animate-loading-line']);
+  expect(html.match(/[\w:-]*animate-[\w-]+/g)).toEqual([
+    'motion-safe:animate-spin',
+    'motion-safe:animate-loading-line',
+    'motion-safe:animate-rainbow',
+  ]);
+});
+
+it('has the seven rainbow colours, in order, in the star and in the line', () => {
+  const colours = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
+  const namesIn = (text) => [...text.matchAll(/--c-rainbow-(\w+)/g)].map(([, name]) => name);
+  expect(namesIn(render({ message: 'Loading papers' }))).toEqual(colours);
+  // The line ends with its first colour, so it flows without a jump.
+  expect(namesIn(readFileSync(new URL('../index.css', import.meta.url), 'utf8'))).toEqual([...colours, 'red']);
 });
 
 it('shows real progress when it is known', () => {
