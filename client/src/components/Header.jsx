@@ -3,6 +3,8 @@ import { Link, NavLink } from 'react-router';
 import { AccountMenu } from '@/components/AccountMenu';
 import { cn } from '@/lib/utils';
 
+import { BAR, Brand, TabName } from './TopBar';
+
 const LINKS = [
   { to: '/search', label: 'Search' },
   { to: '/upload', label: 'Upload' },
@@ -10,8 +12,8 @@ const LINKS = [
 ];
 
 /**
- * The top bar. On phones the name is in the exact middle and the page links are in BottomNav instead. Home has
- * its own top there; on wide screens its navy top continues right under this bar, in the same colour.
+ * The top bar. On phones it has the open tab's name in the exact middle, and the page links are in BottomNav instead.
+ * Home has its own top there; on wide screens its navy top continues right under this bar, in the same colour.
  */
 export function Header({ isHome = false }) {
   return (
@@ -21,12 +23,11 @@ export function Header({ isHome = false }) {
         isHome && 'max-md:hidden',
       )}
     >
-      {/* On phones: an empty column as wide as the account menu's, so the name can't be pushed off centre. */}
-      <div className="page-width grid grid-cols-[1fr_auto_1fr] items-center md:flex md:gap-x-6">
-        <Link to="/" className="col-start-2 flex h-14 shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
-          <img src="/icon.svg" alt="" className="size-9" />
-          PascoBooks
+      <div className={cn('page-width md:flex md:gap-x-6', BAR)}>
+        <Link to="/" className="flex h-14 max-w-full min-w-0 items-center justify-self-start md:shrink-0">
+          <Brand />
         </Link>
+        <TabName />
         <nav aria-label="Main" className="hidden md:flex">
           {LINKS.map(({ to, label }) => (
             <NavLink
@@ -38,7 +39,7 @@ export function Header({ isHome = false }) {
             </NavLink>
           ))}
         </nav>
-        <div className="justify-self-end md:ml-auto">
+        <div className="col-start-3 justify-self-end md:ml-auto">
           <AccountMenu />
         </div>
       </div>

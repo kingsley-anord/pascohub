@@ -1,15 +1,8 @@
-import { House, Search, SquarePlus, Trophy } from 'lucide-react';
 import { NavLink } from 'react-router';
 
 import { cn } from '@/lib/utils';
 
-// `isFilled`: the active icon is solid. The others would lose their shape.
-const LINKS = [
-  { to: '/', label: 'Home', icon: House, isFilled: true },
-  { to: '/search', label: 'Search', icon: Search },
-  { to: '/upload', label: 'Upload', icon: SquarePlus }, // guests log in first
-  { to: '/leaderboard', label: 'Leaders', icon: Trophy, isFilled: true },
-];
+import { TABS } from './tabs';
 
 /**
  * The main links on phones: a floating glass bar the page scrolls behind. It is sticky, so it stays in view but
@@ -19,7 +12,7 @@ export function BottomNav() {
   return (
     <nav aria-label="Main" className="floating-bar glass z-30 rounded-xl p-1 md:hidden">
       <ul className="flex">
-        {LINKS.map(({ to, label, icon: Icon, isFilled }) => (
+        {TABS.map(({ to, label, icon: Icon, isFilled }) => (
           <li key={label} className="min-w-0 flex-1">
             {/* gray-800 and primary-dark stay readable on the glass even over black. */}
             <NavLink

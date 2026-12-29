@@ -29,7 +29,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Guests see S-10 here first, until they sign in or choose to browse.
 - A navy top section with "Hi, <nickname>" (guests: "Welcome") and "Which paper are you looking for?". The search box
   sits half over its bottom edge. The same on phones and computers ([D-039](DECISIONS.md)).
-- Phones: the navy top has the logo and the account menu, and there is no header. From 768 px: the header has them, and
+- Phones: the navy top has the same bar as other pages (logo, "Home", account menu), and there is no header. From 768 px: the header has them, and
   the navy top continues under it in the same colour. The greeting is as wide as the search box and starts where it does.
 - The school picker as a round search box ([School search ranking](#school-search-ranking)).
 - Round shortcuts (school badges) for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which opens S-02 with
@@ -141,8 +141,10 @@ server, this can take up to a minute" (FR-SYS-05).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
 - Navigation: a top bar with the logo, Search, Upload, Leaderboard and the account menu. On phones it has the
-  logo and name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the
+  logo and name on the left, the open tab's name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the
   bottom: Home, Search, Upload, Leaders. Your own profile is in the account menu, not in the bar.
+- The name in the middle is the one the bottom bar marks (`components/tabs.js`). Other pages, like a paper or About, show none.
+  Screen readers skip it: each page keeps its one `h1`. The logo and the app's name are smaller on phones to make room.
 - Guests can open every link. Upload asks them to log in first, then opens.
 - Light or dark is the person's choice, or else the device's setting, also for the browser's and the phone's status bar
   ([DESIGN.md](DESIGN.md#colours)).

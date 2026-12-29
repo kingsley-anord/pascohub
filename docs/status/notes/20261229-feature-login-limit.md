@@ -8,4 +8,3 @@ Branch `feature/login-limit` · Issue: none (asked for by the lead) · Agent: Cl
 
 **Gotchas**
 - A server restart clears the counts. More than one server on Render would need a shared store.
-- D-047 and TC-56 are in the pull request for the tab name in the top bar (#45).
