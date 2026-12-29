@@ -16,7 +16,7 @@ function refuseOverLimit({ id }) {
   });
 }
 
-function checkFields({ school, code, title, year, semester, examType, level, lecturer }) {
+function checkFields({ school, code, title, year, semester, examType, level }) {
   const fields = {};
   const thisYear = new Date().getFullYear();
   if (!school) fields.schoolId = 'Pick a school from the list.';
@@ -28,10 +28,9 @@ function checkFields({ school, code, title, year, semester, examType, level, lec
   }
   if (!semester) fields.semester = 'Pick a semester.';
   if (!examType) fields.examType = 'Pick an exam type.';
-  if (level !== null && (level % 100 !== 0 || level < 100 || level > 900)) {
-    fields.level = 'Level must be 100, 200 and so on, up to 900.';
+  if (level !== null && ![100, 200, 300, 400].includes(level)) {
+    fields.level = 'Level must be 100, 200, 300 or 400.';
   }
-  if (lecturer.length > 100) fields.lecturer = 'Use at most 100 letters.';
   if (Object.keys(fields).length > 0) throw validationError(fields);
 }
 
@@ -56,7 +55,6 @@ export function uploadPaper(form) {
       semester: read('semester'),
       examType: read('examType'),
       level: read('level') ? Number(read('level')) : null,
-      lecturer: read('lecturer'),
     };
     refuseOverLimit(viewer);
     const problem = checkFiles(files);
@@ -73,7 +71,6 @@ export function uploadPaper(form) {
       semester: details.semester,
       examType: details.examType,
       level: details.level,
-      lecturer: details.lecturer || null,
       status: 'ACTIVE',
       viewCount: 0,
       voteCount: 0,

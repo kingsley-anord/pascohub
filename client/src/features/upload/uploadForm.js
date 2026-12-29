@@ -14,7 +14,7 @@ export function getYearOptions() {
   return toOptions(Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, index) => thisYear - index));
 }
 
-export const LEVEL_OPTIONS = toOptions([100, 200, 300, 400, 500, 600, 700, 800, 900]);
+export const LEVEL_OPTIONS = toOptions([100, 200, 300, 400]);
 
 export const EMPTY_FORM = {
   school: null,
@@ -24,7 +24,6 @@ export const EMPTY_FORM = {
   semester: '',
   examType: '',
   level: '',
-  lecturer: '',
   files: [],
   canShare: false,
 };
@@ -32,13 +31,12 @@ export const EMPTY_FORM = {
 export const uploadSchema = z
   .object({
     school: z.any().refine(Boolean, 'Pick a school from the list.'),
-    course: z.any().refine(Boolean, 'Pick a course from the list, or type its full code to add it.'),
+    course: z.any().refine(Boolean, 'Type the course code, like CSC 201.'),
     courseTitle: z.string().trim().max(150, 'Use at most 150 letters.'),
     year: z.string().min(1, 'Pick a year.'),
     semester: z.enum(Object.keys(SEMESTER_LABELS), 'Pick a semester.'),
     examType: z.enum(Object.keys(EXAM_TYPE_LABELS), 'Pick an exam type.'),
     level: z.string(),
-    lecturer: z.string().trim().max(100, 'Use at most 100 letters.'),
     files: z.array(z.any()).superRefine((files, context) => {
       const problem = checkFiles(files);
       if (problem) context.addIssue({ code: 'custom', message: problem.message });
@@ -53,7 +51,7 @@ export const uploadSchema = z
   });
 
 /** The multipart form the API expects (docs/04-data-contract.md, POST /papers). */
-export function toFormData({ school, course, courseTitle, year, semester, examType, level, lecturer, files }) {
+export function toFormData({ school, course, courseTitle, year, semester, examType, level, files }) {
   const form = new FormData();
   form.set('schoolId', school.id);
   form.set('courseCode', course.code);
@@ -62,7 +60,6 @@ export function toFormData({ school, course, courseTitle, year, semester, examTy
   form.set('semester', semester);
   form.set('examType', examType);
   if (level) form.set('level', level);
-  if (lecturer) form.set('lecturer', lecturer);
   files.forEach((file) => form.append('files[]', file));
   return form;
 }
@@ -75,7 +72,6 @@ const FIELD_NAMES = {
   semester: 'Semester',
   examType: 'Exam type',
   level: 'Level',
-  lecturer: 'Lecturer',
   files: 'Photos or PDF',
   canShare: 'The tick box',
 };

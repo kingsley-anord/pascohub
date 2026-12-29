@@ -61,8 +61,11 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Not found: hidden or missing papers show S-09's message.
 
 ### S-04 Upload
-- Fields in this order: school (picker), course code (autocomplete; a new code shows "New course" and asks
-  for the title), course title, year, semester, exam type, level (optional), lecturer (optional), files.
+- Fields in this order: school (picker), course code, course title, year, semester,
+  exam type, level (optional: 100 to 400), files.
+- Course code: suggests courses at that school. Any other full code shows "Add CSC205 as a new course", and the
+  person writes its title. Listed courses fill in the title themselves. The title field is always there, so nothing moves
+  under a tap. A code that was typed but not picked counts when the person leaves the field.
 - Files: pick up to 10 photos or one PDF. Show each file's name, size and a small preview; allow removing
   one. Large photos are made smaller, and HEIC turned into JPEG, as they are picked
   (`shrinkPhoto.js`, one at a time). Say so next to the field, with the 10 MB limit for a PDF.
@@ -147,16 +150,22 @@ The circle at the top right shows a person icon, the same for guests and signed-
 
 The picker loads all schools once (`GET /schools`, about 318 rows) and filters in the browser.
 
+On Upload and Search, tapping the empty field shows 20 well-known schools
+(`client/src/features/schools/wellKnownSchools.js`). The big search box on Home doesn't: it has shortcuts under it.
+There is no arrow in the field, and nothing to press: the list changes with each letter.
+
 1. **Normalise** the typed text and each school's name the same way: lowercase, remove dots, turn commas
    and dashes into spaces, collapse repeated spaces, trim. `K.N.U.S.T` becomes `knust`.
 2. **Rank** each school by the first rule it matches:
    1. the query equals its `shortName` or one of its `aliases`;
-   2. its name starts with the query;
-   3. any word in its name starts with the query;
-   4. its name contains the query.
-3. Within the same rank, sort by name. Show at most 8. Schools that match nothing are not shown.
+   2. its `shortName` or one of its `aliases` starts with the query;
+   3. its name starts with the query;
+   4. any word in its name starts with the query;
+   5. its name contains the query.
+3. Within the same rank, the well-known schools come first, then sort by name. Show every match, in a list that scrolls.
+   Schools that match nothing are not shown.
 4. If several schools share an alias, they are all shown in rank 1. Never pick one automatically.
-5. Show the short name next to the name when there is one.
+5. Show the short name next to the name when there is one (for the well-known schools it is in `wellKnownSchools.js`).
 6. Keyboard: up and down move, Enter picks, Escape closes. Picking sets the school's `id` and `slug`;
    typed text alone is never saved.
 
@@ -164,6 +173,7 @@ The picker loads all schools once (`GET /schools`, about 318 rows) and filters i
 | --- | --- |
 | `knust`, `K.N.U.S.T` | Kwame Nkrumah University of Science and Technology |
 | `ug`, `legon` | University of Ghana |
+| `kn`, `knu` | Kwame Nkrumah University of Science and Technology |
 | `gctu`, `gtuc` | Ghana Communication Technology University |
 | `cape` | Cape Coast Technical University (its name starts with `cape`), then the schools with a word starting with `cape`, by name |
 

@@ -47,6 +47,17 @@ export default function UploadPage() {
   const problems = submitCount > 0 && !isSubmitting ? describeProblems(errors) : null;
   useDraft(form, userId);
   const [school, course] = useWatch({ control, name: ['school', 'course'] });
+  const isListed = Boolean(course && !course.isNew);
+
+  /** A listed course brings its title. For a new one, a title that is already typed stays. */
+  function pickTitle(next) {
+    if (next && !next.isNew) {
+      setValue('courseTitle', next.title);
+      form.clearErrors('courseTitle');
+    } else if (isListed) {
+      setValue('courseTitle', '');
+    }
+  }
 
   async function submit(values) {
     setShareSent(0);
@@ -78,6 +89,7 @@ export default function UploadPage() {
                 onChange={(next) => {
                   field.onChange(next);
                   setValue('course', null); // a course belongs to one school
+                  setValue('courseTitle', '');
                 }}
               />
             )}
@@ -93,22 +105,21 @@ export default function UploadPage() {
                 allowNew
                 onChange={(next) => {
                   field.onChange(next);
-                  setValue('courseTitle', '');
+                  pickTitle(next);
                 }}
                 label="Course code"
                 error={errors.course?.message}
               />
             )}
           />
-          {course?.isNew && (
-            <Field
-              label="Course title"
-              hint={`${course.code} is new here. Write its title as on the paper.`}
-              error={errors.courseTitle?.message}
-            >
-              {(field) => <Input {...field} {...register('courseTitle')} />}
-            </Field>
-          )}
+          {/* Always here: if it came and went with the course, the fields below would move away under a tap. */}
+          <Field
+            label="Course title"
+            hint="Listed courses fill this in. For a new one, write the title as on the paper."
+            error={errors.courseTitle?.message}
+          >
+            {(field) => <Input {...field} {...register('courseTitle')} readOnly={isListed} className="read-only:bg-gray-100" />}
+          </Field>
 
           <div className="grid gap-5 md:grid-cols-2">
             <SelectField control={control} name="year" label="Year" options={getYearOptions()} placeholder="Pick a year" />
@@ -135,9 +146,6 @@ export default function UploadPage() {
               isOptional
             />
           </div>
-          <Field label="Lecturer" isOptional error={errors.lecturer?.message}>
-            {(field) => <Input {...field} {...register('lecturer')} autoComplete="off" />}
-          </Field>
 
           <Controller
             name="files"

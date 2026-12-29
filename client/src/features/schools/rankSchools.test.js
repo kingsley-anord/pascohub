@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import schools from '@/mocks/data/schools.json';
 
 import { normaliseSchoolText, rankSchools } from './rankSchools';
+import { describeSchool, pickWellKnown } from './wellKnownSchools';
 
 const namesFor = (text) => rankSchools(schools, text).map((school) => school.name);
 
@@ -34,7 +35,7 @@ describe('rankSchools', () => {
   });
 
   it('shows every school that shares an alias (TC-04)', () => {
-    expect(namesFor('ucc')).toEqual(['Unique Citizens College', 'University of Cape Coast']);
+    expect(namesFor('ucc')).toEqual(['University of Cape Coast', 'Unique Citizens College']);
   });
 
   it('puts a name that starts with the text before a word that does', () => {
@@ -54,9 +55,33 @@ describe('rankSchools', () => {
     expect(rankSchools(rows, 'abc').map((school) => school.name)).toEqual(['Zed University', 'Abc College']);
   });
 
-  it('shows at most 8, and nothing for empty or unknown text', () => {
-    expect(namesFor('u')).toHaveLength(8);
+  it.each([
+    ['kn', 'Kwame Nkrumah University of Science and Technology'],
+    ['knu', 'Kwame Nkrumah University of Science and Technology'],
+    ['gc', 'Ghana Communication Technology University'],
+    ['upsa', 'University of Professional Studies, Accra'],
+    ['gim', 'Ghana Institute of Management and Public Administration'],
+    ['ash', 'Ashesi University'],
+  ])('finds a school from the first letters of its short name or name: %j', (typed, expected) => {
+    expect(namesFor(typed)[0]).toBe(expected);
+  });
+
+  it('shows every match, not only the first few, and nothing for empty or unknown text', () => {
+    const many = Array.from({ length: 60 }, (_, index) => ({ name: `Sample College ${index}`, shortName: null, aliases: [], slug: `s${index}` }));
+    expect(rankSchools(many, 'sam')).toHaveLength(60);
     expect(namesFor('  ')).toEqual([]);
     expect(namesFor('zzz')).toEqual([]);
   });
+});
+
+it('has 20 well-known schools to start with, each with its short name', () => {
+  const labels = pickWellKnown(schools).map(describeSchool);
+  expect(labels).toHaveLength(20);
+  expect(labels.slice(0, 2)).toEqual([
+    'University of Ghana (UG)',
+    'Kwame Nkrumah University of Science and Technology (KNUST)',
+  ]);
+  expect(labels.at(-1)).toBe('Ashesi University');
+  expect(describeSchool({ name: 'Unique Citizens College', shortName: null, slug: 'x' })).toBe('Unique Citizens College');
+  expect(pickWellKnown([])).toEqual([]);
 });

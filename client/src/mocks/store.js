@@ -138,7 +138,6 @@ export function toPaperDetail(paper) {
   const viewer = getViewer();
   return {
     ...toPaperSummary(paper),
-    lecturer: paper.lecturer,
     status: paper.status,
     files: paper.files,
     viewer: viewer && {

@@ -28,26 +28,27 @@ entry, then update it here.
 | FR-SCH-03 | At seed time an acronym is built from the name, skipping the words of, and, the, for, in. "Kwame Nkrumah University of Science and Technology" gives `knust`. It is added to `aliases`. |
 | FR-SCH-04 | Extra aliases come from `server/prisma/data/school-aliases.json` and are merged at seed time (University of Ghana: `ug`, `legon`; GCTU: `gtuc`, its former name). |
 | FR-SCH-05 | `GET /schools` returns the full list once; the frontend filters it in the browser. |
-| FR-SCH-06 | Typing `knust`, `K.N.U.S.T`, `gctu`, `ug` or `legon` puts the right school first. Ranking rules: [05-frontend.md](05-frontend.md#school-search-ranking). |
+| FR-SCH-06 | Typing `knust`, `K.N.U.S.T`, `gctu`, `ug` or `legon` puts the right school first. The first 2 or 3 letters of a name or short name are enough to show a school. Ranking rules: [05-frontend.md](05-frontend.md#school-search-ranking). |
 | FR-SCH-07 | If two schools share an alias, both are shown. The app never picks one by itself. |
-| FR-SCH-08 | The school field is a pick-from-list autocomplete. Free text is never saved. |
+| FR-SCH-08 | The school field is a pick-from-list autocomplete. Free text is never saved. On Upload and Search, tapping it shows 20 well-known schools before anything is typed. |
 
 ## Courses
 
 | ID | Rule |
 | --- | --- |
-| FR-CRS-01 | Course codes are normalised on save: uppercase, spaces and dashes removed. `csc 201`, `CSC-201` and `CSC201` all become `CSC201`. |
+| FR-CRS-01 | Course codes are normalised on save: uppercase, spaces and dashes of any length removed. `csc 201`, `CSC-201` and `CSC201` all become `CSC201`. |
 | FR-CRS-02 | A course belongs to one school. The same code at two schools is two courses. |
 | FR-CRS-03 | A course is created the first time someone uploads under a new code at that school. Later uploads keep the first title (provisional). |
 | FR-CRS-04 | Course autocomplete matches the code and the title, for one school. |
 | FR-CRS-05 | A normalised code is 4 to 12 letters and digits (provisional). |
+| FR-CRS-06 | Any signed-in person can add a course: typing a code that isn't listed offers it as a new course and asks for the title. |
 
 ## Uploads
 
 | ID | Rule |
 | --- | --- |
-| FR-UPL-01 | Only signed-in users upload. Fields: school, course code, course title, year, semester, exam type; optional level and lecturer. |
-| FR-UPL-02 | Year is from 2000 to the current year; level is a multiple of 100 from 100 to 900 (both provisional). |
+| FR-UPL-01 | Only signed-in users upload. Fields: school, course code, course title, year, semester, exam type; optional level. There is no lecturer field ([D-038](DECISIONS.md)). |
+| FR-UPL-02 | Year is from 2000 to the current year; level is 100, 200, 300 or 400 ([D-038](DECISIONS.md)). Older papers with another level still show it. |
 | FR-UPL-03 | Files: up to 10 images, or exactly one PDF. Never a mix. At least one file. |
 | FR-UPL-04 | Each file is at most 10 MB. Allowed types: JPEG, PNG, WebP, PDF, checked from the file's content with `file-type`, not from its name or the browser's mimetype. |
 | FR-UPL-05 | HEIC photos (iPhone default) become JPEG in the browser where it can read them. Otherwise they are rejected with a clear message telling the person how to send JPEG instead. The server never accepts HEIC. |

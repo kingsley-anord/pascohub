@@ -42,7 +42,6 @@ export function PaperDetails({ paper, onHidden }) {
             <Detail label="Semester">{SEMESTER_LABELS[paper.semester]}</Detail>
             <Detail label="Exam type">{EXAM_TYPE_LABELS[paper.examType]}</Detail>
             {paper.level && <Detail label="Level">{paper.level}</Detail>}
-            {paper.lecturer && <Detail label="Lecturer">{paper.lecturer}</Detail>}
             <Detail label="Uploader">
               <Link to={`/u/${uploader.nickname}`} className="font-semibold text-brand underline underline-offset-4">
                 {uploader.nickname}

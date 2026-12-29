@@ -55,6 +55,9 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-41 | D-037 | On a phone that was signed in before the rename, and with the app installed, open it and accept the update | Still signed in; every screen says PascoBooks. The name under the icon can take some days to change | [ ] |
 | TC-42 | FR-SYS-07 | On Android Chrome and iPhone Safari, open the menu at the top right and choose Install app; then open the installed app and its menu | Chrome asks to install or the steps show; the iPhone steps match the phone. The installed app has no Install app row | [ ] |
 | TC-43 | FR-SYS-07 | On a phone as a guest: tap Upload and log in; log out from the menu; open `/profile` and log in | Upload, then your own profile, opens after logging in. The bottom bar has Home, Search, Upload and Leaders | [ ] |
+| TC-44 | FR-SCH-06, FR-SCH-08 | On a phone, open Upload and tap School; scroll the list; then type `knu`, and the first 3 letters of a small college | 20 well-known schools show and scroll, with no arrow in the field. KNUST, then the college, show without pressing anything | [ ] |
+| TC-45 | FR-CRS-06 | On Upload, type a code that isn't listed, like `ABC 199`, and go to the next field; add a title and upload | The code stays, the title can be typed, the paper is saved under `ABC199`, and the next person sees the course in the list | [ ] |
+| TC-46 | FR-UPL-02 | Open an older paper with a lecturer, and one with a level over 400 | Both open. No lecturer is shown; the level is | [ ] |
 
 ## Smoke test for the demo
 

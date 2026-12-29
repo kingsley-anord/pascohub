@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 
 import { checkFiles, getAcceptedTypes } from './checkFiles';
 import { readDraft, saveDraft } from './draft';
-import { describeProblems, EMPTY_FORM, toFormData, uploadSchema } from './uploadForm';
+import { describeProblems, EMPTY_FORM, LEVEL_OPTIONS, toFormData, uploadSchema } from './uploadForm';
 
 const photo = new File(['x'], 'page.jpg', { type: 'image/jpeg' });
 const GOOD = {
@@ -41,6 +41,14 @@ it('sends what the API expects, and leaves empty optional fields out', () => {
   expect([form.get('schoolId'), form.get('courseTitle')]).toEqual(['6', 'Project Work']);
   const known = { ...GOOD, course: { id: 1, code: 'CSM281', title: 'Networks' }, courseTitle: 'typed before' };
   expect(toFormData(known).get('courseTitle')).toBe('Networks');
+});
+
+it('has levels 100 to 400, all four exam types and no lecturer', () => {
+  expect(LEVEL_OPTIONS.map(([value]) => value)).toEqual(['100', '200', '300', '400']);
+  for (const examType of ['MIDSEM', 'END_OF_SEM', 'RESIT', 'OTHER']) {
+    expect(uploadSchema.safeParse({ ...GOOD, examType }).success).toBe(true);
+  }
+  expect(EMPTY_FORM).not.toHaveProperty('lecturer');
 });
 
 it('knows HEIC and PDF files by name when the phone gives no type', () => {

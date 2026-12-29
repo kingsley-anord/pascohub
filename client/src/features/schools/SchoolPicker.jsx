@@ -6,11 +6,10 @@ import { useRequest } from '@/lib/useRequest';
 
 import { getSchools } from './api';
 import { rankSchools } from './rankSchools';
-
-const labelOf = ({ name, shortName }) => (shortName ? `${name} (${shortName})` : name);
+import { describeSchool, pickWellKnown } from './wellKnownSchools';
 
 /**
- * Picks one school from the list. `value` is a School or null; `onChange` gets a School or null.
+ * Picks one school from the list: 20 well-known ones before anyone types, then every school that matches. `value` is a School or null; `onChange` gets a School or null.
  * Typed text alone is never a value (FR-SCH-08): leaving the box without picking shows a message, unless
  * `isRequired` is false. `isSearch` is the big search box on Home, with its label for screen readers only.
  */
@@ -19,6 +18,8 @@ export function SchoolPicker({ value, onChange, label = 'School', error, isRequi
   const [hasLeft, setHasLeft] = useState(false);
   const { data, error: loadError, isLoading, retry } = useRequest('schools', getSchools);
 
+  const schools = data?.items ?? [];
+  const isUntouched = text.trim() === '' && !isSearch; // Home has its own shortcuts under the box
   const isUnpicked = isRequired && hasLeft && !value && text.trim() !== '';
 
   return (
@@ -27,21 +28,22 @@ export function SchoolPicker({ value, onChange, label = 'School', error, isRequi
         <Combobox
           {...control}
           {...props}
-          placeholder={isSearch ? 'Find your school' : 'Type a name, like KNUST'}
+          placeholder={isSearch ? 'Find your school' : 'Tap or type a name'}
           isSearch={isSearch}
-          text={value ? labelOf(value) : text}
+          text={value ? describeSchool(value) : text}
           onTextChange={(next) => {
-            setText(next);
+            const isDeleting = value && describeSchool(value).startsWith(next);
+            setText(isDeleting ? '' : next); // one press on delete clears a picked school and shows the list
             setHasLeft(false);
             if (value) onChange(null);
           }}
-          items={rankSchools(data?.items ?? [], text)}
+          items={isUntouched ? pickWellKnown(schools) : rankSchools(schools, text)}
           onPick={(school) => {
             onChange(school);
             setText('');
           }}
           getKey={(school) => school.id}
-          renderItem={labelOf}
+          renderItem={describeSchool}
           isPicked={Boolean(value)}
           isLoading={isLoading}
           error={loadError}

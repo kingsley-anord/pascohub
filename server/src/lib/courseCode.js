@@ -1,6 +1,7 @@
 /** `csc 201`, `CSC-201` and `CSC201` all become `CSC201` (FR-CRS-01). The client has the same rule. */
 export function normaliseCourseCode(text) {
-  return text.toUpperCase().replace(/[\s-]+/g, '');
+  // Phones can turn a dash into a longer one, hence the range.
+  return text.toUpperCase().replace(/[\s\-\u2010-\u2015]+/g, '');
 }
 
 /** 4 to 12 letters and digits (FR-CRS-05). Expects a normalised code. */

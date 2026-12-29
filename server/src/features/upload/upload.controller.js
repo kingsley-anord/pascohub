@@ -5,7 +5,7 @@ import { validate } from '../../lib/validate.js';
 import * as service from './upload.service.js';
 
 const MAX_ID = 2_147_483_647; // the largest whole number the database column holds
-const LEVELS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+const LEVELS = [100, 200, 300, 400];
 
 const paperBody = z.object({
   schoolId: z.coerce.number('Pick a school from the list.').int().min(1).max(MAX_ID),
@@ -19,9 +19,8 @@ const paperBody = z.object({
   semester,
   examType: z.enum(['MIDSEM', 'END_OF_SEM', 'RESIT', 'OTHER'], 'Pick an exam type.'),
   level: optional(
-    z.coerce.number().refine((level) => LEVELS.includes(level), 'Level must be 100, 200 and so on, up to 900.'),
+    z.coerce.number().refine((level) => LEVELS.includes(level), 'Level must be 100, 200, 300 or 400.'),
   ),
-  lecturer: optional(z.string('Enter one name.').trim().max(100, 'Use at most 100 letters.')),
 });
 
 /** Before the files are read, so a refused upload costs nothing. */

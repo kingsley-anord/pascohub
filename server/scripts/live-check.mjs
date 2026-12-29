@@ -100,7 +100,7 @@ try {
   const [a, b, c, d] = [await signUp('a'), await signUp('b'), await signUp('c'), await signUp('d')];
 
   // --- Upload (B-06, B-07) ---
-  const first = await upload(a.token, [sideways, png], { courseCode: `${COURSE.slice(0, 3).toLowerCase()} ${COURSE.slice(3)}`, level: 200, lecturer: 'Dr. Sample' });
+  const first = await upload(a.token, [sideways, png], { courseCode: `${COURSE.slice(0, 3).toLowerCase()} ${COURSE.slice(3)}`, level: 200 });
   check('upload 2 photos: 201', first.status, 201);
   const paper = first.body.paper;
   check('  course code tidied up', paper.course, { code: COURSE, title: 'Sample Course' });

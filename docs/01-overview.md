@@ -33,7 +33,7 @@ Full access rules: [03-roles-permissions.md](03-roles-permissions.md).
 
 1. A student signs up with an email, a password and a unique nickname.
 2. They upload a paper: school, course code, course title, year, semester, exam type, and optionally
-   level and lecturer, plus up to 10 photos or one PDF.
+   level, plus up to 10 photos or one PDF.
 3. Another student searches: picks the school, then the course, then filters by year and semester.
 4. They open the paper. Their view (once a day) and their upvote earn the uploader stars.
 5. If 3 different students report a paper, it is hidden until an admin restores it.

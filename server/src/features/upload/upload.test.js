@@ -35,7 +35,6 @@ const DETAILS = {
   semester: 'FIRST',
   examType: 'MIDSEM',
   level: '',
-  lecturer: '',
 };
 const PDF = Buffer.from('%PDF-1.4 sample');
 const HEIC = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypheic\0\0\0\0mif1heic')]);
@@ -128,7 +127,7 @@ describe('POST /papers', () => {
       data: [{ schoolId: 7, code: 'CSC201', title: 'Data Structures' }],
       skipDuplicates: true,
     });
-    expect(savedPaper).toMatchObject({ uploaderId: 'u1', courseId: 40, year: 2024, level: undefined, lecturer: undefined });
+    expect(savedPaper).toMatchObject({ uploaderId: 'u1', courseId: 40, year: 2024, level: undefined });
     expect(savedPaper.files.create.map(({ order }) => order)).toEqual([1, 2]);
     expect(savedPaper.files.create[0].thumbUrl).toMatch(/_thumb$/);
     expect(uploadFile).toHaveBeenCalledTimes(4);
@@ -168,9 +167,18 @@ describe('POST /papers', () => {
     [{ semester: 'FOURTH' }, 'semester'],
     [{ examType: '' }, 'examType'],
     [{ level: 250 }, 'level'],
+    [{ level: 500 }, 'level'],
   ])('refuses %j', async (changes, field) => {
     const { status, body } = await upload({ changes });
     expect([status, body.error.code, Object.keys(body.error.fields)]).toEqual([400, 'VALIDATION_ERROR', [field]]);
+  });
+
+  it('takes levels 100 to 400, and ignores the lecturer an old version of the app may send', async () => {
+    for (const level of [100, 200, 300, 400]) {
+      expect((await upload({ changes: { level, lecturer: 'Dr. Sample' } })).status).toBe(201);
+      expect(savedPaper.level).toBe(level);
+      expect(savedPaper).not.toHaveProperty('lecturer');
+    }
   });
 
   it('refuses an unknown school, an unknown file field and a guest', async () => {

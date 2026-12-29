@@ -184,12 +184,13 @@ UTC. "Signed in" means the request has `Authorization: Bearer <token>`.
   "voteCount": 12, "viewCount": 40, "createdAt": "2026-01-12T10:30:00.000Z" }
 
 // PaperDetail: PaperSummary plus
-{ "lecturer": "Dr. A. Mensah",         // or null; never a student's name
-  "status": "ACTIVE",
+{ "status": "ACTIVE",
   "files": [ { "id": "ckx3...", "url": "https://...", "thumbUrl": "https://...",
                "mimeType": "image/webp", "order": 1 } ],
   "viewer": { "hasVoted": false, "hasReported": false, "isOwner": false } }  // null for guests
 ```
+
+`Paper.lecturer` stays in the database, but the API doesn't take or send it any more ([D-038](DECISIONS.md)).
 
 Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD` "3rd semester";
 `MIDSEM` "Mid-semester", `END_OF_SEM` "End of semester", `RESIT` "Resit", `OTHER` "Other".
@@ -206,7 +207,7 @@ Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD
 | `GET /papers?school=&course=&year=&semester=&sort=&page=` | none | `school`: slug (optional: without one, papers from every school); `course`: code; `sort`: `newest` (default) or `top`; `page`: from 1 | `200 { "items": [PaperSummary], "page", "pageSize": 20, "total" }` (active papers only) |
 | `GET /papers/:id` | optional | | `200 { "paper": PaperDetail }` |
 | `POST /papers/:id/view` | signed in | | `200 { "counted": true, "viewCount" }` (`counted: false` for a repeat or own view) |
-| `POST /papers` | signed in | multipart: `schoolId`, `courseCode`, `courseTitle`, `year`, `semester`, `examType`, `level`?, `lecturer`?, `files[]` | `201 { "paper": PaperDetail }` |
+| `POST /papers` | signed in | multipart: `schoolId`, `courseCode`, `courseTitle`, `year`, `semester`, `examType`, `level`? (100 to 400), `files[]` | `201 { "paper": PaperDetail }` |
 | `DELETE /papers/:id` | owner or admin | | `204`, no body |
 | `POST /papers/:id/vote` | signed in | | `200 { "voted": true, "voteCount" }` (`voted: false` after removing) |
 | `POST /papers/:id/report` | signed in | `{ "reason", "note"? }` (see "Report reasons") | `200 { "reported": true, "hidden": false }` |

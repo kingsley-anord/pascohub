@@ -28,7 +28,6 @@ const summaryFields = {
 const detailFields = {
   ...summaryFields,
   uploaderId: true, // to work out isOwner; not returned
-  lecturer: true,
   status: true,
   files: {
     select: { id: true, url: true, thumbUrl: true, mimeType: true, order: true },
@@ -130,7 +129,6 @@ export async function getPaper(id, user) {
   if (!paper || (paper.status === 'HIDDEN' && !isOwnerOrAdmin(paper, user))) throw paperNotFound();
   return {
     ...toPaperSummary(paper),
-    lecturer: paper.lecturer,
     status: paper.status,
     files: paper.files,
     viewer: user ? await getViewerBlock(paper, user) : null,

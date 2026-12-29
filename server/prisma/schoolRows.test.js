@@ -3,6 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { POPULAR_SCHOOLS } from '../../client/src/features/home/popularSchoolList.js';
+import { rankSchools } from '../../client/src/features/schools/rankSchools.js';
+import { WELL_KNOWN_SCHOOLS } from '../../client/src/features/schools/wellKnownSchools.js';
 import { buildSchoolRows, makeAcronym, makeSlug } from './schoolRows.js';
 
 const readJson = (name) => JSON.parse(readFileSync(new URL(`./data/${name}`, import.meta.url), 'utf8'));
@@ -44,6 +46,21 @@ describe('the real list', () => {
       const school = rows.find((row) => row.slug === slug);
       expect(school?.name).toBe(name);
       expect(school.aliases).toContain(label.toLowerCase());
+    }
+  });
+
+  it('has the 20 well-known schools of the school field, and typing their short names finds them', () => {
+    expect(new Set(WELL_KNOWN_SCHOOLS.map(([, slug]) => slug)).size).toBe(20);
+    for (const [shortName, slug] of WELL_KNOWN_SCHOOLS) {
+      const school = rows.find((row) => row.slug === slug);
+      const words = [...school.aliases, school.name.toLowerCase()];
+      expect(words.some((word) => word.startsWith(shortName.toLowerCase()))).toBe(true);
+    }
+  });
+
+  it('shows every school from the first 3 letters of its name, or of a short name', () => {
+    for (const row of rows) {
+      for (const word of [row.name, ...row.aliases]) expect(rankSchools(rows, word.slice(0, 3))).toContain(row);
     }
   });
 

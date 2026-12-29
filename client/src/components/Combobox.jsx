@@ -1,4 +1,4 @@
-import { Check, ChevronDown, LoaderCircle, Search } from 'lucide-react';
+import { Check, LoaderCircle, Search } from 'lucide-react';
 import { useId, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -30,7 +30,7 @@ export function Combobox({
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const hasContent = text.trim() !== '' || items.length > 0 || error !== null;
+  const hasContent = text.trim() !== '' || items.length > 0 || error !== null || (isLoading && !isSearch);
   const isListShown = isOpen && !isPicked && hasContent;
   const active = Math.min(activeIndex, items.length - 1);
   const hasOptions = isListShown && !isLoading && !error && items.length > 0;
@@ -83,7 +83,12 @@ export function Combobox({
           setActiveIndex(0);
         }}
         onFocus={() => setIsOpen(true)}
-        onClick={() => setIsOpen(true)}
+        onClick={(event) => {
+          setIsOpen(true);
+          // So typing replaces what was picked. Empty: a fast tap after another counts as a double-click, and Chrome
+          // then takes no typing until the cursor is put back.
+          if (isPicked || text === '') event.target.select();
+        }}
         onBlur={(event) => {
           setIsOpen(false);
           onBlur?.(event);
@@ -91,14 +96,12 @@ export function Combobox({
         onKeyDown={handleKeyDown}
       />
       <span
-        className={cn('pointer-events-none absolute', isSearch ? 'top-4 left-5 text-brand' : 'top-3 right-3 text-gray-500')}
+        className={cn('pointer-events-none absolute', isSearch ? 'top-4 left-5 text-brand' : 'top-3 right-3')}
       >
         {isSearch ? (
           <Search className="size-6" aria-hidden="true" />
-        ) : isPicked ? (
-          <Check className="size-5 text-success" aria-hidden="true" />
         ) : (
-          <ChevronDown className="size-5" aria-hidden="true" />
+          isPicked && <Check className="size-5 text-success" aria-hidden="true" />
         )}
       </span>
 
