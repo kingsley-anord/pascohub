@@ -19,6 +19,7 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 | S-09 | Not found | any other path | everyone | none |
 | S-10 | Welcome | `/`, in place of S-01 | guests who haven't chosen to browse | `POST /auth/login` |
 | S-11 | Free textbooks | `/books` | everyone | none (`libraries.js`) |
+| S-12 | About | `/about` | everyone | none |
 
 Every screen has a loading state (a skeleton shaped like the real content), an empty state (says what is
 missing and what to do next) and an error state (the API's `message` and a "Try again" button).
@@ -26,7 +27,7 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-01 Home
 - Guests see S-10 here first, until they sign in or choose to browse.
-- Phones: a navy top section in place of the header, with the logo, the profile circle, "Hi, <nickname>" (guests:
+- Phones: a navy top section in place of the header, with the logo, the account menu, "Hi, <nickname>" (guests:
   "Welcome") and "Which paper are you looking for?". The search box sits half over its bottom edge.
 - From 768 px: the header, then a small greeting over the headline "Find your past papers".
 - The school picker as a round search box ([School search ranking](#school-search-ranking)).
@@ -104,6 +105,10 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Everything comes from `client/src/features/books/libraries.js`. To add a library or a subject, change only that file and
   follow the rules at its top.
 
+### S-12 About
+- What the app is, how to use it in 3 steps, the rule to upload only papers you may share, and that it is a student team
+  project. Never add team members' names or contact details. The account menu opens it.
+
 ### S-09 Not found
 - "We can't find that page or paper" and a button back to Home.
 
@@ -122,10 +127,19 @@ server, this can take up to a minute" (FR-SYS-05).
 - Tap targets at least 44 px high; inputs at least 16 px text (stops phones zooming in).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
-- Navigation: a top bar with the logo, Search, Upload, Leaderboard, and Log in or the nickname with Log out. On
-  phones it has the logo and name in the exact middle and a profile circle on the right (guests: log in), and the links
-  move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile.
+- Navigation: a top bar with the logo, Search, Upload, Leaderboard and the account menu. On phones it has the
+  logo and name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile.
 - Light or dark follows the device, also for the browser's and the phone's status bar ([DESIGN.md](DESIGN.md#colours)).
+
+## Account menu
+
+The circle at the top right shows the nickname's first letter, or a person icon for guests (FR-SYS-07).
+
+- Signed in: the nickname, then My profile, About, Install app, Share app, Log out.
+- Guests: Log in, About, Install app, Share app.
+- Install app opens the browser's own question where there is one (Chrome, Edge). Otherwise it shows the steps for Android
+  Chrome and iPhone Safari. It is hidden when the app is open as an app, and in a Chrome or Edge tab once it is installed.
+  Safari can't tell a tab that the app is installed, so there it stays.
 
 ## School search ranking
 

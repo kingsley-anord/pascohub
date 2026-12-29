@@ -1,7 +1,6 @@
 import { Link, NavLink } from 'react-router';
 
-import { AccountLink } from '@/features/auth/AccountLink';
-import { ProfileCircle } from '@/features/auth/ProfileCircle';
+import { AccountMenu } from '@/components/AccountMenu';
 import { cn } from '@/lib/utils';
 
 const LINKS = [
@@ -19,7 +18,7 @@ export function Header({ isHome = false }) {
         isHome && 'max-md:hidden',
       )}
     >
-      {/* On phones: an empty column as wide as the profile's, so the name can't be pushed off centre. */}
+      {/* On phones: an empty column as wide as the account menu's, so the name can't be pushed off centre. */}
       <div className="page-width grid grid-cols-[1fr_auto_1fr] items-center md:flex md:gap-x-6">
         <Link to="/" className="col-start-2 flex h-14 shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
           <img src="/icon.svg" alt="" className="size-9" />
@@ -36,12 +35,8 @@ export function Header({ isHome = false }) {
             </NavLink>
           ))}
         </nav>
-        <div className="justify-self-end md:hidden">
-          <ProfileCircle />
-        </div>
-        {/* Takes the space that is left, so a long nickname is cut short instead of adding a row. */}
-        <div className="hidden min-w-0 flex-1 basis-0 justify-end md:flex">
-          <AccountLink />
+        <div className="justify-self-end md:ml-auto">
+          <AccountMenu />
         </div>
       </div>
     </header>

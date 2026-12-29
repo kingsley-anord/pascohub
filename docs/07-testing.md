@@ -53,6 +53,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-39 | FR-UPL-14 | Press Upload with fields missing; then fill all in and press it in flight mode | The message is next to the button and the first problem is shown; then "You're offline", with everything still filled in | [ ] |
 | TC-40 | FR-BOOK-01, FR-BOOK-02 | As a guest, open "Free textbooks" from Home and tap every link | Each opens the right subject on the library's own website, in a new tab | [ ] |
 | TC-41 | D-037 | On a phone that was signed in before the rename, and with the app installed, open it and accept the update | Still signed in; every screen says PascoBooks. The name under the icon can take some days to change | [ ] |
+| TC-42 | FR-SYS-07 | On Android Chrome and iPhone Safari, open the menu at the top right and choose Install app; then open the installed app and its menu | Chrome asks to install or the steps show; the iPhone steps match the phone. The installed app has no Install app row | [ ] |
 
 ## Smoke test for the demo
 

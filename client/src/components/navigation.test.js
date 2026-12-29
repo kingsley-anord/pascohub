@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest';
 
 import { useSession } from '@/features/auth/session';
 
+import { getMenuItems } from './accountMenuItems';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
 
@@ -55,12 +56,20 @@ it('shows the icon and the name in the header, next to the links', () => {
     ['Search', '/search', true],
     ['Upload', '/upload', false],
     ['Leaderboard', '/leaderboard', false],
-    ['Log in', '/login', false], // the circle on phones
-    ['Log in', '/login', false], // wide screens
   ]);
 });
 
-it('opens your own page from the circle on phones', () => {
-  const [, ...links] = readLinks(render(Header, '/search', KOFI));
-  expect(links).toContainEqual(['KYour profile', '/u/kofi_codes', false]);
+it('has the account menu on the right: a letter for a signed-in person, a person icon for guests', () => {
+  const readMenu = (session) => render(Header, '/search', session).match(/<button[^>]*aria-haspopup="menu".*?<\/button>/)[0];
+  expect(readMenu(KOFI)).toMatch(/>K<\/span>.*Account menu/);
+  expect(readMenu(GUEST)).toMatch(/<svg.*Account menu/);
+});
+
+it('has the right rows in the account menu', () => {
+  const labels = (options) => getMenuItems(options).map(({ label }) => label);
+  const { user } = KOFI;
+  expect(labels({ user, isInstalled: false })).toEqual(['My profile', 'About', 'Install app', 'Share app', 'Log out']);
+  expect(labels({ isInstalled: false })).toEqual(['Log in', 'About', 'Install app', 'Share app']);
+  expect(labels({ user, isInstalled: true })).not.toContain('Install app');
+  expect(getMenuItems({ user })[0].to).toBe('/u/kofi_codes');
 });

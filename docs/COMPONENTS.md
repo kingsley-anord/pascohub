@@ -23,6 +23,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `Checkbox`, `Label` | `checkbox`, `label` | Usually through `CheckboxField` and `Field` |
 | `Card` and its parts | `card` | A white box with a border |
 | `Dialog` and its parts | `dialog` | Confirming something, or a short form |
+| `DropdownMenu` and its parts | `dropdown-menu` | A short list of actions behind a button |
 | `Skeleton` | `skeleton` | A grey block shaped like what is loading |
 | `Toaster` | `toaster` | Already in the Layout. Call `toast.success('...')` or `toast.error('...')` from `sonner` |
 
@@ -31,6 +32,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | Component | Use it for |
 | --- | --- |
 | `Layout`, `Header`, `BottomNav` | Around every page already. Don't add them to a screen. |
+| `AccountMenu`, `InstallSteps` | The circle at the top right and its menu. In the header already. The rows are in `accountMenuItems.js`. |
 | `PageHeader` | The title at the top of a page. Also sets the browser tab's title. |
 | `Field` | Label, control, hint and error message, linked for screen readers |
 | `PasswordInput` | An `Input` for a password, with a show/hide button. Goes inside a `Field` |
