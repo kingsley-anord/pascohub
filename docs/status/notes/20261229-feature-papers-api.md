@@ -7,6 +7,7 @@ Branch `feature/papers-api` · Issue #None (the lead approved B-06 to B-09 as on
 - `POST /papers/:id/view` and `/vote` move the counts and the uploader's stars together.
 - New packages: multer, file-type, sharp, cloudinary. Run `npm install` in `server/`.
 - The four Cloudinary settings are now required: the server stops at start and names a missing one.
+- `node scripts/live-check.mjs` in `server/` checks all of this on your own Neon and Cloudinary, then cleans up.
 
 **Gotchas**
 - A thumbnail's Cloudinary key is the page's `storageKey` plus `_thumb`. B-11 must delete both.
