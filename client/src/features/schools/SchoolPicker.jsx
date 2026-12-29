@@ -6,6 +6,7 @@ import { useRequest } from '@/lib/useRequest';
 
 import { getSchools } from './api';
 import { rankSchools } from './rankSchools';
+import { SchoolBadge } from './SchoolBadge';
 import { describeSchool, pickWellKnown } from './wellKnownSchools';
 
 /**
@@ -43,7 +44,7 @@ export function SchoolPicker({ value, onChange, label = 'School', error, isRequi
             setText('');
           }}
           getKey={(school) => school.id}
-          renderItem={describeSchool}
+          renderItem={(school) => <SchoolOption school={school} />}
           isPicked={Boolean(value)}
           isLoading={isLoading}
           error={loadError}
@@ -56,5 +57,14 @@ export function SchoolPicker({ value, onChange, label = 'School', error, isRequi
         />
       )}
     </Field>
+  );
+}
+
+function SchoolOption({ school }) {
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      <SchoolBadge school={school} />
+      <span className="min-w-0">{describeSchool(school)}</span>
+    </span>
   );
 }

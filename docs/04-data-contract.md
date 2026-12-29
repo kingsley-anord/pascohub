@@ -192,7 +192,8 @@ UTC. "Signed in" means the request has `Authorization: Bearer <token>`.
 
 `Paper.lecturer` stays in the database, but the API doesn't take or send it any more ([D-038](DECISIONS.md)).
 
-Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD` "3rd semester";
+Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD` "3rd semester"
+(older papers only: new uploads take `FIRST` or `SECOND`, [D-040](DECISIONS.md));
 `MIDSEM` "Mid-semester", `END_OF_SEM` "End of semester", `RESIT` "Resit", `OTHER` "Other".
 
 ### Routes

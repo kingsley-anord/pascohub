@@ -4,7 +4,7 @@ import { Field } from '@/components/Field';
 import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
-import { SEMESTER_LABELS } from '@/lib/labels';
+import { SEMESTER_OPTIONS } from '@/lib/labels';
 
 import { getYears } from './searchParams';
 
@@ -28,7 +28,7 @@ export function SearchFilters({ filters, papers, onChange }) {
         className="col-span-3 md:col-span-1"
         label="Semester"
         value={filters.semester}
-        options={Object.entries(SEMESTER_LABELS)}
+        options={SEMESTER_OPTIONS}
         onChange={(semester) => onChange({ semester })}
       />
     </Card>

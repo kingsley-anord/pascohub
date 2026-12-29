@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { courseCode, optional, semester, year } from '../../lib/paperFields.js';
+import { courseCode, optional, year } from '../../lib/paperFields.js';
 import { validate } from '../../lib/validate.js';
 import * as service from './upload.service.js';
 
@@ -16,7 +16,7 @@ const paperBody = z.object({
     .min(1, 'Enter the course title.')
     .max(150, 'Use at most 150 letters.'),
   year,
-  semester,
+  semester: z.enum(['FIRST', 'SECOND'], 'Pick a semester.'), // older papers can have THIRD (D-040)
   examType: z.enum(['MIDSEM', 'END_OF_SEM', 'RESIT', 'OTHER'], 'Pick an exam type.'),
   level: optional(
     z.coerce.number().refine((level) => LEVELS.includes(level), 'Level must be 100, 200, 300 or 400.'),

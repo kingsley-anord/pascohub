@@ -10,7 +10,7 @@ export default defineConfig([
     files: ['**/*.{js,jsx}'],
     extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: {
-      globals: globals.browser,
+      globals: { ...globals.browser, __SCHOOL_LOGOS__: 'readonly' }, // made in vite.config.js
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },

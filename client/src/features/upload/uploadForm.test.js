@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 
+import { SEMESTER_LABELS, SEMESTER_OPTIONS } from '@/lib/labels';
+
 import { checkFiles, getAcceptedTypes } from './checkFiles';
 import { readDraft, saveDraft } from './draft';
 import { describeProblems, EMPTY_FORM, LEVEL_OPTIONS, toFormData, uploadSchema } from './uploadForm';
@@ -41,6 +43,12 @@ it('sends what the API expects, and leaves empty optional fields out', () => {
   expect([form.get('schoolId'), form.get('courseTitle')]).toEqual(['6', 'Project Work']);
   const known = { ...GOOD, course: { id: 1, code: 'CSM281', title: 'Networks' }, courseTitle: 'typed before' };
   expect(toFormData(known).get('courseTitle')).toBe('Networks');
+});
+
+it('offers only the 1st and 2nd semester, but can still name a 3rd (D-040)', () => {
+  expect(SEMESTER_OPTIONS).toEqual([['FIRST', '1st semester'], ['SECOND', '2nd semester']]);
+  expect(problemsOf({ ...GOOD, semester: 'THIRD' })).toEqual({ semester: 'Pick a semester.' });
+  expect(SEMESTER_LABELS.THIRD).toBe('3rd semester');
 });
 
 it('has levels 100 to 400, all four exam types and no lecturer', () => {

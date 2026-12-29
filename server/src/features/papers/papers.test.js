@@ -80,6 +80,7 @@ describe('GET /papers', () => {
 
   it('treats empty filters as not given and sorts by newest', async () => {
     expect((await call('GET', '?school=a&course=&year=&semester=&page=')).body.page).toBe(1);
+    expect((await call('GET', '?semester=THIRD')).status).toBe(200); // older papers have it
     const { where, orderBy } = prisma.paper.findMany.mock.calls[0][0];
     expect(where).toEqual({ status: 'ACTIVE', course: { schoolId: 7 } });
     expect(orderBy[0]).toEqual({ createdAt: 'desc' });

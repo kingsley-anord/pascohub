@@ -18,7 +18,7 @@ it('tidies the course code, and keeps defaults out of the address', () => {
   expect(writeFilters({ ...DEFAULTS, school: 'ug' }).toString()).toBe('school=ug');
 });
 
-it.each(['course=a', 'year=1999', 'year=abc', `year=${Number(getYears()[0]) + 1}`, 'semester=toString', 'sort=oldest', 'page=0', 'page=1.5', 'page=-2', 'page=x', 'page=999999'])(
+it.each(['course=a', 'year=1999', 'year=abc', `year=${Number(getYears()[0]) + 1}`, 'semester=toString', 'semester=THIRD', 'sort=oldest', 'page=0', 'page=1.5', 'page=-2', 'page=x', 'page=999999'])(
   'ignores %s, which the API would refuse',
   (text) => expect(read(text)).toEqual(DEFAULTS),
 );

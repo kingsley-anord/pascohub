@@ -1,5 +1,5 @@
 import { isValidCourseCode, normaliseCourseCode } from '@/lib/courseCode';
-import { SEMESTER_LABELS } from '@/lib/labels';
+import { SEMESTER_OPTIONS } from '@/lib/labels';
 
 const FIRST_YEAR = 2000;
 const MAX_PAGE = 100_000; // the API's own limit
@@ -11,8 +11,8 @@ export function getYears() {
 }
 
 /**
- * The filters in a page address, as searchPapers() takes them. Links can be typed or cut short, so a value the
- * API would refuse counts as not set.
+ * The filters in a page address, as searchPapers() takes them. Links can be typed or cut short, so a value
+ * that can't be picked counts as not set.
  */
 export function readFilters(params) {
   const read = (name) => params.get(name)?.trim() ?? '';
@@ -22,7 +22,7 @@ export function readFilters(params) {
     school: read('school'),
     course: isValidCourseCode(course) ? course : '',
     year: getYears().includes(read('year')) ? read('year') : '',
-    semester: Object.hasOwn(SEMESTER_LABELS, read('semester')) ? read('semester') : '',
+    semester: SEMESTER_OPTIONS.some(([value]) => value === read('semester')) ? read('semester') : '',
     sort: read('sort') === 'top' ? 'top' : 'newest',
     page: Number.isInteger(page) && page >= 1 && page <= MAX_PAGE ? page : 1,
   };

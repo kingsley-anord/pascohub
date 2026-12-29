@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { EXAM_TYPE_LABELS, SEMESTER_LABELS } from '@/lib/labels';
+import { EXAM_TYPE_LABELS, SEMESTER_OPTIONS } from '@/lib/labels';
 
 import { checkFiles } from './checkFiles';
 
@@ -34,7 +34,7 @@ export const uploadSchema = z
     course: z.any().refine(Boolean, 'Type the course code, like CSC 201.'),
     courseTitle: z.string().trim().max(150, 'Use at most 150 letters.'),
     year: z.string().min(1, 'Pick a year.'),
-    semester: z.enum(Object.keys(SEMESTER_LABELS), 'Pick a semester.'),
+    semester: z.enum(SEMESTER_OPTIONS.map(([value]) => value), 'Pick a semester.'),
     examType: z.enum(Object.keys(EXAM_TYPE_LABELS), 'Pick an exam type.'),
     level: z.string(),
     files: z.array(z.any()).superRefine((files, context) => {

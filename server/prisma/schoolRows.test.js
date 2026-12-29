@@ -58,6 +58,18 @@ describe('the real list', () => {
     }
   });
 
+  it('has a real school for every logo file, and lists the well-known ones in the folder', () => {
+    const folder = new URL('../../client/public/school-logos/', import.meta.url);
+    const slugs = rows.map((row) => row.slug);
+    const files = readdirSync(folder).filter((file) => file !== 'README.md');
+    expect(files.filter((file) => !slugs.some((slug) => file === `${slug}.png`))).toEqual([]);
+    const readme = readFileSync(new URL('README.md', folder), 'utf8');
+    for (const [, slug] of WELL_KNOWN_SCHOOLS) {
+      const { name } = rows.find((row) => row.slug === slug);
+      expect(readme).toContain(`| ${name} | \`${slug}.png\` |`);
+    }
+  });
+
   it('shows every school from the first 3 letters of its name, or of a short name', () => {
     for (const row of rows) {
       for (const word of [row.name, ...row.aliases]) expect(rankSchools(rows, word.slice(0, 3))).toContain(row);

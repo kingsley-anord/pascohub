@@ -19,7 +19,5 @@ export const year = z.preprocess(
   z.unknown().refine(isPaperYear, { error: () => `Year must be between ${FIRST_YEAR} and ${new Date().getFullYear()}.` }),
 );
 
-export const semester = z.enum(['FIRST', 'SECOND', 'THIRD'], 'Pick a semester.');
-
 /** An optional field. Forms and links send '' for one that was left empty. */
 export const optional = (schema) => z.preprocess((value) => (value === '' ? undefined : value), schema.optional());

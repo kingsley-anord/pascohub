@@ -29,9 +29,13 @@ const shortNames = new Map(WELL_KNOWN_SCHOOLS.map(([shortName, slug]) => [slug, 
 
 export const isWellKnown = ({ slug }) => shortNames.has(slug);
 
-/** "University of Ghana (UG)". Most schools have no short name in the database, so it is just the name. */
-export function describeSchool({ name, shortName, slug }) {
-  const short = shortName ?? shortNames.get(slug);
+/** Most schools have no short name in the database. The well-known ones have theirs above. */
+export const getShortName = ({ shortName, slug }) => shortName ?? shortNames.get(slug);
+
+/** "University of Ghana (UG)", or just the name. */
+export function describeSchool(school) {
+  const { name } = school;
+  const short = getShortName(school);
   return short && !name.startsWith(short) ? `${name} (${short})` : name;
 }
 

@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
@@ -31,7 +32,13 @@ const checkLiveSettings = {
   },
 };
 
+/** The schools that have a logo in public/school-logos, by slug. */
+const schoolLogos = readdirSync(new URL('./public/school-logos', import.meta.url))
+  .filter((file) => file.endsWith('.png'))
+  .map((file) => file.slice(0, -4));
+
 export default defineConfig({
+  define: { __SCHOOL_LOGOS__: JSON.stringify(schoolLogos) },
   plugins: [react(), tailwindcss(), VitePWA(pwa), themeColor, checkLiveSettings],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

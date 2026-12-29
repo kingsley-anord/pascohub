@@ -9,11 +9,11 @@ import { SelectField } from '@/components/SelectField';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { SEMESTER_LABELS } from '@/lib/labels';
+import { SEMESTER_OPTIONS } from '@/lib/labels';
 
 const schema = z.object({
   title: z.string().trim().min(1, 'Enter the course title.'),
-  semester: z.enum(Object.keys(SEMESTER_LABELS), 'Pick a semester.'),
+  semester: z.enum(SEMESTER_OPTIONS.map(([value]) => value), 'Pick a semester.'),
   note: z.string(),
   canShare: z.literal(true, 'Tick the box to confirm you can share this paper.'),
 });
@@ -43,7 +43,7 @@ export function SampleForm() {
         control={control}
         name="semester"
         label="Semester"
-        options={SEMESTER_LABELS}
+        options={SEMESTER_OPTIONS}
         placeholder="Pick a semester"
       />
       <Field label="Note" isOptional>
