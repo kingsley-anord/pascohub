@@ -4,6 +4,7 @@ import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-route
 import { BottomNav } from '@/components/BottomNav';
 import { Header } from '@/components/Header';
 import { SlowServerNotice } from '@/components/SlowServerNotice';
+import { Snowfall } from '@/components/Snowfall';
 import { UpdateNotice } from '@/components/UpdateNotice';
 import { Toaster } from '@/components/ui/toaster';
 import { useShowWelcome } from '@/features/welcome/useShowWelcome';
@@ -11,7 +12,7 @@ import { onSignedOut } from '@/lib/auth';
 import { useIsServerSlow } from '@/lib/slowRequests';
 import { cn } from '@/lib/utils';
 
-/** The frame around every page: header, slow-server notice, page, bottom bar, toasts. The welcome screen has no navigation. */
+/** The frame around every page: header, slow-server notice, page, bottom bar, toasts, snow. The welcome screen has no navigation. */
 export function Layout() {
   const isServerSlow = useIsServerSlow();
   const isWelcome = useShowWelcome();
@@ -44,6 +45,7 @@ export function Layout() {
       </main>
       {!isWelcome && <BottomNav />}
       <Toaster />
+      <Snowfall />
       <ScrollRestoration />
     </div>
   );

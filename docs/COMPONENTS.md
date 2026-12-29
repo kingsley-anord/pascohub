@@ -43,6 +43,7 @@ shadcn/ui components on Radix, in JavaScript, restyled with our tokens ([DESIGN.
 | `Pagination` | Previous and Next |
 | `StarCount` | A person's stars |
 | `LoadingStar` | The loading animation: the logo's star over a line, both in rainbow colours. `message` says what is loading; without one it is gone. `share` (0 to 1) makes the line show real progress. `isQuiet` is for all but the first of many. |
+| `Snowfall` | Snow for 3 seconds after `startSnowfall()` from `@/lib/snowfall`. Only for a successful upload. In the Layout already. |
 | `EmptyState` | Nothing to show: say what is missing and what to do next |
 | `ErrorState` | A failed request: its message and "Try again" |
 | `SlowServerNotice` | Shows by itself after 5 seconds. Don't add it to a screen. |

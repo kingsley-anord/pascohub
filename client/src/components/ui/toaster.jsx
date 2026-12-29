@@ -1,7 +1,7 @@
 import { CircleAlert, CircleCheck } from 'lucide-react';
 import { Toaster as Sonner } from 'sonner';
 
-/** Mounted once, in the Layout. Anywhere else: import { toast } from 'sonner'; toast.success('Paper uploaded'). */
+/** Mounted once, in the Layout. Anywhere else: import { toast } from 'sonner'; toast.success('Paper deleted'). */
 function Toaster() {
   return (
     <Sonner

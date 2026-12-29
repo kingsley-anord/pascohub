@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { toast } from 'sonner';
 
 import { CheckboxField } from '@/components/CheckboxField';
 import { Field, FieldError } from '@/components/Field';
@@ -18,6 +17,7 @@ import { showApiError } from '@/lib/formErrors';
 import { EXAM_TYPE_LABELS, SEMESTER_OPTIONS } from '@/lib/labels';
 
 import { uploadPaper } from './api';
+import { celebrateUpload } from './celebrate';
 import { readDraft, saveDraft } from './draft';
 import { FilesField } from './FilesField';
 import {
@@ -66,7 +66,7 @@ export default function UploadPage() {
       // The next upload starts empty, also when the person has already left this page.
       form.reset(EMPTY_FORM);
       saveDraft(userId, EMPTY_FORM);
-      toast.success('Paper uploaded');
+      celebrateUpload();
       navigate(`/papers/${paper.id}`, { replace: true });
     } catch (error) {
       setShareSent(null);

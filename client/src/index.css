@@ -51,6 +51,7 @@
 @theme {
   --animate-loading-line: loading-line 1.6s ease-in-out infinite;
   --animate-rainbow: rainbow 1.2s linear infinite;
+  --animate-snow: snow 2s linear both;
 
   /* From just before the start of the track to just after its end: the line is half as wide as the track. */
   @keyframes loading-line {
@@ -59,6 +60,16 @@
     }
     to {
       transform: translateX(200%);
+    }
+  }
+
+  /* From above the screen to below it, drifting to one side. */
+  @keyframes snow {
+    from {
+      transform: translateY(-3rem);
+    }
+    to {
+      transform: translate(var(--drift), 100dvh) rotate(180deg);
     }
   }
 

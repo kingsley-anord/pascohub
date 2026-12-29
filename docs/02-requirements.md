@@ -63,6 +63,7 @@ entry, then update it here.
 | FR-UPL-13 | Large photos are made smaller in the browser before sending ([D-033](DECISIONS.md)): upright, at most 2000 px wide, still easy to read. PDFs are sent as they are. |
 | FR-UPL-14 | When an upload fails, a message next to the Upload button says why, the first field with a problem is shown, and everything typed and chosen stays. |
 | FR-UPL-15 | Semester is the 1st or the 2nd ([D-040](DECISIONS.md)). Older papers can have the 3rd, and still show it. |
+| FR-UPL-16 | When the server confirms an upload, the message "Paper uploaded successfully" and a short snowfall show, once ([D-044](DECISIONS.md)). They never show for a failed upload, and never delay or block anything. |
 
 ## Search
 

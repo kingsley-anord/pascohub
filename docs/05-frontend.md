@@ -79,7 +79,8 @@ Pages never link to Upload, not even when empty: the navigation always has it.
   is ticked; trying shows "Tick the box to confirm you can share this paper." (FR-UPL-12). Use `CheckboxField`.
 - While files are made ready, the loading star shows below the file button with "Getting file 1 of 3 ready".
 - While uploading: the button is disabled and the loading star below it shows how much is sent, as a percentage and by its
-  rainbow line. Success: open S-03 for the new paper.
+  rainbow line. Success, once the server confirms: open S-03 for the new paper at once, with the message "Paper uploaded
+  successfully" and 3 seconds of snow over it (`celebrate.js`).
 - Errors: show each field's message from `fields` next to it, a summary next to the Upload button, and go to the
   first field with a problem. Being offline, a lost connection, a very slow one and no answer each have their own
   message (`lib/sendForm.js`).

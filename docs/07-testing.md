@@ -64,6 +64,7 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-50 | FR-UPL-13, D-042 | On a phone, pick 3 large photos and upload them on a slow connection; try once with the internet off | The star spins while the photos are made ready, then the line and the percentage show how much is sent. Offline, the star goes and the message says what to do | [ ] |
 | TC-51 | NFR-05 | Search, then open a photo paper and a PDF: in light and dark mode, with "reduce motion" on, and with a screen reader | The star shows until the papers or pages do. With reduced motion nothing moves. The screen reader says what is loading | [ ] |
 | TC-52 | D-043 | Look at the loading star in `/ui`, in light and dark mode, then with "reduce motion" on | The star and the line show red to violet, clear on the page and on cards. The colours flow along the line without a jump. With reduced motion both stand still | [ ] |
+| TC-53 | FR-UPL-16 | Upload a paper in light and in dark mode; tap a link while it snows; refresh, then go back. Try an upload with the internet off, and one with "reduce motion" on | The paper opens at once with the message and 3 seconds of snow you can see. Links work through it. No snow after a refresh or Back, or when the upload fails. With reduced motion only the message shows | [ ] |
 
 ## Smoke test for the demo
 

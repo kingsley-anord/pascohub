@@ -40,6 +40,7 @@ import {
 import { CourseAutocomplete } from '@/features/schools/CourseAutocomplete';
 import { SchoolBadge } from '@/features/schools/SchoolBadge';
 import { SchoolPicker } from '@/features/schools/SchoolPicker';
+import { celebrateUpload } from '@/features/upload/celebrate';
 
 import { SampleForm } from './SampleForm';
 import { SAMPLE_PAPERS } from './samplePapers';
@@ -217,8 +218,8 @@ function Overlays() {
         </CardFooter>
       </Card>
       <div className="flex flex-wrap items-start gap-3">
-        <Button variant="outline" onClick={() => toast.success('Paper uploaded')}>
-          Success toast
+        <Button variant="outline" onClick={celebrateUpload}>
+          Upload success
         </Button>
         <Button
           variant="outline"
