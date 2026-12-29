@@ -128,7 +128,9 @@ server, this can take up to a minute" (FR-SYS-05).
 - One column on phones; paper cards in a grid from 768 px.
 - Lists show thumbnails only; full images load on S-03 with `loading="lazy"`.
 - Navigation: a top bar with the logo, Search, Upload, Leaderboard and the account menu. On phones it has the
-  logo and name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the bottom: Home, Search, Upload, Leaders, Profile.
+  logo and name in the exact middle and the account menu on the right, and the links move to a floating glass bar at the
+  bottom: Home, Search, Upload, Leaders. Your own profile is in the account menu, not in the bar.
+- Guests can open every link. Upload asks them to log in first, then opens.
 - Light or dark follows the device, also for the browser's and the phone's status bar ([DESIGN.md](DESIGN.md#colours)).
 
 ## Account menu

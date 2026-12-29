@@ -27,21 +27,20 @@ const readLinks = (html) =>
     attributes.includes('aria-current="page"'),
   ]);
 
-it('has the five links in the bottom bar, and guests go to log in for Profile', () => {
-  expect(readLinks(render(BottomNav, '/'))).toEqual([
+it.each([[GUEST], [KOFI]])('has the same four links in the bottom bar for everyone (%#)', (session) => {
+  expect(readLinks(render(BottomNav, '/', session))).toEqual([
     ['Home', '/', true],
     ['Search', '/search', false],
     ['Upload', '/upload', false],
     ['Leaders', '/leaderboard', false],
-    ['Profile', '/profile', false], // asks for a login (RequireAuth), then opens their own page
   ]);
 });
 
 it.each([
   ['/search?school=ug', ['Search']],
   ['/leaderboard', ['Leaders']],
-  ['/u/kofi_codes', ['Profile']],
-  ['/u/someone_else', []],
+  ['/upload', ['Upload']],
+  ['/u/kofi_codes', []],
   ['/papers/p1', []],
 ])('at %s marks %j as the page you are on', (address, expected) => {
   const active = readLinks(render(BottomNav, address, KOFI)).filter(([, , isActive]) => isActive);
@@ -73,4 +72,5 @@ it('has the right rows in the account menu', () => {
   expect(labels({ isInstalled: false })).toEqual(['Log in', 'About', 'Install app', 'Share app']);
   expect(labels({ user, isInstalled: true })).not.toContain('Install app');
   expect(getMenuItems({ user })[0].to).toBe('/u/kofi_codes');
+  expect(getMenuItems({})[0].to).toBe('/login');
 });
