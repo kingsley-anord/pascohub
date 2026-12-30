@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { FileSearch } from 'lucide-react';
 
 import { EmptyState } from '@/components/EmptyState';
@@ -14,11 +15,25 @@ import { CourseGroups } from './CourseGroups';
  * school (whose cards name it) and the top ones are a plain list. `request` is what useRequest gives.
  */
 export function SearchResults({ filters, request, onChange, onPageChange }) {
-  const { data, error, isLoading, retry } = request;
   const sorts = [
     ['newest', filters.school ? 'By course' : 'Newest'],
     ['top', 'Top'],
   ];
+  const { data, error, isLoading, retry } = request;
+  const [slowRequestKey, setSlowRequestKey] = useState(null);
+  const requestKey = JSON.stringify(filters);
+
+  useEffect(() => {
+    if (!isLoading) return undefined;
+
+    const timer = setTimeout(() => {
+      setSlowRequestKey(requestKey);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [isLoading, requestKey]);
+
+  const showSlowMessage = isLoading && slowRequestKey === requestKey;
   return (
     <section aria-label="Results" className="flex flex-col gap-4">
       <div className="flex min-h-11 items-center justify-between gap-3">
@@ -39,7 +54,16 @@ export function SearchResults({ filters, request, onChange, onPageChange }) {
         </div>
       </div>
       {/* As tall as the screen, so the page doesn't jump while someone changes a filter. */}
-      <LoadingStar message={isLoading ? 'Loading papers' : null} className="min-h-dvh pt-10" />
+      <LoadingStar
+        message={
+          isLoading
+            ? showSlowMessage
+              ? 'Waking up the server, this can take up to a minute.'
+              : 'Loading papers'
+            : null
+        }
+        className="min-h-dvh pt-10"
+      />
       {error && <ErrorState error={error} onRetry={retry} />}
       {data && data.items.length === 0 && (
         <NoPapers filters={filters} total={data.total} onChange={onChange} onPageChange={onPageChange} />
