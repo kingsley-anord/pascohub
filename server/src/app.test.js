@@ -8,7 +8,7 @@ import { prisma } from './lib/prisma.js';
 // A small stand-in for the database, so these tests run anywhere. The real one is checked by hand in each PR.
 vi.mock('./lib/prisma.js', () => ({
   prisma: {
-    user: { findMany: vi.fn(), findFirst: vi.fn(), findUnique: vi.fn(), create: vi.fn() },
+    user: { findMany: vi.fn(), findFirst: vi.fn(), findUnique: vi.fn(), create: vi.fn(), update: vi.fn() },
     school: { findMany: vi.fn(), findUnique: vi.fn() },
     course: { findMany: vi.fn() },
   },
@@ -35,7 +35,7 @@ async function call(method, path, { body, token, ip = `10.0.0.${(lastVisitor += 
     },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
-  return { status: response.status, headers: response.headers, body: await response.json() };
+  return { status: response.status, headers: response.headers, body: response.status === 204 ? null : await response.json() };
 }
 
 const signUp = (changes) => call('POST', '/auth/signup', { body: { ...DETAILS, ...changes } });
@@ -60,6 +60,9 @@ beforeEach(() => {
     users.push(user);
     return user;
   });
+  prisma.user.update.mockImplementation(async ({ where, data }) =>
+    Object.assign(users.find(({ id }) => id === where.id), data),
+  );
 });
 
 describe('every answer', () => {
@@ -313,5 +316,108 @@ describe('the log in and sign up limits (FR-AUTH-06, FR-AUTH-09)', () => {
       { code: 'RATE_LIMITED', message: 'Too many sign-ups from your network. Wait 15 minutes, then try again.' },
     ]);
     expect(await statusOf('sample_student', DETAILS.password, ip)).toBe(200);
+  });
+});
+
+describe('changing the password (FR-AUTH-10)', () => {
+  const NEW_PASSWORD = 'even longer than before';
+  let token;
+  let lastUser = 0;
+
+  const change = (body, options) =>
+    call('POST', '/auth/change-password', {
+      body: { currentPassword: DETAILS.password, newPassword: NEW_PASSWORD, ...body },
+      token,
+      ...options,
+    });
+  const guess = (options) => change({ currentPassword: 'wrong password' }, options);
+
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    await signUp();
+    users[0].id = `changer${(lastUser += 1)}`; // the limit counts per account, so each test has its own
+    token = (await logIn('sample_student', DETAILS.password)).body.token;
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('saves a new hash, so only the new password logs in', async () => {
+    const { status, body } = await change();
+    expect([status, body]).toEqual([204, null]);
+    expect(users[0].passwordHash).toMatch(/^\$2b\$10\$/);
+    expect((await logIn('sample_student', DETAILS.password)).status).toBe(401);
+    expect((await logIn('sample_student', NEW_PASSWORD)).status).toBe(200);
+  });
+
+  it('changes only the account of the token', async () => {
+    await signUp({ nickname: 'other', email: 'other@example.com' });
+    const before = users[1].passwordHash;
+    expect((await change({ id: users[1].id, nickname: 'other' })).status).toBe(204);
+    expect(users[1].passwordHash).toBe(before);
+  });
+
+  it('refuses guests, bad tokens and an account that is gone', async () => {
+    const gone = jwt.sign({ role: 'USER' }, env.JWT_SECRET, { subject: 'nobody' });
+    for (const badToken of [undefined, 'forged', gone]) {
+      const { status, body } = await change({}, { token: badToken });
+      expect([status, body.error.code]).toEqual([401, 'UNAUTHENTICATED']);
+    }
+    expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  it('refuses a wrong current password', async () => {
+    const { status, body } = await guess();
+    expect([status, body.error]).toEqual([
+      401,
+      { code: 'INVALID_CREDENTIALS', message: 'That is not your current password.' },
+    ]);
+    expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ currentPassword: '' }, 'currentPassword'],
+    [{ currentPassword: undefined }, 'currentPassword'],
+    [{ newPassword: undefined }, 'newPassword'],
+    [{ newPassword: 'short' }, 'newPassword'],
+    [{ newPassword: 'é'.repeat(37) }, 'newPassword'], // 74 bytes
+  ])('refuses %j', async (changes, field) => {
+    const { status, body } = await change(changes);
+    expect([status, body.error.code]).toEqual([400, 'VALIDATION_ERROR']);
+    expect(Object.keys(body.error.fields)).toEqual([field]);
+  });
+
+  it('blocks changes for 15 minutes after 5 wrong passwords, on any network, but not logins', async () => {
+    for (let count = 0; count < 5; count += 1) expect((await guess()).status).toBe(401); // a new network each time
+    vi.advanceTimersByTime(3.5 * 60 * 1000);
+    const blocked = await change(); // even the right password
+    expect([blocked.status, blocked.body.error]).toEqual([
+      429,
+      { code: 'RATE_LIMITED', message: 'Too many wrong passwords. Wait 12 minutes, then try again.' },
+    ]);
+    expect(blocked.headers.get('retry-after')).toBe('690');
+    expect((await logIn('sample_student', DETAILS.password)).status).toBe(200);
+    vi.advanceTimersByTime(11.5 * 60 * 1000);
+    expect((await change()).status).toBe(204);
+  });
+
+  it('leaves other accounts on the same network alone', async () => {
+    const ip = '192.0.2.1';
+    await signUp({ nickname: 'other', email: 'other@example.com' });
+    const other = (await logIn('other', DETAILS.password)).body.token;
+    for (let count = 0; count < 5; count += 1) await guess({ ip });
+    expect((await change({}, { ip })).status).toBe(429);
+    expect((await change({}, { ip, token: other })).status).toBe(204);
+  });
+
+  it('starts the count again after a correct password, and never counts a form mistake', async () => {
+    for (let count = 0; count < 4; count += 1) await guess();
+    for (let count = 0; count < 6; count += 1) expect((await change({ newPassword: 'short' })).status).toBe(400);
+    expect((await change({ newPassword: DETAILS.password })).status).toBe(204);
+    for (let count = 0; count < 4; count += 1) expect((await guess()).status).toBe(401);
+    expect((await change()).status).toBe(204);
+  });
+
+  it('checks at most 5 of many guesses sent at the same moment', async () => {
+    const answers = await Promise.all(Array.from({ length: 20 }, () => guess()));
+    expect(answers.filter(({ status }) => status === 401)).toHaveLength(5);
   });
 });

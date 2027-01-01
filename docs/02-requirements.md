@@ -19,6 +19,7 @@ entry, then update it here.
 | FR-AUTH-07 | `GET /auth/me` returns the signed-in user's own account, the only place their email is returned. An expired or bad token gives `UNAUTHENTICATED`. |
 | FR-AUTH-08 | A guest who opens `/` sees a welcome screen: log in, create an account, or browse without signing in. The device remembers browsing until someone logs out. Other links never show it ([D-030](DECISIONS.md)). |
 | FR-AUTH-09 | Sign up allows 10 tries per 15 minutes per network, counted apart from logins. |
+| FR-AUTH-10 | A signed-in person changes their password with the current one and a new one that follows FR-AUTH-04. The form asks for the new one twice. 5 wrong current passwords block changes on that account for 15 minutes, on any network; a correct one resets the count. Logins on other devices keep working until they expire ([D-050](DECISIONS.md)). |
 
 ## Schools
 

@@ -14,7 +14,7 @@ built on mock data first ([ARCHITECTURE.md](../ARCHITECTURE.md#mocks-and-vite_us
 | S-04 | Upload | `/upload` | signed in | `GET /schools`, `GET /schools/:slug/courses`, `POST /papers` |
 | S-05 | Sign up | `/signup` | guests | `POST /auth/signup` |
 | S-06 | Log in | `/login?next=` | guests | `POST /auth/login` |
-| S-07 | Profile | `/u/:nickname` (`/profile` opens your own; guests log in first) | everyone | `GET /users/:nickname` |
+| S-07 | Profile | `/u/:nickname` (`/profile` opens your own; guests log in first) | everyone | `GET /users/:nickname`, `POST /auth/change-password` |
 | S-08 | Leaderboard | `/leaderboard` | everyone | `GET /leaderboard` |
 | S-09 | Not found | any other path | everyone | none |
 | S-10 | Welcome | `/`, in place of S-01 | guests who haven't chosen to browse | `POST /auth/login` |
@@ -98,7 +98,9 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 
 ### S-07 Profile
 - Nickname, stars (large), join date, and the user's active papers as cards. Your own has
-  Share PascoBooks (the phone's share menu, or else it copies the link) and Log out.
+  Share PascoBooks (the phone's share menu, or else it copies the link), Change password and Log out.
+- Change password opens a dialog: current password, new password, confirm new password (FR-AUTH-10). A wrong current
+  password shows under its field; success closes the dialog and shows a message.
 - Empty: "No papers yet."
 
 ### S-08 Leaderboard

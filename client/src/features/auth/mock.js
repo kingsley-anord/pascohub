@@ -2,7 +2,7 @@ import { ApiError } from '@/lib/ApiError';
 import { respond } from '@/mocks/respond';
 import { db, makeToken, nextId, requireViewer, toOwnAccount, validationError } from '@/mocks/store';
 
-import { signUpSchema } from './signUpSchema';
+import { newPasswordSchema, signUpSchema } from './signUpSchema';
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -49,4 +49,17 @@ export function logIn({ identifier, password }) {
 
 export function getMe() {
   return respond(() => ({ user: toOwnAccount(requireViewer()) }));
+}
+
+/** Like logIn: any current password of 8 characters or more is right. The new one isn't stored, so the old one still works. */
+export function changePassword({ currentPassword, newPassword }) {
+  return respond(() => {
+    requireViewer();
+    const { error } = newPasswordSchema.safeParse(newPassword);
+    if (error) throw validationError({ newPassword: error.issues[0].message });
+    if (currentPassword.length < MIN_PASSWORD_LENGTH) {
+      throw new ApiError('INVALID_CREDENTIALS', 'That is not your current password.', { status: 401 });
+    }
+    return null;
+  });
 }
