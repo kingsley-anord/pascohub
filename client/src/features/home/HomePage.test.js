@@ -9,6 +9,7 @@ import { ApiError } from '@/lib/ApiError';
 import { useRequest } from '@/lib/useRequest';
 
 import HomePage from './HomePage';
+import { POPULAR_SCHOOLS } from './popularSchoolList';
 
 const navigate = vi.hoisted(() => vi.fn());
 vi.mock('react-router', async (load) => ({ ...(await load()), useNavigate: () => navigate }));
@@ -53,14 +54,12 @@ it('does not call someone a guest while their login is checked', () => {
 
 it('opens a popular school or every school in one tap, even when the school list fails', () => {
   const html = render({ ...READY, data: null, error: new ApiError('SERVER_ERROR', 'It broke.') });
-  const links = [...html.matchAll(/aria-label="(\w+), [^"]+"[^>]*href="\/search([^"]*)"/g)].map(([, label, query]) => [label, query]);
+  const links = [...html.matchAll(/aria-label="([\w-]+), [^"]+"[^>]*href="\/search([^"]*)"/g)].map(([, label, query]) => [label, query]);
   expect(links).toEqual([
-    ['GCTU', '?school=ghana-communication-technology-university'],
-    ['KNUST', '?school=kwame-nkrumah-university-of-science-and-technology'],
-    ['UG', '?school=university-of-ghana'],
-    ['UCC', '?school=university-of-cape-coast'],
+    ...POPULAR_SCHOOLS.map(({ label, slug }) => [label, `?school=${slug}`]),
     ['More', ''],
   ]);
+  expect(POPULAR_SCHOOLS).toHaveLength(20);
 });
 
 it('opens the search page for the picked school, and only for a picked one', () => {
