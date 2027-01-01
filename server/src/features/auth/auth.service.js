@@ -82,3 +82,15 @@ export async function getAccount(id) {
   if (!user) throw new AppError('UNAUTHENTICATED', 401, 'Log in to continue.');
   return toOwnAccount(user);
 }
+
+/** Logins on other devices keep working until they expire (D-050). */
+export async function changePassword({ id, currentPassword, newPassword }) {
+  const user = await prisma.user.findUnique({ where: { id }, select: { passwordHash: true } });
+  if (!user) throw new AppError('UNAUTHENTICATED', 401, 'Log in to continue.');
+  const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!isMatch || !isPasswordShortEnough(currentPassword)) {
+    throw new AppError('INVALID_CREDENTIALS', 401, 'That is not your current password.');
+  }
+  const passwordHash = await bcrypt.hash(newPassword, BCRYPT_COST);
+  await prisma.user.update({ where: { id }, data: { passwordHash }, select: { id: true } });
+}

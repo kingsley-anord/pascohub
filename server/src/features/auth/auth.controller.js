@@ -1,10 +1,16 @@
 import { z } from 'zod';
 
 import { validate } from '../../lib/validate.js';
-import { limitLogIn } from '../../middleware/rateLimits.js';
+import { limitLogIn, limitPasswordChange } from '../../middleware/rateLimits.js';
 import * as service from './auth.service.js';
 
 const BLOCKED_NICKNAMES = ['admin', 'api', 'support', 'moderator'];
+
+// FR-AUTH-04: the rules for every new password.
+const newPassword = z
+  .string('Enter a password.')
+  .min(8, 'Use at least 8 characters.')
+  .refine(service.isPasswordShortEnough, 'That password is too long. Use at most 72 characters.');
 
 const signUpBody = z.object({
   // Q-007: saved lowercase, so Kofi and kofi are the same person.
@@ -20,10 +26,7 @@ const signUpBody = z.object({
     .toLowerCase()
     .max(254, 'That email is too long.')
     .pipe(z.email('Enter a full email address.')),
-  password: z
-    .string('Enter a password.')
-    .min(8, 'Use at least 8 characters.')
-    .refine(service.isPasswordShortEnough, 'That password is too long. Use at most 72 characters.'),
+  password: newPassword,
 });
 
 const logInBody = z.object({
@@ -34,6 +37,11 @@ const logInBody = z.object({
     .min(1, 'Enter your nickname or email.')
     .max(254, 'That is too long for a nickname or email.'),
   password: z.string('Enter your password.').min(1, 'Enter your password.'),
+});
+
+const changePasswordBody = z.object({
+  currentPassword: z.string('Enter your current password.').min(1, 'Enter your current password.'),
+  newPassword,
 });
 
 export async function signUp(req, res) {
@@ -47,4 +55,11 @@ export async function logIn(req, res) {
 
 export async function getMe(req, res) {
   res.json({ user: await service.getAccount(req.user.id) });
+}
+
+export async function changePassword(req, res) {
+  const passwords = validate(changePasswordBody, req.body);
+  const { id } = req.user;
+  await limitPasswordChange({ res, userId: id }, () => service.changePassword({ id, ...passwords }));
+  res.status(204).end();
 }

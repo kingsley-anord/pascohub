@@ -9,6 +9,7 @@ import { StarCount } from '@/components/StarCount';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ChangePasswordButton } from '@/features/auth/ChangePasswordButton';
 import { logOut } from '@/features/auth/logOut';
 import { useSession } from '@/features/auth/session';
 import { formatDate } from '@/lib/formatDate';
@@ -19,7 +20,7 @@ import { shareApp } from './shareApp';
 
 const MAX_PAPERS = 50; // the API sends no more than the newest 50
 
-/** S-07: anyone's stars and papers. On your own page there are also Share PascoBooks and Log out buttons. */
+/** S-07: anyone's stars and papers. On your own page there are also Share PascoBooks, Change password and Log out buttons. */
 export default function ProfilePage() {
   const nickname = useParams().nickname.toLowerCase(); // nicknames are saved in lowercase (D-024)
   const navigate = useNavigate();
@@ -41,6 +42,7 @@ export default function ProfilePage() {
                 <Share2 aria-hidden="true" />
                 Share PascoBooks
               </Button>
+              <ChangePasswordButton />
               <Button variant="outline" onClick={() => logOut(navigate)}>
                 <LogOut aria-hidden="true" />
                 Log out

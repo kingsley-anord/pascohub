@@ -60,3 +60,26 @@ export async function limitLogIn({ req, res, identifier }, logIn) {
     networkFailures.finish(network, { hasFailed });
   }
 }
+
+const passwordChangeFailures = createFailureLimit({ max: 5, windowMs: WINDOW_MS });
+
+/**
+ * Runs one password change (FR-AUTH-10). 5 wrong current passwords block the account's changes, whatever the network:
+ * only someone already logged in to it can try. Logins are counted apart, so this never locks anyone out.
+ */
+export async function limitPasswordChange({ res, userId }, change) {
+  const wait = passwordChangeFailures.getWait(userId);
+  if (wait) throw refuse(res, wait, 'Too many wrong passwords.');
+
+  passwordChangeFailures.start(userId);
+  let hasFailed = false;
+  try {
+    await change();
+    passwordChangeFailures.reset(userId);
+  } catch (error) {
+    hasFailed = error.code === 'INVALID_CREDENTIALS';
+    throw error;
+  } finally {
+    passwordChangeFailures.finish(userId, { hasFailed });
+  }
+}

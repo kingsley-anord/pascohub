@@ -203,6 +203,7 @@ Enum labels for screens: `FIRST` "1st semester", `SECOND` "2nd semester", `THIRD
 | `POST /auth/signup` | none | `{ "nickname", "email", "password" }` | `201 { "token", "user": OwnAccount }` |
 | `POST /auth/login` | none | `{ "identifier", "password" }` (identifier = email or nickname) | `200 { "token", "user": OwnAccount }` |
 | `GET /auth/me` | signed in | | `200 { "user": OwnAccount }` |
+| `POST /auth/change-password` | signed in | `{ "currentPassword", "newPassword" }` | `204`, no body |
 | `GET /schools` | none | | `200 { "items": [School] }` (all 318, sorted by name) |
 | `GET /schools/:slug/courses?q=` | none | `q`: matches the start of the code or any part of the title | `200 { "items": [Course] }` (at most 20) |
 | `GET /papers?school=&course=&year=&semester=&sort=&page=` | none | `school`: slug (optional: without one, papers from every school); `course`: code; `sort`: `newest` (default; with a `school`: by course code, then newest year) or `top`; `page`: from 1 | `200 { "items": [PaperSummary], "page", "pageSize": 20, "total" }` (active papers only) |
@@ -237,7 +238,7 @@ Every failure, from every route:
 | `TOO_MANY_FILES` | 400 | More than 10 files |
 | `MIXED_FILES` | 400 | Images and a PDF together, or more than one PDF |
 | `NO_FILES` | 400 | An upload with no files |
-| `INVALID_CREDENTIALS` | 401 | Wrong email or nickname, or wrong password |
+| `INVALID_CREDENTIALS` | 401 | Wrong email or nickname, or wrong password; a wrong current password when changing it |
 | `UNAUTHENTICATED` | 401 | No token, a bad token or an expired token |
 | `FORBIDDEN` | 403 | Signed in, but not allowed (for example deleting someone else's paper) |
 | `OWN_PAPER` | 403 | Upvoting your own paper ([D-016](DECISIONS.md)) or reporting it ([D-019](DECISIONS.md)) |

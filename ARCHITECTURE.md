@@ -97,11 +97,13 @@ Nothing is ever written to the server disk: Render's free disk is wiped on every
 - **Requests:** the client keeps the token in `localStorage` ([Q-012](docs/OPEN-QUESTIONS.md)) and sends
   `Authorization: Bearer <token>`. `requireAuth` checks it and sets `req.user`; routes that work for
   guests and users read it if present.
-- **On 401** the client clears the token and sends the person to `/login?next=<the page they were on>`.
+- **Change password:** `POST /auth/change-password` checks the current password and saves a new hash. Tokens already
+  given out stay valid until they expire ([D-050](docs/DECISIONS.md)).
+- **On 401** with `UNAUTHENTICATED`, the client clears the token and sends the person to `/login?next=<the page they were on>`.
 - **Admin:** a user whose `role` is `ADMIN`. The lead sets it in Prisma Studio. Admins can delete any
   paper and restore hidden ones ([docs/03-roles-permissions.md](docs/03-roles-permissions.md)).
-- **Limits**, per 15 minutes: 5 wrong passwords for one name from one network, 30 wrong passwords from one network, and
-  10 sign-ups from one network. They are counted in the server's memory (`server/src/middleware/rateLimits.js`), so a
+- **Limits**, per 15 minutes: 5 wrong passwords for one name from one network, 30 wrong passwords from one network,
+  10 sign-ups from one network, and 5 wrong current passwords for one account when changing it. They are counted in the server's memory (`server/src/middleware/rateLimits.js`), so a
   restart clears them, and more than one server would need a shared store.
 
 ## Mocks and `VITE_USE_MOCKS`

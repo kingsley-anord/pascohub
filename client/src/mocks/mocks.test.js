@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { logIn, signUp } from '@/features/auth/mock';
+import { changePassword, logIn, signUp } from '@/features/auth/mock';
 import { getLeaderboard } from '@/features/leaderboard/mock';
 import { deletePaper, getPaper, recordView, reportPaper, toggleVote } from '@/features/papers/mock';
 import { getProfile } from '@/features/profile/mock';
@@ -133,6 +133,16 @@ describe('writing', () => {
       code: 'VALIDATION_ERROR',
     });
     await expect(settle(signUp({ ...details, nickname: 'other' }))).rejects.toMatchObject({ code: 'EMAIL_TAKEN' });
+  });
+
+  it('changes a password only for a signed-in person who knows the current one', async () => {
+    const change = (changes) =>
+      settle(changePassword({ currentPassword: PASSWORD, newPassword: 'another-password', ...changes }));
+    await expect(change()).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    await logInAs('ama_reads');
+    await expect(change({ currentPassword: 'wrong' })).rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
+    await expect(change({ newPassword: 'short' })).rejects.toMatchObject({ fields: { newPassword: expect.any(String) } });
+    expect(await change()).toBeNull();
   });
 
   it('counts one view a day (1 star) and toggles an upvote (5 stars)', async () => {

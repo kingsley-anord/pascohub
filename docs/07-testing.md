@@ -72,6 +72,8 @@ with Vitest: put `<name>.test.js` next to the code and run `npm test` in `client
 | TC-58 | FR-UPL-07 | Upload a PDF, then look at it and at an older PDF on Home, in Search and on a profile. Then block `res.cloudinary.com` in the browser and reload | The first page shows. When blocked, the PDF box shows instead | [ ] |
 | TC-59 | FR-LDR-01 | Open the leaderboard with 1, 2, 3 and more people, and with people who have the same stars, on a phone and a computer, in light and dark mode | The podium has as many steps as people, up to 3. The same stars: the same number and height | [ ] |
 | TC-60 | D-049 | On a phone and a computer, open Search, Upload and Leaderboard, also with a screen reader; look at a course whose title is stored in capitals | On the phone only the top bar shows the name, and the screen reader still finds one heading. Computers show the heading. The title is in title case | [ ] |
+| TC-61 | FR-AUTH-10 | On your own profile choose Change password. Try a wrong current password, a short new one and two that differ; then do it right. Log out and log in with the old and the new password | Each mistake shows under its field. After the change a message shows and you stay logged in. Only the new password logs in. Other profiles have no such button | [ ] |
+| TC-62 | FR-AUTH-10 | Enter a wrong current password 6 times, then the right one | From the 6th try, also with the right password, it says how many minutes to wait. Logging in still works | [ ] |
 
 ## Smoke test for the demo
 

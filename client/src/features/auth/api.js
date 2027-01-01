@@ -14,3 +14,8 @@ export function logIn(details) {
 export function getMe() {
   return config.useMocks ? mock.getMe() : http.get('/auth/me');
 }
+
+/** `passwords`: { currentPassword, newPassword }. */
+export function changePassword(passwords) {
+  return config.useMocks ? mock.changePassword(passwords) : http.post('/auth/change-password', passwords);
+}
