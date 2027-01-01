@@ -62,7 +62,7 @@ it('has a sage page in light mode, also behind the installed app while it opens'
 
 // The shares are the ones in `page-pattern`, in index.css.
 it.each([
-  ['light', 0.25],
+  ['light', 0.45],
   ['dark', 0.03],
 ])('keeps everything readable over the drawings behind the page in %s mode', (mode, share) => {
   const colours = palette[mode];
