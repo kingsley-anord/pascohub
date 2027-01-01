@@ -1,0 +1,17 @@
+<!-- Our own drawings for PagePattern.jsx: three question papers, two books and three stars. Only their shapes count: the
+     colour comes from the theme. Nothing crosses the edge, so the tile repeats without a seam. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+  <defs>
+    <path id="paper" fill-rule="evenodd" d="M-32-54h64a10 10 0 0 1 10 10v88a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10v-88a10 10 0 0 1 10-10zM-18-40v6h36v-6zM-30-20v6h6v-6zM-16-20v6h46v-6zM-16-8v6h32v-6zM-30 12v6h6v-6zM-16 12v6h46v-6zM-16 24v6h24v-6z"/>
+    <path id="book" d="M-4-26c-12-9-30-11-46-9a6 6 0 0 0-5 6v54a6 6 0 0 0 7 6c16-2 32 0 44 8zM4-26c12-9 30-11 46-9a6 6 0 0 1 5 6v54a6 6 0 0 1-7 6c-16-2-32 0-44 8z"/>
+    <path id="star" stroke="#000" stroke-width="8" stroke-linejoin="round" d="M0-22 6.500-8.900 20.900-6.800 10.500 3.400 12.900 17.800 0 11-12.900 17.800-10.500 3.400-20.900-6.800-6.500-8.900z"/>
+  </defs>
+  <use href="#paper" transform="translate(80 86) rotate(-12)"/>
+  <use href="#star" transform="translate(206 52) rotate(10)"/>
+  <use href="#book" transform="translate(326 104) rotate(8)"/>
+  <use href="#star" transform="translate(54 232) rotate(-14)"/>
+  <use href="#book" transform="translate(110 336) rotate(-8)"/>
+  <use href="#paper" transform="translate(228 210) rotate(8)"/>
+  <use href="#star" transform="translate(360 232) rotate(16)"/>
+  <use href="#paper" transform="translate(326 336) rotate(-7)"/>
+</svg>

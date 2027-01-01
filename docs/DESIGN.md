@@ -143,6 +143,9 @@ with the new contrast numbers in this file.
 - The phone bar floats on "clear glass" (`glass` in `client/src/index.css`): light sage at 65% over a blur, or
   dark at 80% in dark mode, and nearly solid without blur or when people ask for less transparency. Text on glass is
   `gray-800` or `brand-strong`, which pass WCAG AA over any content.
+- Behind every page is a very faint pattern of papers, books and stars ([D-051](DECISIONS.md)): `page-pattern` in
+  `client/src/index.css`, with the drawings in `client/src/components/pagePattern.svg`. They are lighter than the page, and
+  `colours.test.js` checks the text over them. Change a share there too.
 - Movement: use `motion-safe:` for anything that spins or moves by itself.
 - Every screen needs a loading, an empty and an error look ([05-frontend.md](05-frontend.md)).
 - The shared components already do all of this: [COMPONENTS.md](COMPONENTS.md).
