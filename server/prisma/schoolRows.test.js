@@ -45,7 +45,9 @@ describe('the real list', () => {
     for (const { label, name, slug } of POPULAR_SCHOOLS) {
       const school = rows.find((row) => row.slug === slug);
       expect(school?.name).toBe(name);
-      expect(school.aliases).toContain(label.toLowerCase());
+      // Typing the label finds it: an alias or the start of its name (Ashesi).
+      const words = [...school.aliases, school.name.toLowerCase()];
+      expect(words.some((word) => word.startsWith(label.toLowerCase()))).toBe(true);
     }
   });
 
