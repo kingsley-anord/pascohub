@@ -32,8 +32,9 @@ Pages never link to Upload, not even when empty: the navigation always has it.
 - Phones: the navy top has the same bar as other pages (logo, "Home", account menu), and there is no header. From 768 px: the header has them, and
   the navy top continues under it in the same colour. The greeting is as wide as the search box and starts where it does.
 - The school picker as a round search box ([School search ranking](#school-search-ranking)).
-- Round shortcuts (school badges) for the 20 well-known schools, GCTU, KNUST, UG and UCC first, each opening S-02 for that school, and More, which opens S-02 with
-  every school. They work even when the school list doesn't load. The list: `client/src/features/home/popularSchoolList.js`.
+- Round shortcuts (school badges) for GCTU, KNUST, UG and UCC, each opening S-02 for that school, and More, which shows all
+  20 well-known schools in place (Less closes them). Other schools are found with the search box. The shortcuts work even
+  when the school list doesn't load. The list: `client/src/features/home/popularSchoolList.js`.
 - Picking a school opens S-02 for that school.
 - A small card that opens S-11. It is the only way there: the navigation doesn't have it.
 - The newest paper from any school as one large card, then "Latest papers": the next 6 in two columns (three from
