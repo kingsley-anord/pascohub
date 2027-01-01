@@ -56,9 +56,9 @@ it('opens a popular school or every school in one tap, even when the school list
   const html = render({ ...READY, data: null, error: new ApiError('SERVER_ERROR', 'It broke.') });
   const links = [...html.matchAll(/aria-label="([\w-]+), [^"]+"[^>]*href="\/search([^"]*)"/g)].map(([, label, query]) => [label, query]);
   expect(links).toEqual([
-    ...POPULAR_SCHOOLS.map(({ label, slug }) => [label, `?school=${slug}`]),
-    ['More', ''],
+    ...POPULAR_SCHOOLS.slice(0, 4).map(({ label, slug }) => [label, `?school=${slug}`]),
   ]);
+  expect(html).toMatch(/<button[^>]*aria-expanded="false"[^>]*>.*?More/);
   expect(POPULAR_SCHOOLS).toHaveLength(20);
 });
 
