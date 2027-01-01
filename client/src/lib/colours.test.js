@@ -60,6 +60,18 @@ it('has a sage page in light mode, also behind the installed app while it opens'
   expect(pwa.manifest).toMatchObject({ background_color: light['gray-50'], theme_color: light.bar });
 });
 
+// The shares are the ones in `page-pattern`, in index.css.
+it.each([
+  ['light', 0.25],
+  ['dark', 0.03],
+])('keeps everything readable over the drawings behind the page in %s mode', (mode, share) => {
+  const colours = palette[mode];
+  const drawing = mix(WHITE, colours['gray-50'], share);
+  const onPage = PAIRS.filter(([, back]) => back === 'gray-50').map(([front, , least]) => [front, least, contrast(colours[front], drawing)]);
+  expect(onPage.length).toBeGreaterThan(10);
+  expect(onPage.filter(([, least, is]) => is < least)).toEqual([]);
+});
+
 // The shares are the ones in `glass`, in index.css.
 it.each([
   ['light', 0.65, '#000000'],

@@ -93,6 +93,25 @@
   }
 }
 
+/*
+ * The drawings behind every page: the file gives the shapes, this the colour. They are lighter than the page, like the
+ * sheets on the welcome screen, so dark text only gets easier to read (checked in lib/colours.test.js). It has its own
+ * layer, so the browser doesn't draw it again while the page scrolls.
+ */
+@utility page-pattern {
+  @apply bg-white/25;
+  mask: url("./components/pagePattern.svg") 0 0 / 420px;
+  will-change: transform;
+
+  @variant dark {
+    @apply bg-white/3;
+  }
+
+  @media print, (prefers-contrast: more) {
+    display: none;
+  }
+}
+
 /* The width of the header and every page, clear of a phone's notch when it is held sideways. */
 @utility page-width {
   @apply mx-auto w-full max-w-6xl;
